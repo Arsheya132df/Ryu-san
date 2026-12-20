@@ -30,6 +30,31 @@ main{margin-right:252px;padding:14px 25px 50px;max-width:1700px}.top{height:52px
 @media(max-width:900px){.sidebar{width:205px;padding:15px}.premium{right:14px;left:14px}.logo b{font-size:18px}main{margin-right:205px;padding:12px 15px}.content-row{grid-template-columns:1fr}.welcome{display:none}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-copy{width:55%}.hero-art{right:38%;width:40%}}
 @media(max-width:650px){.sidebar{top:auto;bottom:0;left:0;width:auto;height:61px;padding:5px 7px;border-left:0;border-top:1px solid #39234e}.logo,.premium{display:none}.nav{display:flex;justify-content:space-around;gap:2px}.nav button{padding:7px 5px;text-align:center;font-size:10px}.nav button i{display:block;width:auto;font-size:16px}main{margin:0;padding:9px 11px 75px}.top{height:45px}.search{width:65%}.search input{height:38px;font-size:11px}.topright{gap:6px}.round{width:34px;height:34px}.user{display:none}.hero{height:300px}.hero-copy{width:70%;padding:25px 18px}.hero h1{font-size:31px}.hero p{font-size:10px}.hero-art{right:43%;font-size:145px;opacity:.42}.hero:after{right:38%;font-size:120px}.arrows{display:none}.genres{gap:7px}.genre{padding:7px 12px;font-size:10px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.poster{height:175px}.bottom{grid-template-columns:1fr}.heading h2{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.admin-entry{position:fixed;left:18px;bottom:18px;z-index:20;border:1px solid #9b42dc;background:#170a27;color:#fff;border-radius:24px;padding:10px 16px;font:inherit;font-size:12px;box-shadow:0 0 22px #8e19ff55;cursor:pointer}
+.admin-entry:hover{background:#7620b8}
+.admin-overlay{display:none;position:fixed;inset:0;z-index:40;background:#030108e8;backdrop-filter:blur(9px);padding:16px;overflow:auto;place-items:center}
+.admin-overlay.open{display:grid}
+.admin-panel{width:min(760px,100%);max-height:92vh;overflow:auto;background:#120a1d;border:1px solid #7938a8;border-radius:20px;padding:20px;box-shadow:0 20px 70px #000}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.admin-head h2{font-size:19px;margin:0}
+.admin-close{border:0;border-radius:9px;background:#38204d;color:white;padding:8px 12px;cursor:pointer}
+.admin-panel label{display:block;color:#d7c5e8;font-size:12px;margin:10px 0 5px}
+.admin-panel input,.admin-panel textarea,.admin-panel select{width:100%;border:1px solid #513269;background:#090611;color:#fff;border-radius:10px;padding:11px;font:inherit;font-size:13px;outline:none}
+.admin-panel textarea{min-height:75px;resize:vertical}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.admin-actions button,.admin-item button{border:0;border-radius:10px;background:#861ce2;color:white;padding:9px 14px;font:inherit;font-size:12px;cursor:pointer}
+.admin-actions .secondary,.admin-item button.secondary{background:#382449}
+.admin-status{font-size:12px;color:#c8a9e2;line-height:1.8;margin:10px 0}
+.admin-list{display:grid;gap:8px;margin-top:15px}
+.admin-item{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #382347;background:#0b0712;border-radius:12px;padding:10px}
+.admin-item b{font-size:13px}.admin-item small{display:block;color:#a995b8;font-size:10px}
+.admin-item img{width:42px;height:55px;object-fit:cover;border-radius:6px}
+.admin-item .item-actions{display:flex;gap:5px}
+.admin-warning{border:1px solid #76522a;background:#24180d;color:#f5d7a2;border-radius:10px;padding:10px;font-size:11px;line-height:1.8}
+@media(max-width:600px){.admin-entry{bottom:70px;left:10px}.admin-grid{grid-template-columns:1fr}.admin-panel{padding:14px}}
+
 </style></head>
 <body><div id="petals"></div>
 <aside class="sidebar"><div class="logo"><div class="mark">龍</div><div><b>RYU<span style="color:#b84cff">.SAN</span></b><small>ANIME UNIVERSE</small></div></div>
@@ -56,4 +81,122 @@ function info(t,p){document.getElementById('mt').textContent=t;document.getEleme
 let genre='all';const cards=[...document.querySelectorAll('.card')];function filter(){let q=document.getElementById('search').value.toLowerCase().trim(),n=0;cards.forEach(c=>{let ok=(c.dataset.title.toLowerCase().includes(q)||c.dataset.g.toLowerCase().includes(q))&&(genre==='all'||c.dataset.g.includes(genre));c.style.display=ok?'':'none';if(ok)n++});document.getElementById('empty').style.display=n?'none':'block'}
 document.getElementById('search').addEventListener('input',filter);document.querySelectorAll('.genre').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.genre').forEach(x=>x.classList.remove('active'));b.classList.add('active');genre=b.dataset.g;filter()}));cards.forEach(c=>c.addEventListener('click',()=>info(c.querySelector('b').textContent,c.dataset.desc+' این کارت نمونه است؛ صفحه جزئیات و پخش واقعی در مرحله بعد اضافه می‌شود.')));
 document.querySelectorAll('[data-to]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.to).scrollIntoView({behavior:'smooth'})}));document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.getElementById('search').focus()}if(e.key==='Escape')closeInfo()});
-</script></body></html>
+</script>
+<button class="admin-entry" onclick="openAdmin()">⚙ پنل مدیریت</button>
+<div class="admin-overlay" id="adminOverlay" onclick="if(event.target===this)closeAdmin()">
+ <section class="admin-panel">
+  <div class="admin-head"><h2>RYU.SAN | پنل مدیریت</h2><button class="admin-close" onclick="closeAdmin()">بستن ×</button></div>
+  <p class="admin-status" id="adminStatus">برای فعال‌شدن مدیریت، تنظیمات امن Supabase را در فایل وارد کن. راهنما داخل بسته قرار دارد.</p>
+  <div id="adminLogin">
+   <label>ایمیل مدیر</label><input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com">
+   <label>رمز عبور</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز حساب مدیر">
+   <div class="admin-actions"><button onclick="adminLogin()">ورود مدیر</button></div>
+  </div>
+  <div id="adminWorkspace" style="display:none">
+   <div class="admin-warning">فقط محتوایی را بارگذاری کن که مالک آن هستی یا اجازه انتشارش را داری. کلید service_role را هرگز در این سایت قرار نده.</div>
+   <h3 style="font-size:15px;margin:18px 0 6px">ثبت / ویرایش انیمه</h3>
+   <input id="animeId" type="hidden">
+   <div class="admin-grid">
+    <div><label>نام انیمه</label><input id="animeTitle" placeholder="مثلاً نام انیمه"></div>
+    <div><label>ژانرها (با ویرگول جدا کن)</label><input id="animeGenres" placeholder="اکشن, فانتزی"></div>
+   </div>
+   <label>آدرس تصویر پوستر</label><input id="animePoster" type="url" placeholder="https://...">
+   <label>توضیحات</label><textarea id="animeDescription" placeholder="خلاصه داستان..."></textarea>
+   <div class="admin-actions"><button onclick="saveAnime()">ذخیره انیمه</button><button class="secondary" onclick="resetAnimeForm()">پاک‌کردن فرم</button><button class="secondary" onclick="adminLogout()">خروج مدیر</button></div>
+   <h3 style="font-size:15px;margin:20px 0 6px">آرشیو انیمه‌ها</h3><div class="admin-list" id="adminAnimeList"></div>
+  </div>
+ </section>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Configure with your Supabase project URL and anon/publishable key.
+   Never put a service_role/secret key in browser code. */
+const RYU_SUPABASE_URL = "PASTE_SUPABASE_PROJECT_URL_HERE";
+const RYU_SUPABASE_ANON_KEY = "PASTE_SUPABASE_ANON_KEY_HERE";
+let ryuSupabase = null;
+function adminStatus(msg){const el=document.getElementById('adminStatus');if(el)el.textContent=msg}
+function supabaseReady(){
+ if(!window.supabase){adminStatus('اتصال Supabase بارگذاری نشد؛ اینترنت را بررسی کن.');return false}
+ if(RYU_SUPABASE_URL.includes('PASTE_')||RYU_SUPABASE_ANON_KEY.includes('PASTE_')){
+  adminStatus('اتصال هنوز تنظیم نشده است. راهنمای SETUP-FA را دنبال کن و دو مقدار عمومی پروژه را در کد جایگزین کن.');return false;
+ }
+ if(!ryuSupabase)ryuSupabase=window.supabase.createClient(RYU_SUPABASE_URL,RYU_SUPABASE_ANON_KEY);
+ return true;
+}
+function openAdmin(){document.getElementById('adminOverlay').classList.add('open');if(!supabaseReady())return;checkAdminSession()}
+function closeAdmin(){document.getElementById('adminOverlay').classList.remove('open')}
+async function checkAdminSession(){
+ if(!supabaseReady())return;
+ const {data,error}=await ryuSupabase.auth.getSession();
+ if(error){adminStatus('خطا در بررسی ورود: '+error.message);return}
+ if(data.session){document.getElementById('adminLogin').style.display='none';document.getElementById('adminWorkspace').style.display='block';await loadAdminAnime()}
+ else{document.getElementById('adminLogin').style.display='block';document.getElementById('adminWorkspace').style.display='none';adminStatus('برای مدیریت، با حساب مدیر وارد شو.')}
+}
+async function adminLogin(){
+ if(!supabaseReady())return;
+ const email=document.getElementById('adminEmail').value.trim(),password=document.getElementById('adminPassword').value;
+ const {error}=await ryuSupabase.auth.signInWithPassword({email,password});
+ if(error){adminStatus('ورود انجام نشد: '+error.message);return}
+ document.getElementById('adminPassword').value='';await checkAdminSession();adminStatus('ورود موفق بود.')
+}
+async function adminLogout(){if(!ryuSupabase)return;await ryuSupabase.auth.signOut();document.getElementById('adminWorkspace').style.display='none';document.getElementById('adminLogin').style.display='block';adminStatus('از حساب مدیر خارج شدی.')}
+function resetAnimeForm(){['animeId','animeTitle','animeGenres','animePoster','animeDescription'].forEach(id=>document.getElementById(id).value='')}
+async function saveAnime(){
+ if(!supabaseReady())return;
+ const title=document.getElementById('animeTitle').value.trim();
+ if(!title){adminStatus('نام انیمه را وارد کن.');return}
+ const payload={title,genres:document.getElementById('animeGenres').value.split(',').map(x=>x.trim()).filter(Boolean),poster_url:document.getElementById('animePoster').value.trim()||null,description:document.getElementById('animeDescription').value.trim()||null};
+ const id=document.getElementById('animeId').value;
+ const result=id?await ryuSupabase.from('anime').update(payload).eq('id',id):await ryuSupabase.from('anime').insert(payload);
+ if(result.error){adminStatus('ذخیره نشد: '+result.error.message);return}
+ adminStatus('انیمه ذخیره شد.');resetAnimeForm();await loadAdminAnime();await loadPublicAnime();
+}
+async function loadAdminAnime(){
+ const {data,error}=await ryuSupabase.from('anime').select('*').order('created_at',{ascending:false});
+ if(error){adminStatus('دریافت آرشیو ناموفق بود: '+error.message+' — جدول‌ها و دسترسی‌ها را طبق راهنما بساز.');return}
+ const list=document.getElementById('adminAnimeList');list.innerHTML='';
+ if(!data.length){list.textContent='هنوز انیمه‌ای ثبت نشده است.';return}
+ data.forEach(a=>{
+  const item=document.createElement('div');item.className='admin-item';
+  const img=document.createElement('img');img.src=a.poster_url||'';img.alt='';
+  const info=document.createElement('div');info.style.flex='1';
+  const title=document.createElement('b');title.textContent=a.title;
+  const small=document.createElement('small');small.textContent=(a.genres||[]).join('، ');
+  info.append(title,small);
+  const actions=document.createElement('div');actions.className='item-actions';
+  const edit=document.createElement('button');edit.textContent='ویرایش';edit.onclick=()=>{document.getElementById('animeId').value=a.id;document.getElementById('animeTitle').value=a.title||'';document.getElementById('animeGenres').value=(a.genres||[]).join(', ');document.getElementById('animePoster').value=a.poster_url||'';document.getElementById('animeDescription').value=a.description||'';window.scrollTo(0,0)};
+  const del=document.createElement('button');del.className='secondary';del.textContent='حذف';del.onclick=()=>deleteAnime(a.id,a.title);
+  actions.append(edit,del);item.append(img,info,actions);list.append(item);
+ });
+}
+async function deleteAnime(id,title){
+ if(!confirm('انیمه «'+title+'» حذف شود؟'))return;
+ const {error}=await ryuSupabase.from('anime').delete().eq('id',id);
+ if(error){adminStatus('حذف انجام نشد: '+error.message);return}
+ adminStatus('انیمه حذف شد.');await loadAdminAnime();await loadPublicAnime();
+}
+async function loadPublicAnime(){
+ if(!supabaseReady())return;
+ const {data,error}=await ryuSupabase.from('anime').select('id,title,genres,poster_url,description').order('created_at',{ascending:false});
+ if(error||!data)return;
+ const cardsEl=document.getElementById('cards');cardsEl.innerHTML='';
+ data.forEach(a=>{
+  const card=document.createElement('article');card.className='card';card.dataset.title=a.title||'';card.dataset.g=(a.genres||[]).join(' ');card.dataset.desc=a.description||'';
+  const poster=document.createElement('div');poster.className='poster';poster.style.cssText='--a:#54206e;--b:#10091b';
+  if(a.poster_url){poster.style.backgroundImage='linear-gradient(0deg,#07040eaa,transparent),url('+JSON.stringify(a.poster_url)+')';poster.style.backgroundSize='cover';poster.style.backgroundPosition='center'}
+  else{poster.innerHTML='<span class="figure">✦</span>'}
+  const info=document.createElement('div');info.className='cardinfo';const b=document.createElement('b');b.textContent=a.title;const small=document.createElement('small');small.textContent=(a.genres||[]).join(' | ');info.append(b,small);card.append(poster,info);
+  card.addEventListener('click',()=>infoModalSafe(a.title,a.description||'اطلاعات بیشتری ثبت نشده است.'));cardsEl.append(card);
+ });
+ if(typeof filter==='function')filter();
+}
+function infoModalSafe(title,description){
+ if(typeof info==='function'){info(title,description);return}
+ alert(title+'\n'+description);
+}
+document.addEventListener('DOMContentLoaded',()=>{if(!RYU_SUPABASE_URL.includes('PASTE_'))loadPublicAnime()});
+</script>
+
+</body></html>
