@@ -754,6 +754,37 @@ body[data-theme="cyber"] .hero:after,body[data-theme="galaxy"] .hero:after,body[
 @keyframes scanDrift{to{background-position:0 80px}}
 @media(max-width:700px){.theme-gallery{padding:9px;align-items:flex-end}.theme-gallery-panel{padding:15px;border-radius:20px 20px 10px 10px;max-height:92dvh}.theme-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.theme-preview{height:72px}.theme-gallery-head h2{font-size:17px}}
 
+
+/* Individual animated atmospheres for every gallery design */
+body[data-theme="cyber"]:before{background:radial-gradient(circle at 18% 24%,#00eaff35 0 1px,transparent 2px),radial-gradient(circle at 76% 68%,#00eaff25 0 1px,transparent 2px),repeating-linear-gradient(90deg,transparent 0 64px,#00eaff0b 65px 66px),linear-gradient(135deg,#050914,#10194a 52%,#090617);background-size:120px 120px,170px 170px,auto,auto;animation:cyberDrift 18s linear infinite}
+@keyframes cyberDrift{to{background-position:120px 120px,-170px 170px,0 0,0 0}}
+body[data-theme="sakura"]:before{background:radial-gradient(ellipse at 50% 110%,#9b3b7855,transparent 50%),radial-gradient(ellipse at 15% 10%,#ff9fce35,transparent 35%),radial-gradient(ellipse at 85% 40%,#ffb5d51c,transparent 38%),linear-gradient(160deg,#170b19,#32142c 55%,#100914);animation:sakuraGlow 9s ease-in-out infinite alternate}
+@keyframes sakuraGlow{to{background-position:10% 0,80% 20%,10% 70%,0 0;filter:hue-rotate(12deg)}}
+body[data-theme="ocean"]:before{background:radial-gradient(ellipse at 50% 110%,#0a86b955,transparent 48%),repeating-radial-gradient(ellipse at 50% 120%,transparent 0 32px,#38d9ff13 34px 36px,transparent 39px 62px),linear-gradient(180deg,#06131d,#092b43 58%,#04101b);background-size:auto,180% 140%,auto;animation:oceanWaves 16s ease-in-out infinite alternate}
+@keyframes oceanWaves{to{background-position:0 0,100% 100%,0 0}}
+body[data-theme="emerald"]:before{background:radial-gradient(ellipse at 10% 15%,#50e6a333,transparent 32%),radial-gradient(ellipse at 90% 80%,#176e5555,transparent 42%),repeating-linear-gradient(125deg,transparent 0 72px,#50e6a30a 73px 75px),linear-gradient(145deg,#071610,#0b2b1d 60%,#04100b);animation:forestLight 13s ease-in-out infinite alternate}
+@keyframes forestLight{to{background-position:40px 30px,-30px -20px,0 40px,0 0;filter:brightness(1.2)}}
+body[data-theme="fire"]:before{background:radial-gradient(ellipse at 50% 110%,#ff6a1e55,transparent 48%),radial-gradient(ellipse at 15% 85%,#bd294d44,transparent 40%),radial-gradient(ellipse at 85% 75%,#ff9b482b,transparent 38%),linear-gradient(180deg,#190b0b,#2c1015 55%,#100708);animation:fireGlow 3.8s ease-in-out infinite alternate}
+@keyframes fireGlow{to{background-position:0 -16px,15px 0,-10px 8px,0 0;filter:brightness(1.22)}}
+body[data-theme="ice"]:before{background:radial-gradient(circle at 20% 20%,#c8f3ff2c 0 2px,transparent 3px),radial-gradient(circle at 80% 65%,#a8e8ff24 0 2px,transparent 3px),repeating-linear-gradient(135deg,transparent 0 100px,#a8e8ff0b 101px 103px),linear-gradient(145deg,#091321,#17314d 58%,#07101d);background-size:110px 110px,150px 150px,auto,auto;animation:iceDrift 22s linear infinite}
+@keyframes iceDrift{to{background-position:0 110px,0 -150px,0 0,0 0}}
+body[data-theme="sunset"]:before{background:radial-gradient(ellipse at 75% 15%,#ffad7560,transparent 30%),radial-gradient(ellipse at 20% 80%,#a3428c66,transparent 42%),linear-gradient(160deg,#180c1a,#51204c 52%,#1a1025);animation:sunsetSky 12s ease-in-out infinite alternate}
+@keyframes sunsetSky{to{background-position:20% 15%,80% 65%,0 0;filter:hue-rotate(-10deg) brightness(1.13)}}
+body[data-theme="royal"]:before{background:radial-gradient(ellipse at 50% -10%,#e2c07845,transparent 38%),radial-gradient(ellipse at 100% 100%,#7551b855,transparent 42%),repeating-linear-gradient(45deg,transparent 0 85px,#e2c0780b 86px 88px),linear-gradient(145deg,#100c1d,#261a3b 58%,#0b0914);animation:royalShine 15s ease-in-out infinite alternate}
+@keyframes royalShine{to{background-position:0 22px,-20px -20px,35px 0,0 0}}
+body[data-theme="matrix"]:before{background:repeating-linear-gradient(0deg,transparent 0 21px,#a7ff6710 22px 23px),repeating-linear-gradient(90deg,transparent 0 44px,#a7ff670b 45px 46px),radial-gradient(ellipse at 50% 50%,#176e5533,transparent 65%),linear-gradient(145deg,#050f09,#092012 60%,#030805);background-size:auto,auto,auto,auto;animation:matrixRain 7s linear infinite}
+@keyframes matrixRain{to{background-position:0 92px,0 0,0 0,0 0}}
+body[data-theme="galaxy"]:before{background:radial-gradient(circle at 18% 28%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 72% 66%,#c49bffbb 0 1px,transparent 2px),radial-gradient(ellipse at 70% 22%,#c49bff55,transparent 34%),radial-gradient(ellipse at 25% 80%,#4d2b9c77,transparent 42%),linear-gradient(145deg,#090615,#21133c 58%,#06040d);background-size:90px 90px,130px 130px,auto,auto,auto;animation:galaxyStars 24s linear infinite}
+@keyframes galaxyStars{to{background-position:90px 90px,-130px 130px,0 0,0 0,0 0}}
+/* Matching animated mini previews in the selector */
+.theme-choice[data-theme-id="sakura"] .theme-preview{background-image:radial-gradient(ellipse at 20% 20%,#ffdbeb88,transparent 30%),linear-gradient(120deg,#170b19,#873a75,#ff9fce)}
+.theme-choice[data-theme-id="ocean"] .theme-preview{background-image:repeating-radial-gradient(ellipse at 50% 120%,transparent 0 12px,#8cecff55 13px 15px,transparent 16px 25px),linear-gradient(120deg,#06131d,#155e9b,#38d9ff)}
+.theme-choice[data-theme-id="emerald"] .theme-preview{background-image:repeating-linear-gradient(125deg,transparent 0 25px,#b5ffd422 26px 28px),linear-gradient(120deg,#071610,#176e55,#50e6a3)}
+.theme-choice[data-theme-id="fire"] .theme-preview{background-image:radial-gradient(ellipse at 50% 110%,#ffd18caa,transparent 60%),linear-gradient(120deg,#190b0b,#bd294d,#ff9b48)}
+.theme-choice[data-theme-id="ice"] .theme-preview{background-image:repeating-linear-gradient(135deg,transparent 0 22px,#e5fbff55 23px 24px),linear-gradient(120deg,#091321,#497fc5,#c8f3ff)}
+.theme-choice[data-theme-id="matrix"] .theme-preview{background-image:repeating-linear-gradient(0deg,transparent 0 6px,#b6ff7c44 7px 8px),linear-gradient(120deg,#050f09,#267d42,#a7ff67)}
+@media(prefers-reduced-motion:reduce){body[data-theme]:before,.theme-preview:before,.theme-gallery-trigger:after{animation:none!important}}
+
 </style>
 </head>
 <body>
