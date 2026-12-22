@@ -473,6 +473,94 @@ body.light-theme .detail-visual:after{background:linear-gradient(0deg,#fffdf7f5,
 @media(max-width:800px){.hero-surprise{flex:1}.hero-buttons .btn{min-height:44px}.header{backdrop-filter:blur(14px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .light-theme .skip-link{background:#6b4810;color:white}.light-theme .profile-section{background:#fff;border-color:#e7dfd1}.light-theme .profile-section h4{color:#69420a}.light-theme .profile-fact,.light-theme .profile-relation,.light-theme .profile-character{background:#f4efe6}.light-theme .profile-tags span{background:#fff7e6;color:#67480d;border-color:#ead6a9}
+
+/* RYU.SAN — complete visual system refresh */
+:root{--ink:#090a0d;--panel:#111319;--panel-raised:#171a22;--gold:#e7bd68;--gold-bright:#f4d99b;--stroke:rgba(231,189,104,.19);--muted:#a9a7ad;--radius:22px}
+body{background:#090a0d;color:#f8f6f1;font-feature-settings:"ss01" on}
+body:before{background:radial-gradient(ellipse at 82% 4%,rgba(139,101,39,.2),transparent 31%),radial-gradient(ellipse at 4% 48%,rgba(86,68,38,.12),transparent 30%),linear-gradient(180deg,#0b0c10,#08090c 75%)}
+.header{height:76px;background:rgba(9,10,13,.88);border-bottom:1px solid rgba(255,255,255,.075);box-shadow:0 12px 40px #0005}
+.brand-mark{border-radius:14px;background:linear-gradient(145deg,#f3d48d,#a97827);box-shadow:0 8px 30px #d8aa4e35}
+.brand-name{letter-spacing:1px}.brand-name span{color:var(--gold)}
+.nav a{font-size:12px;color:#c3c0ba}.nav a.active:after,.nav a:hover:after{background:var(--gold);height:2px}
+.searchbox input{background:#14161b;border-color:#34343a;border-radius:999px;height:42px}
+.search-icon{color:var(--gold)}
+.icon-btn{background:#15171c;border-color:#38383d;border-radius:50%;height:40px;width:40px}
+.hero{min-height:510px;margin-top:24px;border:1px solid rgba(231,189,104,.27);border-radius:28px;background:radial-gradient(ellipse at 78% 48%,#88612b 0,#44331c 20%,transparent 49%),linear-gradient(112deg,#111216 0%,#1b1915 58%,#382b18 100%);box-shadow:0 32px 100px #0009,inset 0 1px #ffffff18}
+.hero:before{background:linear-gradient(90deg,#0b0c0f 0%,#0b0c0ff0 32%,#0b0c0f9c 57%,transparent 100%),linear-gradient(0deg,#090a0d88,transparent 65%),repeating-linear-gradient(135deg,transparent 0 58px,#ffffff07 59px 60px)}
+.hero:after{content:"";position:absolute;inset:18px;border:1px solid #e7bd6822;border-radius:19px;pointer-events:none}
+.hero-orb{left:8%;top:12%;width:min(36vw,410px);height:min(36vw,410px);border:1px solid #f1d89a88;background:radial-gradient(circle at 34% 28%,#fff5d5 0,#e7bd68 12%,#8c6127 34%,#302313 67%,#15120d 74%);box-shadow:0 0 0 18px #e7bd680b,0 0 0 42px #e7bd6807,0 0 100px #c38d3c55;opacity:.86}
+.hero-orb:before{content:"";position:absolute;inset:-22px;border:1px solid #e7bd6855;border-radius:50%;transform:rotateX(68deg) rotate(-22deg)}
+.hero-orb:after{font-size:clamp(150px,18vw,250px);color:#fff3d4a8;text-shadow:0 15px 55px #000}
+.hero-copy{max-width:720px;padding:clamp(34px,6vw,78px)}
+.eyebrow{border:1px solid #e7bd6866;background:#2c2417;color:#f4dfb1;padding:9px 15px;font-size:11px}
+.hero h1{font-size:clamp(39px,5.4vw,74px);line-height:1.28;letter-spacing:-1.6px}
+.hero h1 span{background:linear-gradient(90deg,#fff0c8,#e7bd68 68%,#b8883d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:14px;line-height:2.25;color:#d0cbc1;max-width:500px}
+.btn{border-radius:999px;padding:13px 23px}.btn-primary{background:linear-gradient(110deg,#f0d18a,#b27d2d);color:#17120a;box-shadow:0 10px 32px #d8aa4e35}.btn-ghost{background:#ffffff0b;border-color:#ffffff30;color:#f1e7d2}
+.hero-note{color:#e7bd6888;letter-spacing:3px}
+.discovery-strip{gap:12px;margin:17px 0 4px}
+.discovery-tile{background:linear-gradient(135deg,#17181b,#101115);border:1px solid #ffffff12;border-radius:17px;padding:15px 17px}
+.discovery-tile:hover{border-color:#e7bd6877;background:linear-gradient(135deg,#211c13,#111216)}
+.discovery-icon{background:#e7bd681b;color:var(--gold);border:1px solid #e7bd6833}
+.discovery-tile b{color:#f3ead8;font-size:12px}.discovery-tile small{color:#aaa39a}
+.section{padding-top:48px}.section-title h2,.personal-head h2{color:#f7f1e5;font-size:20px}
+.section-title .bar{background:linear-gradient(#f4d99b,#a97827);border-radius:8px}
+.section-title p,.personal-head p{color:#aaa59b}
+.chip,.catalog-mode{background:#15171b;border-color:#33343a;color:#c8c3b9;border-radius:999px}
+.chip.active,.catalog-mode.active,.chip:hover,.catalog-mode:hover{background:#3a2d18;border-color:#c49a45;color:#f3d99e;box-shadow:none}
+.catalog-status{color:#c4b99f}
+.catalog-tools-extra select{background:#15171b;border-color:#36363b;border-radius:12px;color:#eee5d5}
+.grid{gap:17px}
+.anime-card{background:linear-gradient(180deg,#191a1d,#101114);border:1px solid #ffffff13;border-radius:17px;box-shadow:0 10px 28px #0004}
+.anime-card:hover{border-color:#d6ad5c99;box-shadow:0 20px 45px #0008,0 0 0 1px #d6ad5c22;transform:translateY(-5px)}
+.poster{height:clamp(190px,21vw,275px);background-color:#252017}
+.poster:before{background:linear-gradient(180deg,#08090a00 30%,#08090af2 100%),linear-gradient(120deg,#e7bd6810,transparent 55%)}
+.poster-label{background:#101114df;border-color:#e7bd6866;color:#f1d99f}
+.card-info strong{color:#f6f0e5}.card-meta{color:#aaa59a}.rating{color:#eac778}
+.card-submeta span{color:#ddc99f;background:#e7bd6810;border-color:#e7bd6830}
+.card-actions button{background:#1b1b1b;border-color:#62502e;color:#ead8b2;border-radius:10px}
+.card-actions button:hover,.card-actions button.saved{background:#3b2d17;border-color:#d7ad5e;color:#fff0c8}
+.personal-section,.community-section{padding-top:38px}
+.personal-empty{background:#111318;border-color:#34343a;color:#b9b3a8}
+.community-card,.community-post,.community-compose,.review-panel,.profile-editor{background:#13151a;border-color:#303137;color:#eee8dc}
+.community-compose textarea,.community-reply-form input{background:#0d0f12;border-color:#393a3f;color:#f5f0e7}
+.community-post-actions button,.community-follow{background:#292217;border-color:#7a6134;color:#f1dba8}
+.schedule-row{border-color:#303137}.schedule-date{color:#e3bd6e}
+.levelup-panel{background:linear-gradient(130deg,#211b10,#111216 68%);border-color:#9c793b55;border-radius:20px}
+.levelup-kicker{color:#f1d28b}.xp-fill{background:linear-gradient(90deg,#9c702a,#f1d28b)}
+.level-badge{background:#302514;border-color:#8f6b30;color:#f3d99e}
+.feature{background:linear-gradient(145deg,#191a1d,#101115);border-color:#ffffff13}
+.feature-icon{background:#e7bd681b;color:#f0d18a}
+.footer{border-top-color:#ffffff17;color:#aaa59b}
+.footer b{color:#f1d99e}
+.bottom-nav{background:rgba(12,13,16,.96);border-top-color:#ffffff18}
+.bottom-nav a{color:#c9c1b2}
+.admin-trigger{background:#292116;border-color:#94713b;color:#f4dda9}
+.modal-box,.admin-panel,#detailModal .modal-box{background:linear-gradient(145deg,#1b1b1d,#101114);border-color:#806334;color:#f4eee2}
+.modal-tags span{background:#342817;border-color:#87662e;color:#f2d89e}
+.admin-panel input,.admin-panel textarea,.admin-tool input,.admin-tool select{background:#0d0f12;border-color:#393a3f;color:#f5f0e7}
+body.light-theme{--bg:#f4f0e7;--text:#282319;--muted:#716858;background:#f4f0e7;color:#282319}
+body.light-theme:before{opacity:.12}
+body.light-theme .header{background:#f8f5edee;border-color:#ded5c4}
+body.light-theme .nav,body.light-theme .nav a{color:#5f574a}
+body.light-theme .searchbox input,body.light-theme .icon-btn{background:#fffdf8;color:#302719;border-color:#ded5c4}
+body.light-theme .hero{background:radial-gradient(ellipse at 78% 48%,#e5c77f 0,#f1e4c4 24%,transparent 49%),linear-gradient(110deg,#fffdf7,#eee2c5)}
+body.light-theme .hero:before{background:linear-gradient(90deg,#fffdf7 0%,#fffdf7e8 36%,#fffdf788 58%,transparent 100%)}
+body.light-theme .hero h1,body.light-theme .hero p{color:#302719}
+body.light-theme .hero h1 span{color:#91651d}
+body.light-theme .discovery-tile,body.light-theme .feature,body.light-theme .anime-card,body.light-theme .community-card,body.light-theme .community-post,body.light-theme .community-compose,body.light-theme .personal-empty{background:#fffdf8;border-color:#e2d8c6;color:#302719}
+body.light-theme .section-title h2,body.light-theme .personal-head h2,body.light-theme .card-info strong{color:#302719}
+body.light-theme .discovery-tile b{color:#342a18}body.light-theme .discovery-tile small{color:#74664b}
+body.light-theme .catalog-mode,body.light-theme .chip,body.light-theme .catalog-tools-extra select{background:#fffdf8;color:#5e513b;border-color:#ded5c4}
+body.light-theme .catalog-mode.active,body.light-theme .chip.active{background:#f3e7c9;color:#805815;border-color:#b98935}
+body.light-theme .community-compose textarea,body.light-theme .community-reply-form input{background:#fff;color:#302719;border-color:#ded5c4}
+body.light-theme .bottom-nav{background:#fffdf7f5;border-color:#e2d8c6}
+@media(min-width:1450px){.hero{min-height:550px}.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}.poster{height:clamp(220px,17vw,290px)}}
+@media(max-width:1000px){.nav{display:none}.header{gap:16px}.hero-orb{left:3%;opacity:.65}}
+@media(max-width:800px){.header{height:auto;min-height:0}.hero{min-height:380px}.hero-copy{padding:32px 22px}.hero-orb{width:280px;height:280px;left:-30px;opacity:.42}.hero-orb:after{font-size:185px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.hero{min-height:350px}.hero-copy{padding:26px 18px}.hero h1{font-size:clamp(30px,8vw,42px)}.hero p{font-size:12px}.hero-orb{width:220px;height:220px;left:-95px;top:24%;opacity:.28}.discovery-strip{grid-template-columns:1fr}.discovery-tile{padding:12px}.section{padding-top:30px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.poster{height:clamp(165px,53vw,225px)}.community-grid{grid-template-columns:1fr}.feature-strip{grid-template-columns:1fr}.bottom-nav{backdrop-filter:blur(20px)}}
+@media(prefers-reduced-motion:reduce){.hero-orb{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -483,7 +571,7 @@ body.light-theme .detail-visual:after{background:linear-gradient(0deg,#fffdf7f5,
 <div class="header-actions"><label class="searchbox"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="جستجوی انیمه..." aria-label="جستجوی انیمه"></label><button class="icon-btn theme-toggle" onclick="toggleTheme()" aria-label="تغییر پوسته">☼</button><button class="icon-btn" onclick="openAccount()" aria-label="حساب کاربری">♙</button><button class="icon-btn mobile-menu" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})" aria-label="رفتن به آرشیو">☰</button></div>
 </header>
 <main id="home" class="wrap">
-<section class="hero"><div class="hero-orb" aria-hidden="true"></div><div class="hero-copy"><span class="eyebrow"><i></i> دنیای داستان‌های فراموش‌نشدنی</span><h1>فراتر از خیال،<span>وارد دنیای انیمه شو.</span></h1><p>آثار موردعلاقه‌ات را کشف کن، در آرشیو بگرد و مجموعه شخصی انیمه‌هایت را در RYU.SAN بساز.</p><div class="hero-buttons"><button class="btn btn-primary" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})">کشف آرشیو　←</button><button class="btn btn-ghost" onclick="showInfo('به RYU.SAN خوش آمدی','این نسخه، ویترین و آرشیو معرفی انیمه‌هاست. بخش پخش قسمت‌ها پس از افزودن محتوای مجاز فعال می‌شود.')">درباره سایت</button><button class="btn btn-ghost hero-surprise" onclick="discoverRandomAnime()">✧ غافلگیرم کن</button></div></div><div class="hero-note">RYU.SAN — جهان انیمه</div></section>
+<section class="hero"><div class="hero-orb" aria-hidden="true"></div><div class="hero-copy"><span class="eyebrow"><i></i> پلتفرم کشف و پیگیری انیمه</span><h1>داستان بعدی‌ات،<span>از اینجا شروع می‌شود.</span></h1><p>جهان انیمه را کشف کن؛ آثار تازه پیدا کن، فهرست تماشای خودت را بساز، خبرها را دنبال کن و با جامعه طرفداران همراه شو.</p><div class="hero-buttons"><button class="btn btn-primary" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})">کشف آرشیو　←</button><button class="btn btn-ghost" onclick="showInfo('به RYU.SAN خوش آمدی','این نسخه، ویترین و آرشیو معرفی انیمه‌هاست. بخش پخش قسمت‌ها پس از افزودن محتوای مجاز فعال می‌شود.')">درباره سایت</button><button class="btn btn-ghost hero-surprise" onclick="discoverRandomAnime()">✧ غافلگیرم کن</button></div></div><div class="hero-note">RYU.SAN — جهان انیمه</div></section>
 <section class="discovery-strip" aria-label="میانبرهای کشف انیمه"><a class="discovery-tile" href="#library"><span class="discovery-icon">⌕</span><span><b>کشف در آرشیو</b><small>جست‌وجو و فیلتر آثار</small></span></a><a class="discovery-tile" href="#schedule"><span class="discovery-icon">◷</span><span><b>برنامه پخش</b><small>قسمت‌های تازه و زمان‌بندی</small></span></a><a class="discovery-tile" href="#forYou"><span class="discovery-icon">✧</span><span><b>پیشنهادهای تو</b><small>آثاری برای کشف بعدی</small></span></a></section>
 <section class="section" id="library"><div class="section-head"><div class="section-title"><span class="bar"></span><div><h2>آرشیو انیمه</h2><p>داستان بعدی موردعلاقه‌ات را پیدا کن</p></div></div><a class="text-link" href="#genres">مرور ژانرها　←</a></div>
 <div class="filters" id="genres"><button class="chip active" data-genre="all">همه آثار</button><button class="chip" data-genre="اکشن">اکشن</button><button class="chip" data-genre="فانتزی">فانتزی</button><button class="chip" data-genre="ماجراجویی">ماجراجویی</button><button class="chip" data-genre="درام">درام</button><button class="chip" data-genre="کمدی">کمدی</button><button class="chip" data-genre="عاشقانه">عاشقانه</button><button class="chip" data-genre="علمی تخیلی">علمی‌تخیلی</button><button class="chip" data-genre="هیجان‌انگیز">هیجان‌انگیز</button></div>
