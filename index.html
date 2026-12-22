@@ -1,240 +1,104 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080510"><meta name="description" content="RYU.SAN Anime Universe">
-<title>RYU.SAN | Anime Universe</title>
-  /* Light Theme - RYU.SAN */
-body.dim {
-  background: #f4edff;
-  color: #241333;
-}
-
-body.dim:before {
-  background: radial-gradient(ellipse at 70% 0%, #e5c5ff, transparent 45%), #f4edff;
-}
-
-body.dim .sidebar,
-body.dim .panel,
-body.dim .card,
-body.dim .search input,
-body.dim .round,
-body.dim .user {
-  background: #fffaff;
-  color: #241333;
-  border-color: #d9b9f3;
-}
-
-body.dim .nav button {
-  color: #49305e;
-}
-
-body.dim .cardinfo small,
-body.dim .minirow small {
-  color: #765d89;
-}
-
-body.dim .genre {
-  background: #fffaff;
-  color: #49305e;
-}
-
-body.dim .heading h2 {
-  color: #241333;
-}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090711">
+<meta name="description" content="RYU.SAN؛ دنیای انیمه، آرشیو و معرفی آثار محبوب.">
+<title>RYU.SAN — دنیای انیمه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-:root{--bg:#07040e;--panel:#100a1c;--purple:#8e19ff;--violet:#bd4bff;--text:#f8f2ff;--muted:#b4a5c5;--line:#39234e}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 70% 0%,#39115c 0,transparent 40%),radial-gradient(ellipse at 0% 75%,#291047 0,transparent 34%),#07040e}
-#petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}.petal{position:absolute;top:-30px;width:9px;height:14px;border-radius:90% 0 90% 0;background:#c65aff;box-shadow:0 0 12px #a72dff;opacity:.7;animation:fall linear infinite}@keyframes fall{to{transform:translate3d(-80px,110vh,0) rotate(520deg)}}
-.shell{min-height:100vh}.sidebar{position:fixed;z-index:10;right:0;top:0;bottom:0;width:252px;padding:18px 22px;background:linear-gradient(180deg,#0b0716f5,#090512ed);border-left:1px solid #3a2052;box-shadow:-15px 0 50px #0008}
-.logo{height:70px;display:flex;align-items:center;gap:10px;margin-bottom:18px}.mark{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#d04aff,#5910c5);display:grid;place-items:center;font-size:26px;font-weight:900;box-shadow:0 0 22px #a52cff}.logo b{font-size:22px;letter-spacing:.5px}.logo small{display:block;color:#c49ae8;font-size:10px;letter-spacing:1.5px}
-.nav{display:grid;gap:5px}.nav button{border:0;border-radius:12px;background:transparent;color:#c9bdd8;text-align:right;padding:10px 13px;font:inherit;font-size:13px;cursor:pointer;transition:.22s}.nav button i{font-style:normal;display:inline-block;width:28px;color:#c9b1e8;font-size:17px}.nav button:hover,.nav button.active{background:linear-gradient(90deg,#8c18ff,#4b0d8c);color:white;box-shadow:0 5px 20px #8c18ff66}.nav-sep{height:1px;background:#392344;margin:12px 0}
-.premium{position:absolute;bottom:18px;right:20px;left:20px;border:1px solid #7728b5;border-radius:16px;padding:14px 12px;text-align:center;background:linear-gradient(150deg,#2a0c46,#10091c);box-shadow:0 0 24px #8b20d733}.premium b{color:#ffd36b}.premium p{font-size:11px;color:#c5b4d4;line-height:1.8;margin:6px 0 10px}.premium button{border:0;border-radius:20px;background:#8e19ff;color:white;padding:7px 25px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
-main{margin-right:252px;padding:14px 25px 50px;max-width:1700px}.top{height:52px;display:flex;align-items:center;gap:14px;margin-bottom:9px}.search{position:relative;width:min(550px,60%)}.search input{width:100%;height:42px;border-radius:24px;border:1px solid #48235e;background:#100a1d;color:white;padding:0 44px 0 18px;font:inherit;font-size:13px;outline:none}.search input:focus{border-color:#bc58ff;box-shadow:0 0 0 3px #9c2bff25}.search span{position:absolute;right:16px;top:7px;color:#ba5aff;font-size:22px}.topright{margin-right:auto;display:flex;align-items:center;gap:12px}.round{width:39px;height:39px;border-radius:50%;border:1px solid #382247;background:#100a1b;color:#fff;font-size:18px;cursor:pointer}.user{display:flex;align-items:center;gap:8px;border:1px solid #382247;background:#100a1b;border-radius:28px;padding:5px 11px;color:#fff;font:inherit;font-size:13px}.avatar{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 60% 30%,#edb7ff,#7728a9 55%,#170b27);border:1px solid #c16aff}
-.hero{height:365px;border-radius:23px;border:1px solid #48235e;overflow:hidden;position:relative;background:linear-gradient(90deg,#090510 0%,#0b0614 27%,#130722aa 57%,#10061b33),radial-gradient(circle at 67% 42%,#b34aff 0,#532178 21%,transparent 43%),linear-gradient(130deg,#1a0a2a,#07040e 70%);box-shadow:0 10px 35px #0009,inset 0 0 45px #a42dff1c}
-.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 73% 22%,#e4c5ff 0 1.4%,#a35aff 1.8%,#5d2a90 12%,transparent 23%),linear-gradient(120deg,transparent 35%,#8d39cc22 55%,transparent 75%);opacity:.7;animation:glow 5s ease-in-out infinite alternate}@keyframes glow{to{filter:hue-rotate(35deg);opacity:1}}
-.hero:after{content:"五条悟";position:absolute;right:35%;top:12px;font-size:clamp(100px,18vw,230px);font-weight:900;line-height:1;color:#d7b3ff19;text-shadow:0 0 35px #9d45ff;transform:rotate(-8deg);pointer-events:none}
-.hero-art{position:absolute;right:31%;top:20px;width:34%;height:95%;display:flex;align-items:center;justify-content:center;font-size:clamp(130px,19vw,250px);filter:drop-shadow(0 0 30px #a43cff);animation:levitate 5s ease-in-out infinite;opacity:.82}@keyframes levitate{50%{transform:translateY(-10px) scale(1.02)}}
-.hero-copy{position:relative;z-index:2;padding:38px 35px;width:42%;max-width:500px}.tag{display:inline-block;border:1px solid #9b4dce;background:#210d35c9;border-radius:22px;padding:5px 12px;font-size:11px}.hero h1{font-size:clamp(29px,3.5vw,48px);line-height:1.2;margin:16px 0 7px;font-style:italic;text-shadow:0 0 18px #b35aff}.hero h1 span{display:block;color:#a72cff}.hero p{font-size:12px;color:#d0c3df;line-height:2;margin:12px 0}.buttons{display:flex;gap:10px;flex-wrap:wrap}.primary,.outline{border-radius:25px;padding:10px 18px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.primary{border:0;color:white;background:linear-gradient(110deg,#b11cff,#6800d6);box-shadow:0 5px 20px #9e21ff77}.outline{border:1px solid #9253b9;background:#0b071b9c;color:white}.dots{position:absolute;bottom:16px;left:50%;display:flex;gap:7px}.dots b{width:9px;height:9px;border-radius:50%;background:#76618a}.dots b:first-child{width:24px;background:#9b26ff}.arrows{position:absolute;bottom:28px;right:25px;display:flex;gap:9px}.arrows button{width:38px;height:38px;border-radius:50%;border:0;background:#080511bb;color:white;font-size:21px;cursor:pointer}
-.genres{display:flex;gap:10px;overflow:auto;white-space:nowrap;padding:17px 0 13px;scrollbar-width:none}.genre{border:1px solid #33213f;background:#151020;color:#e0d5eb;border-radius:22px;padding:8px 17px;font:inherit;font-size:12px;cursor:pointer;transition:.2s}.genre.active,.genre:hover{background:linear-gradient(100deg,#8c18ff,#5310a3);border-color:#a947ff;box-shadow:0 0 18px #8c18ff55}
-.heading{display:flex;align-items:center;gap:10px;margin:7px 0 12px}.heading h2{font-size:17px;margin:0}.heading:before{content:"";height:2px;width:55px;background:linear-gradient(90deg,transparent,#a92cff);margin-left:2px}.heading span{color:#b33cff;font-size:19px}
-.content-row{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:18px}.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}.card{min-width:0;border-radius:14px;overflow:hidden;background:#100a19;border:1px solid #33213e;cursor:pointer;transition:.25s}.card:hover{transform:translateY(-6px);border-color:#ae42ff;box-shadow:0 10px 25px #8e19ff33}.poster{height:190px;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,var(--a),var(--b))}.poster:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,#ffffff66,transparent 23%),linear-gradient(0deg,#07040ee8,transparent 75%)}.poster:after{content:attr(data-jp);position:absolute;top:5px;left:8px;color:#fff3;font-size:52px;font-weight:900}.figure{position:relative;z-index:1;font-size:66px;filter:drop-shadow(0 5px 13px #000b)}.rating{position:absolute;top:8px;right:8px;z-index:2;background:#5d13a8;color:white;border-radius:20px;padding:3px 8px;font-size:10px}.cardinfo{text-align:center;padding:8px 6px 10px}.cardinfo b{font-size:12px;display:block}.cardinfo small{font-size:10px;color:#a99ab8}.welcome{border:1px solid #4c226b;border-radius:15px;overflow:hidden;background:linear-gradient(160deg,#371064,#130a20);padding:12px;display:flex;flex-direction:column;justify-content:space-between;min-height:250px;box-shadow:0 0 20px #8e19ff20}.welcome .portrait{height:130px;border-radius:10px;background:radial-gradient(circle at 50% 35%,#c58aff,#54228d 48%,#160a28 75%);display:grid;place-items:center;font-size:75px;filter:saturate(1.2)}.welcome b{font-size:13px}.welcome p{font-size:10px;color:#cdb9df;margin:4px 0;line-height:1.7}.welcome button{align-self:center;border:0;border-radius:22px;background:#941dff;color:#fff;padding:7px 23px;font:inherit;font-size:11px}
-.bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}.panel{border:1px solid #352044;border-radius:15px;padding:14px;background:#0f0919}.panel h3{font-size:15px;margin:0 0 12px}.minirow{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #2b1b37}.miniart{width:58px;height:43px;border-radius:7px;background:linear-gradient(130deg,#6b2d9c,#24103c);display:grid;place-items:center;font-size:22px}.minirow b{font-size:11px}.minirow small{display:block;color:#a999b8;font-size:10px}
-.empty{display:none;color:#c7b4d8;text-align:center;padding:25px}
-.modal{display:none;position:fixed;inset:0;z-index:30;background:#030108d9;backdrop-filter:blur(8px);place-items:center;padding:20px}.modal.open{display:grid}.modalbox{width:min(500px,100%);border:1px solid #8536b8;border-radius:18px;background:#130b20;padding:22px;box-shadow:0 15px 60px #000}.modalbox button{float:left;border:0;border-radius:8px;background:#3b2051;color:white;padding:6px 12px}.modalbox p{color:#c1b1d0;line-height:2;font-size:13px}
-@media(max-width:1200px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.content-row{grid-template-columns:1fr 230px}.poster{height:170px}}
-@media(max-width:900px){.sidebar{width:205px;padding:15px}.premium{right:14px;left:14px}.logo b{font-size:18px}main{margin-right:205px;padding:12px 15px}.content-row{grid-template-columns:1fr}.welcome{display:none}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-copy{width:55%}.hero-art{right:38%;width:40%}}
-@media(max-width:650px){.sidebar{top:auto;bottom:0;left:0;width:auto;height:61px;padding:5px 7px;border-left:0;border-top:1px solid #39234e}.logo,.premium{display:none}.nav{display:flex;justify-content:space-around;gap:2px}.nav button{padding:7px 5px;text-align:center;font-size:10px}.nav button i{display:block;width:auto;font-size:16px}main{margin:0;padding:9px 11px 75px}.top{height:45px}.search{width:65%}.search input{height:38px;font-size:11px}.topright{gap:6px}.round{width:34px;height:34px}.user{display:none}.hero{height:300px}.hero-copy{width:70%;padding:25px 18px}.hero h1{font-size:31px}.hero p{font-size:10px}.hero-art{right:43%;font-size:145px;opacity:.42}.hero:after{right:38%;font-size:120px}.arrows{display:none}.genres{gap:7px}.genre{padding:7px 12px;font-size:10px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.poster{height:175px}.bottom{grid-template-columns:1fr}.heading h2{font-size:15px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-
-.admin-entry{position:fixed;left:18px;bottom:18px;z-index:20;border:1px solid #9b42dc;background:#170a27;color:#fff;border-radius:24px;padding:10px 16px;font:inherit;font-size:12px;box-shadow:0 0 22px #8e19ff55;cursor:pointer}
-.admin-entry:hover{background:#7620b8}
-.admin-overlay{display:none;position:fixed;inset:0;z-index:40;background:#030108e8;backdrop-filter:blur(9px);padding:16px;overflow:auto;place-items:center}
-.admin-overlay.open{display:grid}
-.admin-panel{width:min(760px,100%);max-height:92vh;overflow:auto;background:#120a1d;border:1px solid #7938a8;border-radius:20px;padding:20px;box-shadow:0 20px 70px #000}
-.admin-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.admin-head h2{font-size:19px;margin:0}
-.admin-close{border:0;border-radius:9px;background:#38204d;color:white;padding:8px 12px;cursor:pointer}
-.admin-panel label{display:block;color:#d7c5e8;font-size:12px;margin:10px 0 5px}
-.admin-panel input,.admin-panel textarea,.admin-panel select{width:100%;border:1px solid #513269;background:#090611;color:#fff;border-radius:10px;padding:11px;font:inherit;font-size:13px;outline:none}
-.admin-panel textarea{min-height:75px;resize:vertical}
-.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.admin-actions button,.admin-item button{border:0;border-radius:10px;background:#861ce2;color:white;padding:9px 14px;font:inherit;font-size:12px;cursor:pointer}
-.admin-actions .secondary,.admin-item button.secondary{background:#382449}
-.admin-status{font-size:12px;color:#c8a9e2;line-height:1.8;margin:10px 0}
-.admin-list{display:grid;gap:8px;margin-top:15px}
-.admin-item{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #382347;background:#0b0712;border-radius:12px;padding:10px}
-.admin-item b{font-size:13px}.admin-item small{display:block;color:#a995b8;font-size:10px}
-.admin-item img{width:42px;height:55px;object-fit:cover;border-radius:6px}
-.admin-item .item-actions{display:flex;gap:5px}
-.admin-warning{border:1px solid #76522a;background:#24180d;color:#f5d7a2;border-radius:10px;padding:10px;font-size:11px;line-height:1.8}
-@media(max-width:600px){.admin-entry{bottom:70px;left:10px}.admin-grid{grid-template-columns:1fr}.admin-panel{padding:14
-body.dim {
-</style></head>
-<body><div id="petals"></div>
-<aside class="sidebar"><div class="logo"><div class="mark">龍</div><div><b>RYU<span style="color:#b84cff">.SAN</span></b><small>ANIME UNIVERSE</small></div></div>
-<nav class="nav"><button class="active" data-to="home"><i>⌂</i>خانه</button><button data-to="library"><i>▦</i>آرشیو انیمه</button><button data-to="genres"><i>◇</i>ژانرها</button><button data-to="latest"><i>♨</i>جدیدترین‌ها</button><button data-to="favorites"><i>☆</i>محبوب‌ترین‌ها</button><button data-to="latest"><i>◷</i>در حال پخش</button><button data-to="favorites"><i>♡</i>لیست علاقه‌مندی‌ها</button><button data-to="latest"><i>◴</i>تاریخچه تماشا</button><div class="nav-sep"></div><button onclick="info('پروفایل کاربری','ورود و پروفایل در مرحله اتصال سرور اضافه می‌شود.')"><i>♙</i>پروفایل کاربری</button><button onclick="info('تنظیمات','تنظیمات حساب در نسخه بک‌اند فعال خواهد شد.')"><i>⚙</i>تنظیمات</button><button onclick="info('پشتیبانی','بخش پشتیبانی در نسخه بعدی تکمیل می‌شود.')"><i>♧</i>پشتیبانی</button></nav>
-<div class="premium"><b>♛　عضویت ویژه</b><p>برای دسترسی به امکانات بیشتر همین حالا عضو شوید!</p><button onclick="info('عضویت ویژه','سیستم اشتراک و پرداخت هنوز به سرور متصل نشده است.')">عضویت</button></div></aside>
-<main id="home"><header class="top"><div class="search"><span>⌕</span><input id="search" placeholder="جستجوی انیمه...　　Ctrl + K"></div><div class="topright"><button class="round" onclick="info('اعلان‌ها','فعلاً اعلان جدیدی وجود ندارد.')">♧</button><button class="round" onclick="document.body.classList.toggle('dim')">☾</button><button class="user" onclick="info('Ryu','پروفایل کاربری در نسخه بعدی فعال می‌شود.')"><span class="avatar"></span> Ryu　⌄</button></div></header>
-<section class="hero"><div class="hero-copy"><span class="tag">پیشنهاد ویژه　⭐</span><h1>Jujutsu <span>Kaisen</span></h1><p><b>قدرت، نفرین و سرنوشت...</b><br>داستانی که مرز بین انسان و هیولا را از بین می‌برد.</p><div class="buttons"><button class="primary" onclick="info('مشاهده انیمه','برای پخش، ابتدا باید محتوای مجاز و لینک ویدئو در پنل مدیریت ثبت شود.')">مشاهده انیمه　▶</button><button class="outline" onclick="info('اطلاعات بیشتر','این بنر نمونه طراحی صفحه ویژه RYU.SAN است.')">اطلاعات بیشتر　ⓘ</button></div></div><div class="hero-art">🧙🏻‍♂️</div><div class="dots"><b></b><b></b><b></b><b></b><b></b></div><div class="arrows"><button>‹</button><button>›</button></div></section>
-<div class="genres" id="genres"><button class="genre active" data-g="all">▦ همه ژانرها</button><button class="genre" data-g="اکشن">⚔ اکشن</button><button class="genre" data-g="عاشقانه">♡ عاشقانه</button><button class="genre" data-g="فانتزی">✣ فانتزی</button><button class="genre" data-g="ماجراجویی">♧ ماجراجویی</button><button class="genre" data-g="هیجان‌انگیز">ϟ هیجان‌انگیز</button><button class="genre" data-g="کمدی">☻ کمدی</button><button class="genre" data-g="درام">♧ درام</button><button class="genre" data-g="علمی تخیلی">◉ علمی تخیلی</button><button class="genre" data-g="ترسناک">☠ ترسناک</button></div>
-<div class="heading" id="library"><h2>انیمه‌های محبوب</h2><span>♛</span></div>
-<div class="content-row"><div><div class="cards" id="cards">
-<article class="card" data-title="حمله به تایتان Attack on Titan" data-g="اکشن درام" data-desc="داستانی درباره آزادی، بقا و رازهای دیوارها."><div class="poster" style="--a:#b66b43;--b:#21121e" data-jp="巨人"><span class="rating">★ 9.1</span><span class="figure">🛡️</span></div><div class="cardinfo"><b>حمله به تایتان</b><small>اکشن | درام</small></div></article>
-<article class="card" data-title="شیطان کش Demon Slayer" data-g="اکشن فانتزی" data-desc="سفر تانجیرو برای محافظت از خانواده‌اش."><div class="poster" style="--a:#2e8b76;--b:#10162c" data-jp="鬼"><span class="rating">★ 8.9</span><span class="figure">🌊</span></div><div class="cardinfo"><b>شیطان‌کش</b><small>اکشن | فانتزی</small></div></article>
-<article class="card" data-title="سولو لولینگ Solo Leveling" data-g="اکشن فانتزی" data-desc="ماجرای شکارچی‌ای که قدرتش را از نو می‌سازد."><div class="poster" style="--a:#4d3a9b;--b:#090d1e" data-jp="影"><span class="rating">★ 9.0</span><span class="figure">🌑</span></div><div class="cardinfo"><b>سولو لولینگ</b><small>اکشن | فانتزی</small></div></article>
-<article class="card" data-title="وان پیس One Piece" data-g="ماجراجویی کمدی" data-desc="ماجرایی درباره دوستی، آزادی و گنج افسانه‌ای."><div class="poster" style="--a:#c47b2d;--b:#17416a" data-jp="海"><span class="rating">★ 8.8</span><span class="figure">🏴‍☠️</span></div><div class="cardinfo"><b>وان پیس</b><small>ماجراجویی | کمدی</small></div></article>
-<article class="card" data-title="خانواده جاسوس Spy x Family" data-g="کمدی اکشن" data-desc="خانواده‌ای غیرمعمول با رازهای پنهان."><div class="poster" style="--a:#53878b;--b:#251631" data-jp="秘密"><span class="rating">★ 8.7</span><span class="figure">🕵️</span></div><div class="cardinfo"><b>خانواده جاسوس</b><small>کمدی | اکشن</small></div></article>
-</div><div class="empty" id="empty">چیزی پیدا نشد.</div></div>
-<aside class="welcome"><div class="portrait">🌸</div><div><b>به RYU.SAN خوش اومدی!</b><p>دنیای بی‌پایان انیمه در انتظار توست...</p></div><button onclick="info('شروع کن','از آرشیو، انیمه مورد علاقه‌ات را انتخاب کن.')">شروع کن　▶</button></aside></div>
-<div class="bottom" id="latest"><section class="panel"><h3>◷　آخرین قسمت‌ها</h3><div class="minirow"><div class="miniart">🎬</div><div><b>قسمت‌های تازه در راه‌اند</b><small>با اتصال پنل مدیریت نمایش داده می‌شوند.</small></div></div><div class="minirow"><div class="miniart">✦</div><div><b>آرشیو RYU.SAN</b><small>اطلاعات کارت‌ها در این نسخه نمونه‌اند.</small></div></div></section><section class="panel" id="favorites"><h3>🔥　جدیدترین انیمه‌ها</h3><div class="minirow"><div class="miniart">🌙</div><div><b>به‌زودی در RYU.SAN</b><small>این قسمت پس از راه‌اندازی مدیریت محتوا تکمیل می‌شود.</small></div></div></section></div>
-</main></div>
-<div class="modal" id="modal" onclick="if(event.target===this)closeInfo()"><div class="modalbox"><button onclick="closeInfo()">بستن ×</button><h3 id="mt"></h3><p id="mp"></p></div></div>
-<script>
-for(let i=0;i<28;i++){let p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'%';p.style.animationDuration=(12+Math.random()*17)+'s';p.style.animationDelay=(-Math.random()*25)+'s';p.style.opacity=.2+Math.random()*.6;document.getElementById('petals').appendChild(p)}
-function info(t,p){document.getElementById('mt').textContent=t;document.getElementById('mp').textContent=p;document.getElementById('modal').classList.add('open')}function closeInfo(){document.getElementById('modal').classList.remove('open')}
-let genre='all';const cards=[...document.querySelectorAll('.card')];function filter(){let q=document.getElementById('search').value.toLowerCase().trim(),n=0;cards.forEach(c=>{let ok=(c.dataset.title.toLowerCase().includes(q)||c.dataset.g.toLowerCase().includes(q))&&(genre==='all'||c.dataset.g.includes(genre));c.style.display=ok?'':'none';if(ok)n++});document.getElementById('empty').style.display=n?'none':'block'}
-document.getElementById('search').addEventListener('input',filter);document.querySelectorAll('.genre').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.genre').forEach(x=>x.classList.remove('active'));b.classList.add('active');genre=b.dataset.g;filter()}));cards.forEach(c=>c.addEventListener('click',()=>info(c.querySelector('b').textContent,c.dataset.desc+' این کارت نمونه است؛ صفحه جزئیات و پخش واقعی در مرحله بعد اضافه می‌شود.')));
-document.querySelectorAll('[data-to]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.to).scrollIntoView({behavior:'smooth'})}));document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.getElementById('search').focus()}if(e.key==='Escape')closeInfo()});
-</script>
-<button class="admin-entry" onclick="openAdmin()">⚙ پنل مدیریت</button>
-<div class="admin-overlay" id="adminOverlay" onclick="if(event.target===this)closeAdmin()">
- <section class="admin-panel">
-  <div class="admin-head"><h2>RYU.SAN | پنل مدیریت</h2><button class="admin-close" onclick="closeAdmin()">بستن ×</button></div>
-  <p class="admin-status" id="adminStatus">برای فعال‌شدن مدیریت، تنظیمات امن Supabase را در فایل وارد کن. راهنما داخل بسته قرار دارد.</p>
-  <div id="adminLogin">
-   <label>ایمیل مدیر</label><input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com">
-   <label>رمز عبور</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز حساب مدیر">
-   <div class="admin-actions"><button onclick="adminLogin()">ورود مدیر</button></div>
-  </div>
-  <div id="adminWorkspace" style="display:none">
-   <div class="admin-warning">فقط محتوایی را بارگذاری کن که مالک آن هستی یا اجازه انتشارش را داری. کلید service_role را هرگز در این سایت قرار نده.</div>
-   <h3 style="font-size:15px;margin:18px 0 6px">ثبت / ویرایش انیمه</h3>
-   <input id="animeId" type="hidden">
-   <div class="admin-grid">
-    <div><label>نام انیمه</label><input id="animeTitle" placeholder="مثلاً نام انیمه"></div>
-    <div><label>ژانرها (با ویرگول جدا کن)</label><input id="animeGenres" placeholder="اکشن, فانتزی"></div>
-   </div>
-   <label>آدرس تصویر پوستر</label><input id="animePoster" type="url" placeholder="https://...">
-   <label>توضیحات</label><textarea id="animeDescription" placeholder="خلاصه داستان..."></textarea>
-   <div class="admin-actions"><button onclick="saveAnime()">ذخیره انیمه</button><button class="secondary" onclick="resetAnimeForm()">پاک‌کردن فرم</button><button class="secondary" onclick="adminLogout()">خروج مدیر</button></div>
-   <h3 style="font-size:15px;margin:20px 0 6px">آرشیو انیمه‌ها</h3><div class="admin-list" id="adminAnimeList"></div>
-  </div>
- </section>
-</div>
-
-
+:root{color-scheme:dark;--bg:#090711;--surface:#12101d;--surface2:#191526;--line:#292238;--text:#f7f3ff;--muted:#a9a2b8;--purple:#9d4dff;--pink:#e45bd5;--gold:#f2c879;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 82% -8%,#59218b55,transparent 36%),radial-gradient(ellipse at 0% 50%,#33145a33,transparent 34%),linear-gradient(180deg,#0b0813,#090711 65%)}
+.wrap{width:min(1440px,100%);margin:auto;padding:0 34px}
+.header{height:78px;display:flex;align-items:center;gap:32px;border-bottom:1px solid #ffffff0d;position:sticky;top:0;z-index:20;background:#0b0913eF;backdrop-filter:blur(18px);padding:0 max(34px,calc((100vw - 1372px)/2))}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}.brand-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#d66bff,#6725bd);font-size:23px;font-weight:900;box-shadow:0 8px 28px #9d4dff44}.brand-name{font-size:20px;font-weight:900;letter-spacing:.5px}.brand-name span{color:#c77aff}.brand small{display:block;color:#9e91b4;font-size:9px;letter-spacing:2px;margin-top:-3px}
+.nav{display:flex;align-items:center;gap:24px;color:#b9b2c8;font-size:13px}.nav a{transition:.2s}.nav a:hover,.nav a.active{color:#fff}
+.header-actions{margin-right:auto;display:flex;align-items:center;gap:10px}.searchbox{position:relative;width:min(280px,28vw)}.searchbox input{width:100%;height:42px;border:1px solid var(--line);border-radius:13px;background:#171321;color:#fff;padding:0 42px 0 13px;outline:none;font-size:12px}.searchbox input:focus{border-color:#9d4dff;box-shadow:0 0 0 3px #9d4dff22}.search-icon{position:absolute;right:14px;top:8px;color:#bd7bff;font-size:18px}.icon-btn{height:40px;width:40px;border-radius:13px;border:1px solid var(--line);background:#171321;color:#e8ddf5;font-size:17px}
+.mobile-menu{display:none}
+.hero{margin:30px auto 0;min-height:430px;border:1px solid #ffffff13;border-radius:28px;overflow:hidden;position:relative;display:flex;align-items:center;background:radial-gradient(ellipse at 72% 45%,#7d36b8 0,#452061 19%,transparent 45%),linear-gradient(110deg,#100b1b 0%,#1b102b 52%,#32164b 100%);box-shadow:0 24px 80px #0005}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0914 0%,#0c0914d9 35%,transparent 75%),repeating-linear-gradient(130deg,transparent 0 45px,#ffffff08 46px 47px);pointer-events:none}
+.hero-orb{position:absolute;left:8%;top:12%;width:310px;height:310px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#f2d8ff,#a34de4 16%,#592a8b 48%,#261339 70%);filter:drop-shadow(0 0 55px #b65bff88);opacity:.85}
+.hero-orb:after{content:"龍";position:absolute;inset:0;display:grid;place-items:center;font-size:210px;font-weight:900;color:#ffffff55;text-shadow:0 12px 40px #160824;transform:rotate(-10deg)}
+.hero-copy{position:relative;z-index:2;padding:54px 58px;max-width:620px}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid #c17aff55;background:#2c1645aa;border-radius:30px;color:#e5c8ff;font-size:11px}.eyebrow i{width:6px;height:6px;border-radius:50%;background:#dca8ff;box-shadow:0 0 12px #dca8ff}
+.hero h1{font-size:clamp(38px,5vw,68px);line-height:1.13;margin:19px 0 12px;font-weight:900;letter-spacing:-1.5px}.hero h1 span{display:block;color:#d09aff;text-shadow:0 0 35px #a84cff55}.hero p{color:#c8bfd4;font-size:13px;line-height:2.1;max-width:430px;margin:0 0 23px}.hero-buttons{display:flex;gap:11px;flex-wrap:wrap}.btn{border:0;border-radius:13px;padding:12px 20px;font-size:12px;font-weight:800;transition:.2s}.btn-primary{background:linear-gradient(110deg,#b45cff,#762ee0);color:white;box-shadow:0 8px 25px #9d4dff44}.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.12)}.btn-ghost{background:#ffffff0b;border:1px solid #ffffff25;color:#f6edff}.hero-note{position:absolute;bottom:22px;left:28px;color:#ffffff75;font-size:10px;letter-spacing:1px}
+.section{padding:42px 0 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}.section-title{display:flex;align-items:center;gap:11px}.section-title .bar{width:4px;height:28px;border-radius:8px;background:linear-gradient(#d37aff,#7927cf)}.section-title h2{font-size:19px;margin:0;font-weight:800}.section-title p{margin:3px 0 0;color:var(--muted);font-size:10px}.text-link{color:#c78aff;font-size:11px}
+.filters{display:flex;gap:8px;overflow:auto;padding:3px 0 16px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.chip{white-space:nowrap;border:1px solid var(--line);background:#151220;color:#bcb3ca;border-radius:30px;padding:8px 15px;font-size:11px;transition:.2s}.chip:hover,.chip.active{background:#7d35c5;border-color:#a75bf2;color:white}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.anime-card{min-width:0;background:linear-gradient(180deg,#171322,#100e18);border:1px solid #ffffff10;border-radius:17px;overflow:hidden;transition:.25s;cursor:pointer}.anime-card:hover{transform:translateY(-5px);border-color:#a65bf266;box-shadow:0 15px 35px #0006}.poster{height:220px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 30%,var(--glow),transparent 35%),linear-gradient(145deg,var(--c1),var(--c2))}.poster:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#090711eF 100%),repeating-linear-gradient(120deg,transparent 0 26px,#ffffff08 27px 28px)}.poster-symbol{position:relative;font-size:72px;font-weight:900;color:#ffffffa8;text-shadow:0 8px 25px #0008;transform:rotate(-8deg)}.poster-label{position:absolute;top:12px;right:12px;background:#090711b8;border:1px solid #ffffff20;border-radius:20px;padding:4px 8px;font-size:9px;color:#f6eaff}.poster-index{position:absolute;bottom:10px;left:12px;font-size:10px;color:#ffffff88;letter-spacing:2px}.card-info{padding:12px 12px 14px}.card-info strong{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card-meta{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:9px;margin-top:7px}.rating{color:var(--gold)}.empty{display:none;text-align:center;padding:35px;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+.feature-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px}.feature{border:1px solid #ffffff10;border-radius:17px;padding:20px;background:linear-gradient(145deg,#171222,#100d18)}.feature-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#8b42c82b;color:#d4a0ff;font-size:18px;margin-bottom:12px}.feature strong{font-size:13px}.feature p{font-size:10px;color:var(--muted);line-height:1.9;margin:6px 0 0}
+.footer{margin-top:55px;padding:28px 0 100px;border-top:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;gap:18px;color:var(--muted);font-size:10px}.footer b{color:#e8d8f8;font-size:14px}
+.bottom-nav{display:none}
+.modal{display:none;position:fixed;inset:0;z-index:40;background:#05030bdc;backdrop-filter:blur(10px);padding:18px;align-items:center;justify-content:center}.modal.open{display:flex}.modal-box{width:min(570px,100%);max-height:90vh;overflow:auto;background:#151120;border:1px solid #69418a;border-radius:22px;padding:23px;box-shadow:0 25px 80px #000b}.modal-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.modal-top h3{margin:0;font-size:20px}.close{border:1px solid var(--line);background:#211a2d;color:#fff;border-radius:10px;padding:7px 11px}.modal-desc{color:#c1b7ce;line-height:2;font-size:12px}.modal-tags{display:flex;gap:7px;flex-wrap:wrap}.modal-tags span{background:#2b1c3c;color:#d7b6f4;border-radius:20px;padding:5px 10px;font-size:10px}
+.admin-trigger{position:fixed;left:18px;bottom:18px;z-index:25;border:1px solid #8951b8;background:#21132f;color:#f4eaff;border-radius:14px;padding:11px 15px;font-size:11px;box-shadow:0 8px 30px #0008}.admin-overlay{display:none;position:fixed;inset:0;z-index:50;background:#05030bea;backdrop-filter:blur(10px);padding:15px;overflow:auto;align-items:center;justify-content:center}.admin-overlay.open{display:flex}.admin-panel{width:min(720px,100%);max-height:94vh;overflow:auto;background:#151120;border:1px solid #704292;border-radius:20px;padding:22px}.admin-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.admin-head h2{font-size:17px;margin:0}.admin-panel label{display:block;font-size:11px;color:#c9b9d9;margin:12px 0 5px}.admin-panel input,.admin-panel textarea{width:100%;border:1px solid #3c2b50;border-radius:11px;background:#0d0a14;color:white;padding:11px;outline:none;font-size:12px}.admin-panel textarea{min-height:80px;resize:vertical}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.admin-actions button,.admin-item button{border:0;border-radius:10px;background:#853fd0;color:white;padding:9px 13px;font-size:11px}.admin-actions .secondary,.admin-item .secondary{background:#342641}.admin-status{font-size:11px;color:#c8a9e2;line-height:1.8}.admin-list{display:grid;gap:8px;margin-top:12px}.admin-item{display:flex;align-items:center;gap:10px;border:1px solid #382b49;background:#0e0b15;border-radius:12px;padding:9px}.admin-item img{width:40px;height:52px;object-fit:cover;border-radius:6px}.admin-item b{font-size:11px}.admin-item small{display:block;color:var(--muted);font-size:9px}.admin-item .item-actions{margin-right:auto;display:flex;gap:5px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.poster{height:205px}.nav{gap:15px}.header{gap:22px}}
+@media(max-width:800px){.wrap{padding:0 20px}.header{padding:0 20px;height:68px}.nav{display:none}.mobile-menu{display:block}.searchbox{width:min(250px,42vw)}.hero{min-height:390px}.hero-copy{padding:42px 34px;max-width:550px}.hero-orb{left:-40px;width:280px;height:280px;opacity:.5}.hero-orb:after{font-size:185px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:190px}}
+@media(max-width:560px){.wrap{padding:0 14px}.header{padding:0 14px;gap:12px}.brand-mark{width:37px;height:37px}.brand-name{font-size:17px}.brand small{font-size:8px}.searchbox{width:auto;flex:1}.searchbox input{height:38px;font-size:10px}.icon-btn{height:36px;width:36px}.hero{margin-top:16px;min-height:360px;border-radius:21px}.hero-copy{padding:32px 22px;max-width:90%}.hero h1{font-size:43px}.hero p{font-size:11px}.hero-orb{left:-90px;top:22%;width:240px;height:240px;opacity:.36}.hero-orb:after{font-size:155px}.hero-note{font-size:8px;left:14px}.section{padding-top:30px}.section-title h2{font-size:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.poster{height:190px}.card-info{padding:10px}.feature-strip{grid-template-columns:1fr;gap:9px;margin-top:30px}.feature{padding:15px}.footer{padding-bottom:95px;display:block;line-height:2.2}.bottom-nav{position:fixed;z-index:22;bottom:0;right:0;left:0;height:62px;display:flex;align-items:center;justify-content:space-around;background:#0e0b16f2;border-top:1px solid #ffffff16;backdrop-filter:blur(18px)}.bottom-nav a{font-size:9px;color:#bdb2ca;text-align:center}.bottom-nav a span{display:block;font-size:17px;margin-bottom:1px}.admin-trigger{bottom:75px;left:10px;padding:9px 12px}.admin-grid{grid-template-columns:1fr}.admin-panel{padding:15px}.admin-item{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="header">
+<a class="brand" href="#home"><span class="brand-mark">龍</span><span><span class="brand-name">RYU<span>.SAN</span></span><small>ANIME • YOUR UNIVERSE</small></span></a>
+<nav class="nav"><a class="active" href="#home">خانه</a><a href="#library">آرشیو انیمه</a><a href="#genres">ژانرها</a><a href="#features">امکانات</a></nav>
+<div class="header-actions"><label class="searchbox"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="جستجوی انیمه..." aria-label="جستجوی انیمه"></label><button class="icon-btn mobile-menu" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})" aria-label="رفتن به آرشیو">☰</button></div>
+</header>
+<main id="home" class="wrap">
+<section class="hero"><div class="hero-orb" aria-hidden="true"></div><div class="hero-copy"><span class="eyebrow"><i></i> دنیای داستان‌های فراموش‌نشدنی</span><h1>فراتر از خیال،<span>وارد دنیای انیمه شو.</span></h1><p>آثار موردعلاقه‌ات را کشف کن، در آرشیو بگرد و مجموعه شخصی انیمه‌هایت را در RYU.SAN بساز.</p><div class="hero-buttons"><button class="btn btn-primary" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})">کشف آرشیو　←</button><button class="btn btn-ghost" onclick="showInfo('به RYU.SAN خوش آمدی','این نسخه، ویترین و آرشیو معرفی انیمه‌هاست. بخش پخش قسمت‌ها پس از افزودن محتوای مجاز فعال می‌شود.')">درباره سایت</button></div></div><div class="hero-note">RYU.SAN — ANIME UNIVERSE</div></section>
+<section class="section" id="library"><div class="section-head"><div class="section-title"><span class="bar"></span><div><h2>آرشیو انیمه</h2><p>داستان بعدی موردعلاقه‌ات را پیدا کن</p></div></div><a class="text-link" href="#genres">مرور ژانرها　←</a></div>
+<div class="filters" id="genres"><button class="chip active" data-genre="all">همه آثار</button><button class="chip" data-genre="اکشن">اکشن</button><button class="chip" data-genre="فانتزی">فانتزی</button><button class="chip" data-genre="ماجراجویی">ماجراجویی</button><button class="chip" data-genre="درام">درام</button><button class="chip" data-genre="کمدی">کمدی</button><button class="chip" data-genre="عاشقانه">عاشقانه</button><button class="chip" data-genre="علمی تخیلی">علمی‌تخیلی</button><button class="chip" data-genre="هیجان‌انگیز">هیجان‌انگیز</button></div>
+<div class="grid" id="cards" aria-live="polite"></div><div class="empty" id="empty">نتیجه‌ای پیدا نشد. عبارت جستجو یا ژانر را تغییر بده.</div></section>
+<section class="feature-strip" id="features"><article class="feature"><div class="feature-icon">⌕</div><strong>جستجوی سریع</strong><p>عنوان آثار را جستجو کن و با فیلتر ژانرها سریع‌تر به نتیجه برس.</p></article><article class="feature"><div class="feature-icon">▤</div><strong>آرشیو قابل مدیریت</strong><p>مدیر سایت می‌تواند عنوان، ژانر، پوستر و توضیحات انیمه‌ها را ثبت و ویرایش کند.</p></article><article class="feature"><div class="feature-icon">✦</div><strong>طراحی واکنش‌گرا</strong><p>تجربه‌ای هماهنگ برای موبایل، تبلت و صفحه‌نمایش‌های بزرگ.</p></article></section>
+<footer class="footer"><div><b>RYU.SAN</b><div>دنیای انیمه، با سلیقه تو.</div></div><div>© <span id="year"></span> RYU.SAN — ساخته‌شده برای طرفداران انیمه</div></footer>
+</main>
+<nav class="bottom-nav"><a href="#home"><span>⌂</span>خانه</a><a href="#library"><span>▦</span>آرشیو</a><a href="#genres"><span>◇</span>ژانرها</a><a href="#features"><span>✦</span>امکانات</a></nav>
+<button class="admin-trigger" onclick="openAdmin()">⚙ پنل مدیریت</button>
+<div class="modal" id="detailModal" onclick="if(event.target===this)closeModal()"><section class="modal-box"><div class="modal-top"><h3 id="detailTitle"></h3><button class="close" onclick="closeModal()">بستن ×</button></div><p class="modal-desc" id="detailDesc"></p><div class="modal-tags" id="detailTags"></div><p class="modal-desc" id="playNote">برای فعال شدن تماشای قسمت‌ها، باید فهرست قسمت‌ها و لینک ویدئوی مجاز به سایت اضافه شود.</p></section></div>
+<div class="admin-overlay" id="adminOverlay" onclick="if(event.target===this)closeAdmin()"><section class="admin-panel"><div class="admin-head"><h2>RYU.SAN | مدیریت محتوا</h2><button class="close" onclick="closeAdmin()">بستن ×</button></div><p class="admin-status" id="adminStatus">برای ورود، از حساب مدیر تأییدشده در Supabase استفاده کن.</p>
+<div id="adminLogin"><label>ایمیل مدیر</label><input id="adminEmail" type="email" autocomplete="username" placeholder="ایمیل حساب مدیر"><label>رمز عبور</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز حساب مدیر"><div class="admin-actions"><button onclick="adminLogin()">ورود مدیر</button></div></div>
+<div id="adminWorkspace" hidden><p class="admin-status">فقط محتوایی را منتشر کن که مالک آن هستی یا مجوز انتشارش را داری. کلید محرمانه service_role نباید در مرورگر قرار بگیرد.</p><input id="animeId" type="hidden"><div class="admin-grid"><div><label>نام انیمه</label><input id="animeTitle" placeholder="نام انیمه"></div><div><label>ژانرها (با ویرگول جدا کن)</label><input id="animeGenres" placeholder="اکشن, فانتزی"></div></div><label>آدرس پوستر</label><input id="animePoster" type="url" placeholder="https://..."><label>توضیحات</label><textarea id="animeDescription" placeholder="خلاصه داستان..."></textarea><div class="admin-actions"><button onclick="saveAnime()">ذخیره انیمه</button><button class="secondary" onclick="resetForm()">پاک‌کردن فرم</button><button class="secondary" onclick="adminLogout()">خروج مدیر</button></div><h3 style="font-size:14px;margin:22px 0 8px">آثار ثبت‌شده</h3><div class="admin-list" id="adminList"></div></div>
+</section></div>
+<div class="modal" id="infoModal" onclick="if(event.target===this)closeInfo()"><section class="modal-box"><div class="modal-top"><h3 id="infoTitle"></h3><button class="close" onclick="closeInfo()">بستن ×</button></div><p class="modal-desc" id="infoText"></p></section></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* Configure with your Supabase project URL and anon/publishable key.
-   Never put a service_role/secret key in browser code. */
-const RYU_SUPABASE_URL = "https://jrkrsixgeghuelfufcdu.supabase.co";
-const RYU_SUPABASE_ANON_KEY = "sb_publishable_1btGXK2nSZysFYS5RMzbMA_afcLFYXt";
-let ryuSupabase = null;
-function adminStatus(msg){const el=document.getElementById('adminStatus');if(el)el.textContent=msg}
-function supabaseReady(){
- if(!window.supabase){adminStatus('اتصال Supabase بارگذاری نشد؛ اینترنت را بررسی کن.');return false}
- if(RYU_SUPABASE_URL.includes('PASTE_')||RYU_SUPABASE_ANON_KEY.includes('PASTE_')){
-  adminStatus('اتصال هنوز تنظیم نشده است. راهنمای SETUP-FA را دنبال کن و دو مقدار عمومی پروژه را در کد جایگزین کن.');return false;
- }
- if(!ryuSupabase)ryuSupabase=window.supabase.createClient(RYU_SUPABASE_URL,RYU_SUPABASE_ANON_KEY);
- return true;
-}
-function openAdmin(){document.getElementById('adminOverlay').classList.add('open');if(!supabaseReady())return;checkAdminSession()}
+const SUPABASE_URL='https://jrkrsixgeghuelfufcdu.supabase.co';
+const SUPABASE_KEY='sb_publishable_1btGXK2nSZysFYS5RMzbMA_afcLFYXt';
+let db=null,activeGenre='all',animeData=[];
+const demo=[
+ {id:'demo-1',title:'حمله به تایتان',genres:['اکشن','درام'],description:'داستانی درباره آزادی، بقا و رازهای دیوارها.',symbol:'巨',c1:'#a85b48',c2:'#211323',glow:'#edb17b',rating:'9.1'},
+ {id:'demo-2',title:'شیطان‌کش',genres:['اکشن','فانتزی'],description:'سفر تانجیرو برای محافظت از خانواده‌اش.',symbol:'鬼',c1:'#267c70',c2:'#11182c',glow:'#8ae2c8',rating:'8.9'},
+ {id:'demo-3',title:'سولو لولینگ',genres:['اکشن','فانتزی'],description:'ماجرای شکارچی‌ای که مسیر زندگی‌اش تغییر می‌کند.',symbol:'影',c1:'#51419b',c2:'#0b1020',glow:'#a58aff',rating:'9.0'},
+ {id:'demo-4',title:'وان پیس',genres:['ماجراجویی','کمدی'],description:'ماجرایی درباره دوستی، آزادی و گنج افسانه‌ای.',symbol:'海',c1:'#bd7a32',c2:'#17416a',glow:'#f5d17c',rating:'8.8'},
+ {id:'demo-5',title:'خانواده جاسوس',genres:['کمدی','اکشن'],description:'خانواده‌ای غیرمعمول با رازهای پنهان.',symbol:'秘密',c1:'#54858a',c2:'#251631',glow:'#a7e4dc',rating:'8.7'},
+ {id:'demo-6',title:'هایکیو',genres:['ورزشی','درام'],description:'تلاش یک تیم والیبال برای رسیدن به قله.',symbol:'飛',c1:'#bd642c',c2:'#2a1725',glow:'#ffd08a',rating:'8.7'},
+ {id:'demo-7',title:'فریرن',genres:['فانتزی','ماجراجویی'],description:'سفری آرام درباره زمان، خاطره و دوستی.',symbol:'葬',c1:'#4c7194',c2:'#171c35',glow:'#b8d7f5',rating:'9.2'},
+ {id:'demo-8',title:'هیوکا',genres:['معمایی','درام'],description:'رازهای کوچک زندگی روزمره و کنجکاوی‌های دبیرستانی.',symbol:'氷',c1:'#548b91',c2:'#1a2336',glow:'#a6e6e9',rating:'8.1'}
+];
+function getDb(){if(!window.supabase)return null;if(!db)db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);return db}
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function renderCards(){const q=document.getElementById('search').value.trim().toLocaleLowerCase();const filtered=animeData.filter(a=>{const title=(a.title||'').toLocaleLowerCase(),genres=(a.genres||[]).join(' ').toLocaleLowerCase();return(title.includes(q)||genres.includes(q))&&(activeGenre==='all'||(a.genres||[]).includes(activeGenre))});const host=document.getElementById('cards');host.innerHTML='';filtered.forEach((a,i)=>{const card=document.createElement('article');card.className='anime-card';const poster=document.createElement('div');poster.className='poster';poster.style.setProperty('--c1',a.c1||'#54206e');poster.style.setProperty('--c2',a.c2||'#10091b');poster.style.setProperty('--glow',a.glow||'#9b59c9');if(a.poster_url){poster.style.backgroundImage='linear-gradient(0deg,#090711eF,transparent 75%),url("'+String(a.poster_url).replace(/["\\]/g,'')+'")';poster.style.backgroundSize='cover';poster.style.backgroundPosition='center'}else{const symbol=document.createElement('span');symbol.className='poster-symbol';symbol.textContent=a.symbol||'✦';poster.append(symbol)}const label=document.createElement('span');label.className='poster-label';label.textContent='RYU PICK';poster.append(label);const index=document.createElement('span');index.className='poster-index';index.textContent=String(i+1).padStart(2,'0');poster.append(index);const info=document.createElement('div');info.className='card-info';const title=document.createElement('strong');title.textContent=a.title||'بدون عنوان';const meta=document.createElement('div');meta.className='card-meta';const genres=document.createElement('span');genres.textContent=(a.genres||[]).slice(0,2).join(' • ')||'بدون ژانر';const rating=document.createElement('span');rating.className='rating';rating.textContent=a.rating?'★ '+a.rating:'✦ منتخب';meta.append(genres,rating);info.append(title,meta);card.append(poster,info);card.addEventListener('click',()=>showDetails(a));host.append(card)});document.getElementById('empty').style.display=filtered.length?'none':'block'}
+function setAnime(data){animeData=data;renderCards()}
+async function loadPublicAnime(){const client=getDb();if(!client){setAnime(demo);return}const {data,error}=await client.from('anime').select('id,title,genres,poster_url,description,created_at').order('created_at',{ascending:false});if(error){console.warn('Public anime query failed:',error.message);setAnime(demo);return}setAnime(data&&data.length?data:demo)}
+function showDetails(a){document.getElementById('detailTitle').textContent=a.title||'انیمه';document.getElementById('detailDesc').textContent=a.description||'توضیحی برای این اثر ثبت نشده است.';const tags=document.getElementById('detailTags');tags.innerHTML='';(a.genres||[]).forEach(g=>{const tag=document.createElement('span');tag.textContent=g;tags.append(tag)});document.getElementById('detailModal').classList.add('open')}
+function closeModal(){document.getElementById('detailModal').classList.remove('open')}
+function showInfo(title,txt){document.getElementById('infoTitle').textContent=title;document.getElementById('infoText').textContent=txt;document.getElementById('infoModal').classList.add('open')}
+function closeInfo(){document.getElementById('infoModal').classList.remove('open')}
+document.getElementById('search').addEventListener('input',renderCards);
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeGenre=b.dataset.genre;renderCards()}));
+document.getElementById('year').textContent=new Date().getFullYear();
+function openAdmin(){document.getElementById('adminOverlay').classList.add('open');checkSession()}
 function closeAdmin(){document.getElementById('adminOverlay').classList.remove('open')}
-async function checkAdminSession(){
- if(!supabaseReady())return;
- const {data,error}=await ryuSupabase.auth.getSession();
- if(error){adminStatus('خطا در بررسی ورود: '+error.message);return}
- if(data.session){document.getElementById('adminLogin').style.display='none';document.getElementById('adminWorkspace').style.display='block';await loadAdminAnime()}
- else{document.getElementById('adminLogin').style.display='block';document.getElementById('adminWorkspace').style.display='none';adminStatus('برای مدیریت، با حساب مدیر وارد شو.')}
-}
-async function adminLogin(){
- if(!supabaseReady())return;
- const email=document.getElementById('adminEmail').value.trim(),password=document.getElementById('adminPassword').value;
- const {error}=await ryuSupabase.auth.signInWithPassword({email,password});
- if(error){adminStatus('ورود انجام نشد: '+error.message);return}
- document.getElementById('adminPassword').value='';await checkAdminSession();adminStatus('ورود موفق بود.')
-}
-async function adminLogout(){if(!ryuSupabase)return;await ryuSupabase.auth.signOut();document.getElementById('adminWorkspace').style.display='none';document.getElementById('adminLogin').style.display='block';adminStatus('از حساب مدیر خارج شدی.')}
-function resetAnimeForm(){['animeId','animeTitle','animeGenres','animePoster','animeDescription'].forEach(id=>document.getElementById(id).value='')}
-async function saveAnime(){
- if(!supabaseReady())return;
- const title=document.getElementById('animeTitle').value.trim();
- if(!title){adminStatus('نام انیمه را وارد کن.');return}
- const payload={title,genres:document.getElementById('animeGenres').value.split(',').map(x=>x.trim()).filter(Boolean),poster_url:document.getElementById('animePoster').value.trim()||null,description:document.getElementById('animeDescription').value.trim()||null};
- const id=document.getElementById('animeId').value;
- const result=id?await ryuSupabase.from('anime').update(payload).eq('id',id):await ryuSupabase.from('anime').insert(payload);
- if(result.error){adminStatus('ذخیره نشد: '+result.error.message);return}
- adminStatus('انیمه ذخیره شد.');resetAnimeForm();await loadAdminAnime();await loadPublicAnime();
-}
-async function loadAdminAnime(){
- const {data,error}=await ryuSupabase.from('anime').select('*').order('created_at',{ascending:false});
- if(error){adminStatus('دریافت آرشیو ناموفق بود: '+error.message+' — جدول‌ها و دسترسی‌ها را طبق راهنما بساز.');return}
- const list=document.getElementById('adminAnimeList');list.innerHTML='';
- if(!data.length){list.textContent='هنوز انیمه‌ای ثبت نشده است.';return}
- data.forEach(a=>{
-  const item=document.createElement('div');item.className='admin-item';
-  const img=document.createElement('img');img.src=a.poster_url||'';img.alt='';
-  const info=document.createElement('div');info.style.flex='1';
-  const title=document.createElement('b');title.textContent=a.title;
-  const small=document.createElement('small');small.textContent=(a.genres||[]).join('، ');
-  info.append(title,small);
-  const actions=document.createElement('div');actions.className='item-actions';
-  const edit=document.createElement('button');edit.textContent='ویرایش';edit.onclick=()=>{document.getElementById('animeId').value=a.id;document.getElementById('animeTitle').value=a.title||'';document.getElementById('animeGenres').value=(a.genres||[]).join(', ');document.getElementById('animePoster').value=a.poster_url||'';document.getElementById('animeDescription').value=a.description||'';window.scrollTo(0,0)};
-  const del=document.createElement('button');del.className='secondary';del.textContent='حذف';del.onclick=()=>deleteAnime(a.id,a.title);
-  actions.append(edit,del);item.append(img,info,actions);list.append(item);
- });
-}
-async function deleteAnime(id,title){
- if(!confirm('انیمه «'+title+'» حذف شود؟'))return;
- const {error}=await ryuSupabase.from('anime').delete().eq('id',id);
- if(error){adminStatus('حذف انجام نشد: '+error.message);return}
- adminStatus('انیمه حذف شد.');await loadAdminAnime();await loadPublicAnime();
-}
-async function loadPublicAnime(){
- if(!supabaseReady())return;
- const {data,error}=await ryuSupabase.from('anime').select('id,title,genres,poster_url,description').order('created_at',{ascending:false});
- if(error||!data)return;
- const cardsEl=document.getElementById('cards');cardsEl.innerHTML='';
- data.forEach(a=>{
-  const card=document.createElement('article');card.className='card';card.dataset.title=a.title||'';card.dataset.g=(a.genres||[]).join(' ');card.dataset.desc=a.description||'';
-  const poster=document.createElement('div');poster.className='poster';poster.style.cssText='--a:#54206e;--b:#10091b';
-  if(a.poster_url){poster.style.backgroundImage='linear-gradient(0deg,#07040eaa,transparent),url('+JSON.stringify(a.poster_url)+')';poster.style.backgroundSize='cover';poster.style.backgroundPosition='center'}
-  else{poster.innerHTML='<span class="figure">✦</span>'}
-  const info=document.createElement('div');info.className='cardinfo';const b=document.createElement('b');b.textContent=a.title;const small=document.createElement('small');small.textContent=(a.genres||[]).join(' | ');info.append(b,small);card.append(poster,info);
-  card.addEventListener('click',()=>infoModalSafe(a.title,a.description||'اطلاعات بیشتری ثبت نشده است.'));cardsEl.append(card);
- });
- if(typeof filter==='function')filter();
-}
-function infoModalSafe(title,description){
- if(typeof info==='function'){info(title,description);return}
- alert(title+'\n'+description);
-}
-document.addEventListener('DOMContentLoaded',()=>{if(!RYU_SUPABASE_URL.includes('PASTE_'))loadPublicAnime()});
+function status(msg){document.getElementById('adminStatus').textContent=msg}
+async function checkSession(){const client=getDb();if(!client){status('کتابخانه اتصال بارگذاری نشده؛ اتصال اینترنت را بررسی کن.');return}const {data,error}=await client.auth.getSession();if(error){status('خطا: '+error.message);return}const logged=!!data.session;document.getElementById('adminLogin').hidden=logged;document.getElementById('adminWorkspace').hidden=!logged;if(logged)await loadAdmin()}
+async function adminLogin(){const client=getDb();if(!client)return;const email=document.getElementById('adminEmail').value.trim(),password=document.getElementById('adminPassword').value;const {error}=await client.auth.signInWithPassword({email,password});if(error){status('ورود ناموفق بود: '+error.message);return}document.getElementById('adminPassword').value='';status('ورود موفق بود.');await checkSession()}
+async function adminLogout(){const client=getDb();if(client)await client.auth.signOut();document.getElementById('adminWorkspace').hidden=true;document.getElementById('adminLogin').hidden=false;status('از حساب مدیر خارج شدی.')}
+function resetForm(){['animeId','animeTitle','animeGenres','animePoster','animeDescription'].forEach(id=>document.getElementById(id).value='')}
+async function saveAnime(){const client=getDb();if(!client)return;const title=document.getElementById('animeTitle').value.trim();if(!title){status('نام انیمه را وارد کن.');return}const payload={title,genres:document.getElementById('animeGenres').value.split(',').map(x=>x.trim()).filter(Boolean),poster_url:document.getElementById('animePoster').value.trim()||null,description:document.getElementById('animeDescription').value.trim()||null};const id=document.getElementById('animeId').value;const result=id?await client.from('anime').update(payload).eq('id',id):await client.from('anime').insert(payload);if(result.error){status('ذخیره نشد: '+result.error.message);return}status('انیمه ذخیره شد.');resetForm();await loadAdmin();await loadPublicAnime()}
+async function loadAdmin(){const client=getDb();if(!client)return;const {data,error}=await client.from('anime').select('*').order('created_at',{ascending:false});if(error){status('دریافت آرشیو ناموفق بود: '+error.message);return}const list=document.getElementById('adminList');list.innerHTML='';if(!data.length){list.textContent='هنوز اثری ثبت نشده است.';return}data.forEach(a=>{const item=document.createElement('div');item.className='admin-item';if(a.poster_url){const img=document.createElement('img');img.src=a.poster_url;img.alt='';item.append(img)}const title=document.createElement('div');title.style.flex='1';const b=document.createElement('b');b.textContent=a.title;const small=document.createElement('small');small.textContent=(a.genres||[]).join('، ');title.append(b,small);const actions=document.createElement('div');actions.className='item-actions';const edit=document.createElement('button');edit.textContent='ویرایش';edit.onclick=()=>{document.getElementById('animeId').value=a.id;document.getElementById('animeTitle').value=a.title||'';document.getElementById('animeGenres').value=(a.genres||[]).join(', ');document.getElementById('animePoster').value=a.poster_url||'';document.getElementById('animeDescription').value=a.description||'';document.getElementById('animeTitle').focus()};const del=document.createElement('button');del.className='secondary';del.textContent='حذف';del.onclick=()=>deleteAnime(a.id,a.title);actions.append(edit,del);item.append(title,actions);list.append(item)})}
+async function deleteAnime(id,title){if(!confirm('«'+title+'» حذف شود؟'))return;const client=getDb();const {error}=await client.from('anime').delete().eq('id',id);if(error){status('حذف ناموفق بود: '+error.message);return}status('اثر حذف شد.');await loadAdmin();await loadPublicAnime()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeInfo();closeAdmin()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.getElementById('search').focus()}});
+loadPublicAnime();
 </script>
-
 </body></html>
