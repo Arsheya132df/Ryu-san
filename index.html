@@ -706,6 +706,14 @@ async function fetchCatalog(page=1){
   const payload=await response.json();if(req!==catalogRequest)return;
   const rows=(payload.data||[]).map(normalizeCatalogItem).filter(a=>a.title);
   if(!rows.length&&q)throw new Error('برای این جستجو نتیجه‌ای پیدا نشد.');
+  await Promise.all(rows.map(async a=>{
+   const originalTitle=a.title;
+   a.title=await translateToPersian(originalTitle);
+   a.genres=await Promise.all((a.genres||[]).map(translateToPersian));
+   if(a.description)a.description=await translateToPersian(a.description);
+   a.type=faAnimeType(a.type);
+   a.status=faAnimeStatus(a.status);
+  }));
   catalogPage=page;catalogHasNext=!!payload.pagination?.has_next_page;
   setAnime(rows);renderCatalogPagination();
   if(status)status.textContent=rows.length+' عنوان در این صفحه • اطلاعات و پوسترها از آرشیو جهانی';
@@ -863,18 +871,22 @@ async function showDetails(a){
    if(!resp.ok)throw new Error('جزئیات دریافت نشد');
    const payload=await resp.json(),d=payload.data||{};
    host.innerHTML='';
+   const seasonNames={winter:'زمستان',spring:'بهار',summer:'تابستان',fall:'پاییز'};
+   const sourceNames={manga:'مانگا',light_novel:'لایت ناول',visual_novel:'رمان تصویری',original:'داستان原创',game:'بازی',novel:'رمان',other:'سایر'};
+   const translatedSynopsis=await translateToPersian(d.synopsis||a.description||'');
+   const translatedLists=await Promise.all([d.genres,d.themes,d.demographics,d.studios,d.producers,d.licensors].map(async list=>Array.isArray(list)?Promise.all(list.map(async item=>({...item,name:await translateToPersian(item.name||String(item))}))):list));
    const facts=[
-    ['نوع',d.type||a.type],['وضعیت',d.status||a.status],['قسمت‌ها',d.episodes??a.episodes],
-    ['سال',d.year||a.year],['فصل',d.season&&d.year?d.season+' '+d.year:d.season],
-    ['مدت هر قسمت',d.duration],['رده‌بندی',d.rating],['منبع',d.source],
+    ['نوع',faAnimeType(d.type||a.type)],['وضعیت',faAnimeStatus(d.status||a.status)],['قسمت‌ها',d.episodes??a.episodes],
+    ['سال انتشار',d.year||a.year],['فصل پخش',d.season?(seasonNames[String(d.season).toLowerCase()]||await translateToPersian(d.season)):null],
+    ['مدت هر قسمت',d.duration?await translateToPersian(d.duration):null],['رده‌بندی سنی',d.rating?await translateToPersian(d.rating):null],['منبع اقتباس',d.source?(sourceNames[d.source]||await translateToPersian(d.source)):null],
     ['امتیاز',d.score??a.rating],['رتبه',d.rank?('#'+d.rank):null],['محبوبیت',d.popularity?('#'+d.popularity):null]
    ].filter(x=>x[1]!==null&&x[1]!==undefined&&x[1]!=='');
    const factGrid=document.createElement('div');factGrid.className='profile-facts';
    facts.forEach(([k,v])=>{const cell=document.createElement('div');cell.className='profile-fact';const small=document.createElement('small');small.textContent=k;const strong=document.createElement('b');strong.textContent=String(v);cell.append(small,strong);factGrid.append(cell)});
    section('مشخصات اثر',factGrid);
-   const synopsis=d.synopsis||a.description||'خلاصه داستانی ثبت نشده است.';
+   const synopsis=translatedSynopsis||'خلاصه داستانی ثبت نشده است.';
    section('خلاصه داستان',paragraph(synopsis));
-   const lists=[['ژانرها',d.genres],['موضوعات',d.themes],['گروه سنی',d.demographics],['استودیوها',d.studios],['تهیه‌کنندگان',d.producers],['مجوزدهندگان',d.licensors]];
+   const lists=[['ژانرها',translatedLists[0]],['موضوعات',translatedLists[1]],['گروه سنی',translatedLists[2]],['استودیوها',translatedLists[3]],['تهیه‌کنندگان',translatedLists[4]],['مجوزدهندگان',translatedLists[5]]];
    lists.forEach(([title,items])=>{if(!Array.isArray(items)||!items.length)return;const wrap=document.createElement('div');wrap.className='profile-tags';items.forEach(item=>{const tag=document.createElement('span');tag.textContent=item.name||String(item);wrap.append(tag)});section(title,wrap)});
    const buttons=document.createElement('div');buttons.className='profile-links';
    const infoLink=linkButton(d.url||a.external_url,'صفحه اطلاعات و منبع ↗');if(infoLink)buttons.append(infoLink);
@@ -886,7 +898,7 @@ async function showDetails(a){
    if(relations.length){const relWrap=document.createElement('div');relWrap.className='profile-relations';relations.forEach(group=>{(group.entry||[]).forEach(entry=>{const item=document.createElement('div');item.className='profile-relation';const name=document.createElement('b');name.textContent=entry.name||'اثر مرتبط';const kind=document.createElement('small');kind.textContent=group.relation||'مرتبط';item.append(name,kind);relWrap.append(item)})});if(relWrap.childElementCount)section('آثار مرتبط',relWrap)}
    try{
     const cr=await fetch(CATALOG_API+'/anime/'+encodeURIComponent(id)+'/characters?sfw-strict');
-    if(cr.ok){const cp=await cr.json(),items=(cp.data||[]).slice(0,8);if(items.length){const grid=document.createElement('div');grid.className='profile-characters';items.forEach(entry=>{const c=entry.character||{},card=document.createElement('div');card.className='profile-character';const img=document.createElement('img');img.loading='lazy';img.alt='';img.referrerPolicy='no-referrer';img.src=c.images?.webp?.image_url||c.images?.jpg?.image_url||'';const name=document.createElement('b');name.textContent=c.name||'شخصیت';const role=document.createElement('small');role.textContent=entry.role||'شخصیت';card.append(img,name,role);grid.append(card)});section('شخصیت‌ها',grid)}}
+    if(cr.ok){const cp=await cr.json(),items=(cp.data||[]).slice(0,8);if(items.length){const grid=document.createElement('div');grid.className='profile-characters';for(const entry of items){const c=entry.character||{},card=document.createElement('div');card.className='profile-character';const img=document.createElement('img');img.loading='lazy';img.alt='';img.referrerPolicy='no-referrer';img.src=c.images?.webp?.image_url||c.images?.jpg?.image_url||'';const name=document.createElement('b');name.textContent=await translateToPersian(c.name||'شخصیت');const role=document.createElement('small');role.textContent=await translateToPersian(entry.role||'شخصیت');card.append(img,name,role);grid.append(card)}section('شخصیت‌ها',grid)}}
    }catch(e){console.info('Character list unavailable',e)}
    section('درباره پخش',paragraph('این پرونده برای معرفی و شناخت اثر است. پخش قسمت‌ها فقط از طریق منابع رسمی و دارای مجوز ارائه می‌شود.'));
   }catch(e){host.innerHTML='';section('اطلاعات اثر',paragraph('جزئیات آنلاین در دسترس نیست؛ اتصال را بررسی کن و بعداً دوباره تلاش کن.'));await renderReviewPanel(a,host)}
@@ -1017,15 +1029,23 @@ async function saveScheduledEpisode(){
  const {data}=await c.auth.getUser();const scheduleId=document.getElementById('scheduleId').value;const payload={external_anime_id,anime_title,episode_number,release_at,source_url,created_by:data.user.id};const result=scheduleId?await c.from('anime_release_schedule').update(payload).eq('id',scheduleId):await c.from('anime_release_schedule').insert(payload);
  status(result.error?'ثبت زمان ناموفق: '+result.error.message:(scheduleId?'زمان انتشار ویرایش شد.':'زمان انتشار ثبت شد.'));if(!result.error){resetScheduleForm();await loadAdminSchedule();loadSchedule()}
 }
-async function translateNewsToPersian(value){
+const persianTranslationCache=new Map();
+async function translateToPersian(value){
  const source=String(value||'').trim();if(!source)return '';
+ if(/[\u0600-\u06FF]/.test(source))return source;
+ if(persianTranslationCache.has(source))return persianTranslationCache.get(source);
  try{
   const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=fa&dt=t&q='+encodeURIComponent(source);
   const response=await fetch(url);if(!response.ok)throw new Error('translation unavailable');
-  const data=await response.json();const translated=(data[0]||[]).map(part=>part[0]||'').join('').trim();
-  return translated||source;
+  const data=await response.json();const translated=(data[0]||[]).map(part=>part[0]||'').join('').trim()||source;
+  persianTranslationCache.set(source,translated);return translated;
  }catch{return source}
 }
+function faAnimeStatus(value){
+ const map={Finished:'پایان‌یافته','Currently Airing':'در حال پخش','Not yet aired':'هنوز پخش نشده',Airing:'در حال پخش',Complete:'تکمیل‌شده'};
+ return map[value]||value||'نامشخص';
+}
+async function translateNewsToPersian(value){return translateToPersian(value)}
 let newsPage=1;
 async function loadAnimeNews(page=1,append=false){
  const host=document.getElementById('newsGrid');if(!host)return;
@@ -1070,12 +1090,12 @@ async function loadAnimeNews(page=1,append=false){
 async function loadTopCharacters(){
  const host=document.getElementById('characterGrid');if(!host)return;host.innerHTML='<div class="personal-empty">در حال دریافت شخصیت‌ها…</div>';
  try{const res=await fetch(CATALOG_API+'/top/characters?limit=12&sfw-strict');if(!res.ok)throw new Error();const payload=await res.json();host.innerHTML='';
- (payload.data||[]).forEach(x=>{const ch=x.character||x;const card=document.createElement('article');card.className='community-card';const img=ch.images?.webp?.image_url||ch.images?.jpg?.image_url;if(img){const im=document.createElement('img');im.src=img;im.loading='lazy';im.alt='';card.append(im)}const title=document.createElement('b');title.textContent=ch.name||'شخصیت';const desc=document.createElement('p');desc.textContent='محبوبیت: '+(x.favorites??ch.favorites??'نامشخص');const btn=document.createElement('button');btn.className='catalog-mode';btn.textContent='اطلاعات شخصیت';btn.onclick=()=>showCharacter(ch.mal_id);card.append(title,desc,btn);host.append(card)});
+ for(const x of (payload.data||[])){const ch=x.character||x;const card=document.createElement('article');card.className='community-card';const img=ch.images?.webp?.image_url||ch.images?.jpg?.image_url;if(img){const im=document.createElement('img');im.src=img;im.loading='lazy';im.alt='';card.append(im)}const title=document.createElement('b');title.textContent=await translateToPersian(ch.name||'شخصیت');const desc=document.createElement('p');desc.textContent='میزان محبوبیت: '+(x.favorites??ch.favorites??'نامشخص');const btn=document.createElement('button');btn.className='catalog-mode';btn.textContent='اطلاعات شخصیت';btn.onclick=()=>showCharacter(ch.mal_id);card.append(title,desc,btn);host.append(card)}
  if(!host.children.length)host.textContent='شخصیتی برای نمایش دریافت نشد.';
  }catch(e){host.textContent='فهرست شخصیت‌ها موقتاً در دسترس نیست.'}
 }
 async function showCharacter(id){
- try{const res=await fetch(CATALOG_API+'/characters/'+id+'/full?sfw-strict');if(!res.ok)throw new Error();const payload=await res.json();const c=payload.data||{};showInfo(c.name||'شخصیت انیمه',String(c.about||'زندگی‌نامه‌ای ثبت نشده است.').slice(0,1800))}catch(e){showInfo('اطلاعات شخصیت','جزئیات این شخصیت فعلاً دریافت نشد.')}
+ try{const res=await fetch(CATALOG_API+'/characters/'+id+'/full?sfw-strict');if(!res.ok)throw new Error();const payload=await res.json();const c=payload.data||{};showInfo(await translateToPersian(c.name||'شخصیت انیمه'),await translateToPersian(String(c.about||'زندگی‌نامه‌ای ثبت نشده است.').slice(0,1800)))}catch(e){showInfo('اطلاعات شخصیت','جزئیات این شخصیت فعلاً دریافت نشد.')}
 }
 async function loadAdminUsers(){
  const c=getDb(),host=document.getElementById('adminUsersList');host.textContent='در حال دریافت…';const {data,error}=await c.functions.invoke('admin-users',{body:{action:'list',page:1}});
