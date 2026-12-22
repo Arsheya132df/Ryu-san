@@ -16,5 +16,26 @@
       "type": "image/svg+xml",
       "purpose": "any"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "آرشیو انیمه",
+      "short_name": "آرشیو",
+      "url": "./#library"
+    },
+    {
+      "name": "لیست شخصی من",
+      "short_name": "لیست من",
+      "url": "./#myList"
+    },
+    {
+      "name": "تقویم پخش",
+      "short_name": "تقویم",
+      "url": "./#schedule"
+    }
+  ],
+  "categories": [
+    "entertainment",
+    "lifestyle"
   ]
 }
