@@ -554,7 +554,7 @@ async function loadCommunity(){
  const ids=[...new Set(posts.map(p=>p.user_id))],[{data:profiles}, {data:likes}, {data:replies}, {data:myLikes}] = await Promise.all([
  c.from('user_profiles').select('user_id,display_name,avatar_url').in('user_id',ids),
  c.from('community_post_likes').select('post_id'),
- c.from('community_replies').select('id,post_id,user_id,body,created_at').in('post_id',posts.map(p=>p.id)).order('created_at'),
+ c.from('community_replies').select('id,post_id,user_id,body,created_at').eq('is_hidden',false).in('post_id',posts.map(p=>p.id)).order('created_at'),
  user?c.from('community_post_likes').select('post_id').eq('user_id',user.id):Promise.resolve({data:[]})
  ]);
  const profileMap=new Map((profiles||[]).map(p=>[p.user_id,p]));const mine=new Set((myLikes||[]).map(x=>x.post_id));host.innerHTML='';
