@@ -888,35 +888,27 @@ function normalizeCatalogItem(x){
 }
 async function fetchCatalog(page=1){
  const req=++catalogRequest;catalogLoading=true;
- const status=document.getElementById('catalogStatus');if(status)status.textContent='در حال دریافت اطلاعات آرشیو…';
- const q=document.getElementById('search').value.trim();
+ const status=document.getElementById('catalogStatus');if(status)status.textContent='در حال دریافت آرشیو داخلی RYU.SAN…';
+ const client=getDb();if(!client){if(status)status.textContent='اتصال پایگاه داده در دسترس نیست.';catalogLoading=false;return}
  try{
-  const response=await fetch(catalogUrl(page),{headers:{'Accept':'application/json'}});
-  if(!response.ok)throw new Error('پاسخ سرویس آرشیو: '+response.status);
-  const payload=await response.json();if(req!==catalogRequest)return;
-  const rows=(payload.data||[]).map(normalizeCatalogItem).filter(a=>a.title);
-  if(!rows.length&&q)throw new Error('برای این جستجو نتیجه‌ای پیدا نشد.');
-  await Promise.all(rows.map(async a=>{
-   const originalTitle=a.title;
-   a.title=await translateToPersian(originalTitle);
-   a.genres=await Promise.all((a.genres||[]).map(translateToPersian));
-   if(a.description)a.description=await translateToPersian(a.description);
-   a.type=faAnimeType(a.type);
-   a.status=faAnimeStatus(a.status);
-  }));
-  catalogPage=page;catalogHasNext=!!payload.pagination?.has_next_page;
-  setAnime(rows);renderCatalogPagination();
-  if(status)status.textContent=rows.length+' عنوان در این صفحه • اطلاعات و پوسترها از آرشیو جهانی';
- }catch(err){
-  if(req!==catalogRequest)return;
-  if(status)status.textContent='دریافت آرشیو آنلاین فعلاً ممکن نشد؛ اتصال اینترنت را بررسی کن و دوباره تلاش کن.';
-  if(!animeData.length)await loadDatabaseFallback();
- }finally{if(req===catalogRequest){catalogLoading=false;renderCatalogPagination()}}
+  let query=client.from('anime').select('*').eq('is_published',true);
+  const q=document.getElementById('search').value.trim();
+  if(q)query=query.or('title.ilike.%'+q+'%,original_title.ilike.%'+q+'%');
+  if(catalogMode==='top'||catalogMode==='trending')query=query.order('score',{ascending:false,nullsFirst:false});
+  else if(catalogMode==='new')query=query.order('year',{ascending:false,nullsFirst:false});
+  else query=query.order('created_at',{ascending:false});
+  const {data,error}=await query.range((page-1)*60,(page*60)-1);
+  if(req!==catalogRequest)return;if(error)throw error;
+  let rows=(data||[]).map(x=>({...x,rating:x.score??null,external_url:null}));
+  if(catalogMode==='airing')rows=rows.filter(x=>['در حال پخش','Airing','Currently Airing'].includes(x.status));
+  catalogPage=page;catalogHasNext=(data||[]).length===60;setAnime(rows);renderCatalogPagination();
+  if(status)status.textContent=rows.length+' عنوان در آرشیو اختصاصی RYU.SAN';
+ }catch(err){if(req!==catalogRequest)return;if(status)status.textContent='دریافت آرشیو داخلی ناموفق بود: '+(err.message||'خطای نامشخص');if(!animeData.length)await loadDatabaseFallback()}
+ finally{if(req===catalogRequest){catalogLoading=false;renderCatalogPagination()}}
 }
 async function loadDatabaseFallback(){
- const client=getDb();if(!client)return;
- const {data,error}=await client.from('anime').select('id,title,genres,poster_url,description,created_at').order('created_at',{ascending:false}).limit(30);
- if(!error&&data?.length)setAnime(data);else setAnime(demo);
+ const c=getDb();if(!c)return;const {data,error}=await c.from('anime').select('*').eq('is_published',true).order('created_at',{ascending:false}).limit(60);
+ if(!error&&data)setAnime(data.map(x=>({...x,rating:x.score??null,external_url:null})));else setAnime([]);
 }
 function renderCatalogPagination(){
  const prev=document.getElementById('catalogPrev'),next=document.getElementById('catalogNext'),label=document.getElementById('catalogPageLabel');
@@ -1212,11 +1204,13 @@ async function reportReview(reviewId){
  showInfo(error?'گزارش ثبت نشد':'گزارش ثبت شد',error?.message||'ممنون که به بهتر شدن جامعه کمک می‌کنی.');
 }
 async function loadSchedule(){
- const host=document.getElementById('scheduleList'),status=document.getElementById('scheduleStatus');if(!host||!status)return;status.textContent='در حال دریافت برنامه پخش هفتگی…';host.innerHTML='';
- try{const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';const res=await fetch(CATALOG_API+'/schedules?time_zone='+encodeURIComponent(zone)+'&sfw-strict&limit=100');if(!res.ok)throw new Error();const payload=await res.json(),rows=payload.data||[];status.textContent=rows.length+' عنوان در برنامه هفتگی • منطقه زمانی: '+zone;
- rows.forEach(a=>{const row=document.createElement('div');row.className='schedule-row';const date=document.createElement('div');date.className='schedule-date';date.textContent=a.broadcast?.day||'زمان نامشخص';const info=document.createElement('div');const title=document.createElement('b');title.textContent=a.title||a.title_english||'بدون عنوان';const small=document.createElement('small');small.textContent=(a.broadcast?.time||'ساعت اعلام نشده')+' • '+faAnimeType(a.type||'anime');info.append(title,small);row.append(date,info);host.append(row)});if(!rows.length)host.textContent='فعلاً برنامه‌ای از سرویس دریافت نشد.';
- }catch(e){status.textContent='برنامه هفتگی موقتاً در دسترس نیست.'}
- const c=getDb(),custom=document.getElementById('customScheduleList');if(custom){const {data,error}=await c.from('anime_release_schedule').select('*').gte('release_at',new Date().toISOString()).order('release_at').limit(50);custom.innerHTML='';if(error||!data?.length)custom.innerHTML='<div class="personal-empty">هنوز قسمت برنامه‌ریزی‌شده‌ای ثبت نشده است.</div>';else data.forEach(x=>{const row=document.createElement('div');row.className='schedule-row';const d=document.createElement('div');d.className='schedule-date';d.textContent=new Date(x.release_at).toLocaleString('fa-IR',{dateStyle:'short',timeStyle:'short'});const info=document.createElement('div');const title=document.createElement('b');title.textContent=x.anime_title+' • قسمت '+x.episode_number;info.append(title);row.append(d,info);custom.append(row)})}
+ const host=document.getElementById('scheduleList'),status=document.getElementById('scheduleStatus'),custom=document.getElementById('customScheduleList');if(!host||!status)return;
+ status.textContent='در حال دریافت تقویم داخلی…';host.innerHTML='';if(custom)custom.innerHTML='';
+ const {data,error}=await getDb().from('anime_release_schedule').select('id,anime_id,anime_title,episode_number,episode_title,release_at,status').gte('release_at',new Date(Date.now()-86400000).toISOString()).order('release_at',{ascending:true}).limit(100);
+ if(error){status.textContent='دریافت تقویم ناموفق بود: '+error.message;return}if(!data?.length){status.textContent='هنوز برنامه پخشی در آرشیو داخلی ثبت نشده است.';return}
+ status.textContent=data.length+' برنامه ثبت‌شده در تقویم RYU.SAN';
+ data.forEach(item=>{const row=document.createElement('article');row.className='schedule-row';const date=document.createElement('div');date.className='schedule-date';date.textContent=new Date(item.release_at).toLocaleString('fa-IR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});const info=document.createElement('div');const title=document.createElement('b');title.textContent=(item.anime_title||'انیمه')+' • قسمت '+item.episode_number;const sub=document.createElement('small');sub.textContent=(item.episode_title?item.episode_title+' • ':'')+(item.status==='released'?'منتشرشده':'برنامه‌ریزی‌شده');info.append(title,sub);row.append(date,info);host.append(row)});
+ if(custom)custom.innerHTML='<div class="personal-empty">این برنامه‌ها مستقیماً از پایگاه داده RYU.SAN خوانده می‌شوند.</div>';
 }
 async function saveScheduledEpisode(){
  const c=getDb(),external_anime_id=document.getElementById('scheduleAnimeId').value.trim(),anime_title=document.getElementById('scheduleAnimeTitle').value.trim(),episode_number=Number(document.getElementById('scheduleEpisode').value),dt=document.getElementById('scheduleReleaseAt').value;
@@ -1243,45 +1237,11 @@ function faAnimeStatus(value){
 }
 async function translateNewsToPersian(value){return translateToPersian(value)}
 let newsPage=1;
-async function loadAnimeNews(page=1,append=false){
- const host=document.getElementById('newsGrid');if(!host)return;
- const more=document.getElementById('newsMore');
- if(!append){newsPage=1;host.innerHTML='<div class="personal-empty">در حال دریافت و ترجمه تازه‌ترین خبرهای انیمه…</div>'}
- if(more){more.disabled=true;more.textContent='در حال دریافت…'}
- try{
-  const response=await fetch(CATALOG_API+'/news?sfw-strict&limit=30&order_by=published_at&sort=desc&page='+page);
-  if(!response.ok)throw new Error('news source unavailable');
-  const payload=await response.json(),items=payload.data||[];
-  if(!append)host.innerHTML='';
-  if(!items.length&&!append){host.textContent='در حال حاضر خبری برای نمایش وجود ندارد.'}
-  for(let i=0;i<items.length;i+=4){
-   const batch=items.slice(i,i+4);
-   const translatedBatch=await Promise.all(batch.map(async item=>{
-    const title=item.title||'خبر تازه انیمه',excerpt=item.excerpt||'';
-    const translated=await translateNewsToPersian(title+(excerpt?'\n'+excerpt:''));
-    const parts=translated.split('\n');
-    return {...item,faTitle:parts[0]||title,faExcerpt:parts.slice(1).join(' ').trim()||excerpt};
-   }));
-   translatedBatch.forEach(item=>{
-    const card=document.createElement('article');card.className='community-card';
-    const image=item.images?.jpg?.image_url;
-    if(image){const img=document.createElement('img');img.src=image;img.loading='lazy';img.alt='تصویر خبر';card.append(img)}
-    const title=document.createElement('b');title.textContent=item.faTitle;
-    const desc=document.createElement('p');desc.textContent=item.faExcerpt||'برای آگاهی از جزئیات بیشتر، منبع اصلی خبر را باز کن.';
-    const author=document.createElement('small');author.textContent=item.author_username?'نویسنده: '+item.author_username:'خبر انیمه';
-    const date=document.createElement('small');date.style.display='block';
-    const parsed=item.date?new Date(item.date):null;
-    date.textContent=parsed&&!Number.isNaN(parsed.getTime())?'تاریخ انتشار: '+parsed.toLocaleDateString('fa-IR'):'تاریخ انتشار نامشخص';
-    const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='مشاهده خبر در منبع اصلی ↗';
-    card.append(title,desc,author,date,link);host.append(card);
-   });
-  }
-  newsPage=page;
-  if(more){more.hidden=!(payload.pagination?.has_next_page);more.disabled=false;more.textContent='خبرهای بیشتر';}
- }catch(error){
-  if(!append)host.textContent='دریافت خبرها ممکن نشد. لطفاً اتصال اینترنت را بررسی کن و دوباره تلاش کن.';
-  if(more){more.disabled=false;more.textContent='تلاش دوباره'}
- }
+async function loadAnimeNews(){
+ const host=document.getElementById('newsGrid');if(!host)return;host.innerHTML='<div class="personal-empty">در حال دریافت خبرهای ثبت‌شده در RYU.SAN…</div>';
+ const {data,error}=await getDb().from('site_news').select('id,title,excerpt,body,image_url,category,published_at').eq('is_published',true).order('published_at',{ascending:false}).limit(30);host.innerHTML='';
+ if(error){host.textContent='دریافت خبرهای داخلی ناموفق بود: '+error.message;return}if(!data?.length){host.innerHTML='<div class="personal-empty">هنوز خبری منتشر نشده است. خبرها پس از ثبت در پنل مدیریت اینجا نمایش داده می‌شوند.</div>';return}
+ data.forEach(item=>{const card=document.createElement('article');card.className='community-card';if(item.image_url){const img=document.createElement('img');img.src=item.image_url;img.loading='lazy';img.alt='تصویر خبر: '+item.title;card.append(img)}const cat=document.createElement('small');cat.textContent=item.category||'اخبار';const title=document.createElement('b');title.textContent=item.title;const desc=document.createElement('p');desc.textContent=item.excerpt||item.body||'';const date=document.createElement('small');date.style.display='block';date.textContent=new Date(item.published_at).toLocaleDateString('fa-IR');const more=document.createElement('button');more.className='catalog-mode';more.textContent='ادامه خبر';more.onclick=()=>showInfo(item.title,item.body||item.excerpt||'');card.append(cat,title,desc,date,more);host.append(card)});
 }
 async function loadTopCharacters(){
  const host=document.getElementById('characterGrid');if(!host)return;host.innerHTML='<div class="personal-empty">در حال دریافت شخصیت‌ها…</div>';
