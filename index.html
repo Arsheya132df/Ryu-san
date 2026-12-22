@@ -597,6 +597,107 @@ body.light-theme .header{background:#f8faffed;border-color:#dbe3f0}body.light-th
 @media(max-width:800px){.header{height:70px}.nav{display:none}.mobile-menu{display:inline-grid;place-items:center}.searchbox{width:min(34vw,230px)}.hero{min-height:430px}.hero-orb{left:2%;opacity:.48}.hero-copy{max-width:620px}.grid,.personal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.header{height:64px}.brand-mark{width:39px;height:39px}.brand-name{font-size:18px}.brand small{font-size:8px}.header-actions{gap:6px}.searchbox{width:min(39vw,175px)}.searchbox input{height:38px;font-size:11px;padding-right:35px}.icon-btn{height:37px;width:37px}.wrap{padding-inline:15px}.hero{min-height:420px;margin-top:13px;border-radius:23px}.hero:before{background:linear-gradient(90deg,#0c1220f5 0%,#0c1220e8 55%,#0c122080 100%),linear-gradient(0deg,#080b13aa,transparent 70%)}.hero-copy{padding:28px 20px}.hero h1{font-size:clamp(35px,9vw,45px);letter-spacing:-1px}.hero p{font-size:12px;line-height:2}.hero-orb{width:260px;height:260px;left:-42px;top:17%;opacity:.3}.hero-note{left:14px;bottom:13px}.hero-buttons{gap:8px}.btn{padding:11px 13px;font-size:11px}.discovery-strip{grid-template-columns:1fr;gap:9px;margin-top:13px}.discovery-tile{padding:13px}.discovery-icon{width:40px;height:40px;flex-basis:40px}.section{padding-top:34px}.section-title h2,.personal-head h2{font-size:18px}.grid,.personal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.poster{height:clamp(175px,57vw,235px)}.catalog-toolbar{align-items:flex-start}.catalog-tools-extra{width:100%}.catalog-tools-extra select{flex:1;min-width:0}.feature-strip{grid-template-columns:1fr;gap:10px;margin-top:35px}.feature{padding:17px}.community-grid{grid-template-columns:1fr}.footer{padding-bottom:95px;flex-direction:column;align-items:flex-start;gap:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* RYU.SAN — Aurora Motion Design System */
+:root{
+ --motion-cyan:#65e8ff;--motion-violet:#9b7bff;--motion-pink:#ff75c8;
+ --motion-blue:#527dff;--motion-ink:#080b1c;--motion-glass:rgba(17,22,48,.72);
+ --motion-border:rgba(153,177,255,.19);
+}
+html{scroll-behavior:smooth}
+body{
+ background-color:#080b1c!important;
+ background-image:
+  radial-gradient(ellipse at 12% 8%,rgba(74,105,255,.23),transparent 38%),
+  radial-gradient(ellipse at 88% 18%,rgba(174,77,255,.19),transparent 34%),
+  radial-gradient(ellipse at 48% 86%,rgba(24,192,218,.12),transparent 40%),
+  linear-gradient(135deg,#080b1c 0%,#11112b 48%,#080d20 100%)!important;
+ background-size:150% 150%;
+ animation:ryuAurora 24s ease-in-out infinite alternate;
+}
+body:before,body:after{
+ content:"";position:fixed;inset:-20%;pointer-events:none;z-index:-1;
+ background:
+  radial-gradient(circle at 22% 30%,rgba(94,224,255,.13) 0 1px,transparent 2px),
+  radial-gradient(circle at 72% 62%,rgba(180,135,255,.17) 0 1.5px,transparent 3px),
+  radial-gradient(circle at 45% 78%,rgba(255,117,200,.12) 0 1px,transparent 2px);
+ background-size:190px 190px,260px 260px,330px 330px;
+ animation:ryuParticles 38s linear infinite;
+}
+body:after{opacity:.42;filter:blur(1px);transform:scale(1.15);animation-duration:55s;animation-direction:reverse}
+@keyframes ryuAurora{0%{background-position:0% 40%}50%{background-position:100% 60%}100%{background-position:35% 100%}}
+@keyframes ryuParticles{from{transform:translate3d(0,0,0)}to{transform:translate3d(5%,-4%,0)}}
+@keyframes ryuGlow{0%,100%{box-shadow:0 0 0 rgba(101,232,255,0),0 12px 38px rgba(0,0,0,.2)}50%{box-shadow:0 0 28px rgba(101,232,255,.16),0 16px 44px rgba(95,85,255,.14)}}
+@keyframes ryuFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes ryuShimmer{0%{background-position:180% 0}100%{background-position:-180% 0}}
+@keyframes ryuBorder{0%,100%{opacity:.42;filter:hue-rotate(0)}50%{opacity:1;filter:hue-rotate(35deg)}}
+@keyframes ryuReveal{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+h1,h2,h3,.section-title,.hero-title{
+ background:linear-gradient(100deg,#fff 2%,#9eeeff 32%,#c2a8ff 65%,#ffb3e3 95%);
+ background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;
+ animation:ryuShimmer 9s linear infinite;
+}
+header,.site-header,.navbar,.nav-bar{
+ background:rgba(8,12,30,.72)!important;backdrop-filter:blur(22px) saturate(155%);
+ border-bottom:1px solid rgba(133,167,255,.18)!important;
+ box-shadow:0 12px 42px rgba(0,0,0,.18);
+}
+button,.btn,.catalog-mode,.primary-button{
+ transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,filter .3s ease!important;
+}
+button:hover,.btn:hover,.catalog-mode:hover,.primary-button:hover{
+ transform:translateY(-3px) scale(1.025);filter:brightness(1.12);
+ box-shadow:0 0 22px rgba(101,232,255,.22),0 10px 28px rgba(117,91,255,.2);
+}
+.anime-card,.anime-card-item,.community-card,.feature-card,.schedule-card,.profile-character,.admin-item{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(145deg,rgba(26,33,69,.82),rgba(12,17,39,.88))!important;
+ border:1px solid var(--motion-border)!important;
+ box-shadow:0 14px 40px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.045);
+ transition:transform .38s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s!important;
+}
+.anime-card:before,.anime-card-item:before,.community-card:before,.feature-card:before,.schedule-card:before,.profile-character:before{
+ content:"";position:absolute;inset:-1px;z-index:-1;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(115deg,transparent 15%,rgba(101,232,255,.12) 38%,rgba(174,123,255,.18) 52%,transparent 75%);
+ background-size:220% 100%;background-position:130% 0;transition:background-position .7s ease;
+}
+.anime-card:hover,.anime-card-item:hover,.community-card:hover,.feature-card:hover,.schedule-card:hover,.profile-character:hover{
+ transform:translateY(-8px) scale(1.012);border-color:rgba(101,232,255,.52)!important;
+ box-shadow:0 22px 55px rgba(0,0,0,.35),0 0 28px rgba(98,132,255,.17),inset 0 1px rgba(255,255,255,.08);
+}
+.anime-card:hover:before,.anime-card-item:hover:before,.community-card:hover:before,.feature-card:hover:before,.schedule-card:hover:before,.profile-character:hover:before{background-position:-130% 0}
+.anime-card img,.anime-card-item img,.profile-character img{transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .5s}
+.anime-card:hover img,.anime-card-item:hover img,.profile-character:hover img{transform:scale(1.055);filter:saturate(1.18) contrast(1.04)}
+.hero,.hero-section,.hero-content{
+ position:relative;
+}
+.hero:after,.hero-section:after{
+ content:"";position:absolute;width:min(48vw,560px);aspect-ratio:1;border-radius:50%;
+ top:4%;inset-inline-end:4%;z-index:-1;pointer-events:none;
+ background:radial-gradient(circle,rgba(91,204,255,.18),rgba(137,91,255,.12) 42%,transparent 70%);
+ filter:blur(18px);animation:ryuFloat 8s ease-in-out infinite;
+}
+.hero-title,.hero h1{filter:drop-shadow(0 0 20px rgba(111,164,255,.22))}
+section{animation:ryuReveal .7s both}
+input,textarea,select{
+ background:rgba(12,18,42,.78)!important;border-color:rgba(145,169,255,.23)!important;
+ transition:border-color .25s,box-shadow .25s!important;
+}
+input:focus,textarea:focus,select:focus{
+ border-color:rgba(101,232,255,.7)!important;box-shadow:0 0 0 3px rgba(101,232,255,.1),0 0 22px rgba(101,232,255,.12)!important;outline:none;
+}
+.badge,.tag,.chip{backdrop-filter:blur(12px)}
+footer{background:linear-gradient(180deg,transparent,rgba(7,10,26,.76))!important}
+@media(max-width:700px){
+ body{background-size:190% 190%;animation-duration:34s}
+ .anime-card:hover,.anime-card-item:hover,.community-card:hover,.feature-card:hover,.schedule-card:hover,.profile-character:hover{transform:translateY(-3px)}
+ body:before,body:after{opacity:.45}
+}
+@media(prefers-reduced-motion:reduce){
+ body,body:before,body:after,h1,h2,h3,.section-title,.hero-title{animation:none!important}
+ section{animation:none!important}
+}
+
 </style>
 </head>
 <body>
