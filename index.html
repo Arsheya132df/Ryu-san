@@ -1142,11 +1142,7 @@ async function showDetails(a){
  modal.classList.add('open');document.body.classList.add('player-open');setSource(0,0);video.play().catch(()=>{});
 }
 function closePlayer(){const modal=document.getElementById('playerModal'),host=document.getElementById('playerHost'),video=host?.querySelector('video');if(video){video.pause();video.removeAttribute('src');video.load()}if(modal)modal.classList.remove('open');document.body.classList.remove('player-open')}
-;const hint=document.createElement('small');hint.style.cssText='display:block;color:#c9b8dc;margin-top:7px';hint.textContent='ادامه از زمان ذخیره‌شده';box.append(hint)}});
- video.addEventListener('timeupdate',()=>{if(video.currentTime-lastSaved>=15)saveProgress()});
- video.addEventListener('pause',saveProgress);video.addEventListener('ended',saveProgress);
- setSource(0,0);video.play().catch(()=>{});
-}
+
 async function toggleFavorite(animeId,button){const c=getDb();const {data,error}=await c.auth.getUser();if(error||!data.user){showInfo('ورود لازم است','برای ذخیره علاقه‌مندی‌ها ابتدا وارد حساب کاربری شو.');return}const uid=data.user.id;const {data:existing}=await c.from('user_favorites').select('anime_id').eq('user_id',uid).eq('anime_id',animeId).maybeSingle();if(existing){const {error:e}=await c.from('user_favorites').delete().eq('user_id',uid).eq('anime_id',animeId);if(e){showInfo('خطا',e.message);return}button.textContent='☆ افزودن به علاقه‌مندی‌ها'}else{const {error:e}=await c.from('user_favorites').insert({user_id:uid,anime_id:animeId});if(e){showInfo('خطا',e.message);return}button.textContent='★ ذخیره شد';recordLevelActivity('favorite')}}
 function closeModal(){document.getElementById('detailModal').classList.remove('open')}
 function showInfo(title,txt){document.getElementById('infoTitle').textContent=title;document.getElementById('infoText').textContent=txt;document.getElementById('infoModal').classList.add('open')}
