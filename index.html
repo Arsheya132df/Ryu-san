@@ -109,7 +109,7 @@ body:before{background:radial-gradient(ellipse at 82% 0%,#6e2ca044,transparent 3
 <section class="hero"><div class="hero-orb" aria-hidden="true"></div><div class="hero-copy"><span class="eyebrow"><i></i> دنیای داستان‌های فراموش‌نشدنی</span><h1>فراتر از خیال،<span>وارد دنیای انیمه شو.</span></h1><p>آثار موردعلاقه‌ات را کشف کن، در آرشیو بگرد و مجموعه شخصی انیمه‌هایت را در RYU.SAN بساز.</p><div class="hero-buttons"><button class="btn btn-primary" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})">کشف آرشیو　←</button><button class="btn btn-ghost" onclick="showInfo('به RYU.SAN خوش آمدی','این نسخه، ویترین و آرشیو معرفی انیمه‌هاست. بخش پخش قسمت‌ها پس از افزودن محتوای مجاز فعال می‌شود.')">درباره سایت</button></div></div><div class="hero-note">RYU.SAN — ANIME UNIVERSE</div></section>
 <section class="section" id="library"><div class="section-head"><div class="section-title"><span class="bar"></span><div><h2>آرشیو انیمه</h2><p>داستان بعدی موردعلاقه‌ات را پیدا کن</p></div></div><a class="text-link" href="#genres">مرور ژانرها　←</a></div>
 <div class="filters" id="genres"><button class="chip active" data-genre="all">همه آثار</button><button class="chip" data-genre="اکشن">اکشن</button><button class="chip" data-genre="فانتزی">فانتزی</button><button class="chip" data-genre="ماجراجویی">ماجراجویی</button><button class="chip" data-genre="درام">درام</button><button class="chip" data-genre="کمدی">کمدی</button><button class="chip" data-genre="عاشقانه">عاشقانه</button><button class="chip" data-genre="علمی تخیلی">علمی‌تخیلی</button><button class="chip" data-genre="هیجان‌انگیز">هیجان‌انگیز</button></div>
-<div class="catalog-toolbar" id="catalogToolbar"><div class="catalog-modes"><button class="catalog-mode active" data-mode="top">محبوب‌ترین‌ها</button><button class="catalog-mode" data-mode="trending">ترندها</button><button class="catalog-mode" data-mode="airing">در حال پخش</button><button class="catalog-mode" data-mode="new">تازه‌ها</button></div><div class="catalog-status" id="catalogStatus">در حال آماده‌سازی آرشیو جهانی…</div></div>
+<div class="catalog-toolbar" id="catalogToolbar"><div class="catalog-modes"><button class="catalog-mode active" data-mode="all">همه انیمه‌ها</button><button class="catalog-mode" data-mode="top">محبوب‌ترین‌ها</button><button class="catalog-mode" data-mode="trending">ترندها</button><button class="catalog-mode" data-mode="airing">در حال پخش</button><button class="catalog-mode" data-mode="new">تازه‌ها</button></div><div class="catalog-status" id="catalogStatus">در حال آماده‌سازی آرشیو جهانی…</div></div>
 <div class="grid" id="cards" aria-live="polite"></div><div class="empty" id="empty">نتیجه‌ای پیدا نشد. عبارت جستجو یا ژانر را تغییر بده.</div><div class="catalog-pagination" id="catalogPagination"><button id="catalogPrev" disabled>← صفحه قبل</button><span id="catalogPageLabel">صفحه ۱</span><button id="catalogNext">صفحه بعد →</button></div></section>
 <section class="feature-strip" id="features"><article class="feature"><div class="feature-icon">⌕</div><strong>جستجوی سریع</strong><p>عنوان آثار را جستجو کن و با فیلتر ژانرها سریع‌تر به نتیجه برس.</p></article><article class="feature"><div class="feature-icon">▤</div><strong>آرشیو قابل مدیریت</strong><p>مدیر سایت می‌تواند عنوان، ژانر، پوستر و توضیحات انیمه‌ها را ثبت و ویرایش کند.</p></article><article class="feature"><div class="feature-icon">✦</div><strong>طراحی واکنش‌گرا</strong><p>تجربه‌ای هماهنگ برای موبایل، تبلت و صفحه‌نمایش‌های بزرگ.</p></article></section>
 <footer class="footer"><div><b>RYU.SAN</b><div>دنیای انیمه، با سلیقه تو.</div></div><div>© <span id="year"></span> RYU.SAN — ساخته‌شده برای طرفداران انیمه</div></footer>
@@ -139,9 +139,10 @@ const demo=[
 ];
 
 const CATALOG_API='https://api.tenrai.org/v1';
-let catalogPage=1,catalogMode='top',catalogHasNext=false,catalogLoading=false,catalogSearchTimer=null,catalogRequest=0;
+let catalogPage=1,catalogMode='all',catalogHasNext=false,catalogLoading=false,catalogSearchTimer=null,catalogRequest=0;
 function catalogUrl(page){
- const p=new URLSearchParams({page:String(page),'sfw-strict':''});
+ const p=new URLSearchParams({page:String(page),limit:'100','sfw-strict':''});
+ if(catalogMode==='all')return CATALOG_API+'/anime?'+p.toString();
  if(catalogMode==='top')return CATALOG_API+'/top/anime?'+p.toString();
  if(catalogMode==='trending')return CATALOG_API+'/anime/trending?'+p.toString();
  if(catalogMode==='airing')return CATALOG_API+'/seasons/now?'+p.toString();
@@ -183,7 +184,8 @@ function renderCatalogPagination(){
  if(label)label.textContent='صفحه '+catalogPage;
 }
 function setCatalogMode(mode){
- catalogMode=mode;document.querySelectorAll('.catalog-mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
+ catalogMode=mode;
+ if(mode!=='all'&&mode!=='search')document.getElementById('search').value='';document.querySelectorAll('.catalog-mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
  fetchCatalog(1);
 }
 document.querySelectorAll('.catalog-mode').forEach(b=>b.addEventListener('click',()=>setCatalogMode(b.dataset.mode)));
