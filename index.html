@@ -329,6 +329,70 @@ button,input,select,textarea{max-width:100%}
  .hero-copy{padding-inline:14px}
 }
 
+
+/* RYU.SAN visual identity v1: dual theme, gold accent, hybrid discovery */
+:root{--purple:#c49a45;--pink:#e6c77d;--gold:#e2b95f;--accent:#d8aa4e;--accent-soft:#f5dfaa;--accent-glow:#d8aa4e44;color-scheme:dark}
+body{transition:background-color .22s,color .22s}
+.brand-mark{background:linear-gradient(145deg,#f2d58b,#9b6b1d);color:#24190a;box-shadow:0 8px 28px #d8aa4e44}
+.brand-name span{color:var(--accent-soft)}
+.nav a:hover,.nav a.active{color:var(--accent-soft)}
+.searchbox input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.search-icon,.text-link{color:var(--accent-soft)}
+.hero{background:radial-gradient(ellipse at 74% 44%,#a77b32 0,#59401f 21%,transparent 48%),linear-gradient(110deg,#100e0b 0%,#211a10 53%,#49351b 100%);border-color:#d8aa4e44}
+.hero:before{background:linear-gradient(90deg,#0d0b08 0%,#0d0b08dc 36%,transparent 78%),repeating-linear-gradient(130deg,transparent 0 45px,#f6dfaa09 46px 47px)}
+.hero-orb{background:radial-gradient(circle at 38% 35%,#fff0c2,#d8aa4e 17%,#876020 49%,#30210e 72%);filter:drop-shadow(0 0 55px #d8aa4e66)}
+.hero h1 span{color:#f0d18a;text-shadow:0 0 35px #d8aa4e55}
+.eyebrow{border-color:#d8aa4e66;background:#392a13aa;color:#f5dfaa}
+.eyebrow i{background:#f0d18a;box-shadow:0 0 12px #f0d18a}
+.btn-primary{background:linear-gradient(110deg,#e7c36e,#a97724);color:#211708}
+.btn-ghost{border:1px solid #d8aa4e66;color:#f4dfb2;background:#21190e}
+.chip.active,.catalog-mode.active{border-color:var(--accent);color:#f1d58f;background:#3a2a12}
+.bar{background:linear-gradient(180deg,#f0d18a,#a97724)}
+/* Hybrid discovery strip */
+.discovery-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0 8px}
+.discovery-tile{position:relative;display:flex;align-items:center;gap:13px;min-width:0;overflow:hidden;padding:17px;border:1px solid #d8aa4e38;border-radius:17px;background:linear-gradient(130deg,#241c10,#12100c);transition:transform .2s,border-color .2s}
+.discovery-tile:hover{transform:translateY(-3px);border-color:#d8aa4eaa}
+.discovery-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:#d8aa4e20;color:#f0d18a;font-size:21px}
+.discovery-tile b{display:block;color:#f5e5c1;font-size:12px}
+.discovery-tile small{display:block;color:#b9aa8d;font-size:10px;margin-top:3px;line-height:1.7}
+.icon-btn{transition:border-color .2s,background .2s}
+.icon-btn:hover,.theme-toggle{border-color:#d8aa4e66;color:#f0d18a}
+.card-actions button.saved{background:#493514;border-color:#d8aa4e;color:#fff0c9}
+.levelup-panel{border-color:#d8aa4e38;background:linear-gradient(130deg,#2b2111,#110f0b 65%)}
+.xp-fill{background:linear-gradient(90deg,#a97724,#f0d18a)}
+.levelup-kicker{color:#f0d18a}
+.level-badge{border-color:#a97724;background:#332611;color:#f5dfaa}
+body.light-theme{color-scheme:light;--bg:#f7f4ed;--surface:#fffdf8;--surface2:#eee7d8;--line:#e4d8bd;--text:#282216;--muted:#746b59;--accent:#9a6b1d;--accent-soft:#805815;--accent-glow:#b9893540}
+body.light-theme:before{opacity:.08;background:radial-gradient(ellipse at 82% -8%,#d8aa4e55,transparent 38%),linear-gradient(180deg,#fffdf7,#f7f4ed 70%)}
+body.light-theme .header{background:#fffdf2ed;border-bottom-color:#b9893528}
+body.light-theme .brand-mark{color:#24190a}
+body.light-theme .nav{color:#665b45}
+body.light-theme .nav a:hover,body.light-theme .nav a.active{color:#805815}
+body.light-theme .searchbox input,body.light-theme .icon-btn{background:#fffdf8;color:#302719;border-color:#e4d8bd}
+body.light-theme .hero{background:radial-gradient(ellipse at 74% 44%,#e5c77f 0,#f1e4c4 24%,transparent 49%),linear-gradient(110deg,#fffdf7,#eee2c5)}
+body.light-theme .hero:before{background:linear-gradient(90deg,#fffdf7 0%,#fffdf7dc 36%,transparent 78%),repeating-linear-gradient(130deg,transparent 0 45px,#9a6b1d0a 46px 47px)}
+body.light-theme .hero h1,body.light-theme .hero p{color:#302719}
+body.light-theme .hero h1 span{color:#91651d}
+body.light-theme .hero .eyebrow{background:#fff8e6;color:#805815;border-color:#c49a4566}
+body.light-theme .hero-note{color:#805815}
+body.light-theme .discovery-tile{background:linear-gradient(130deg,#fffdf7,#f1eadb);border-color:#d9c79e}
+body.light-theme .discovery-tile b{color:#342a18}
+body.light-theme .discovery-tile small{color:#74664b}
+body.light-theme .discovery-icon{background:#ead9ad;color:#805815}
+body.light-theme .anime-card,body.light-theme .community-card,body.light-theme .review-panel,body.light-theme .profile-editor{background:#fffdf8;border-color:#e4d8bd;color:#302719}
+body.light-theme .card-info strong,body.light-theme .section-title h2,body.light-theme .personal-head h2{color:#302719}
+body.light-theme .card-info p,body.light-theme .personal-head p{color:#746b59}
+body.light-theme .catalog-mode,body.light-theme .chip{background:#fffdf8;color:#5e513b;border-color:#e4d8bd}
+body.light-theme .catalog-mode.active,body.light-theme .chip.active{background:#f3e7c9;color:#805815;border-color:#b98935}
+body.light-theme .personal-empty{background:#fffdf8;border-color:#d9c79e;color:#74664b}
+body.light-theme .levelup-panel{background:linear-gradient(130deg,#fff8e8,#eee5d2);border-color:#d9c79e}
+body.light-theme .levelup-number,body.light-theme .levelup-muted{color:#40341f}
+body.light-theme .mission{background:#fffdf8;border-color:#e4d8bd;color:#40341f}
+body.light-theme .community-compose,body.light-theme .community-post{background:#fffdf8;border-color:#e4d8bd;color:#302719}
+body.light-theme .community-compose textarea,body.light-theme .community-reply-form input{background:#fff;color:#302719;border-color:#d8c9a9}
+body.light-theme .community-post-body,body.light-theme .community-reply{color:#40341f}
+@media(max-width:700px){.discovery-strip{grid-template-columns:1fr;gap:9px}.discovery-tile{padding:13px}.discovery-icon{width:38px;height:38px;flex-basis:38px}}
+
 </style>
 </head>
 <body>
@@ -339,6 +403,7 @@ button,input,select,textarea{max-width:100%}
 </header>
 <main id="home" class="wrap">
 <section class="hero"><div class="hero-orb" aria-hidden="true"></div><div class="hero-copy"><span class="eyebrow"><i></i> دنیای داستان‌های فراموش‌نشدنی</span><h1>فراتر از خیال،<span>وارد دنیای انیمه شو.</span></h1><p>آثار موردعلاقه‌ات را کشف کن، در آرشیو بگرد و مجموعه شخصی انیمه‌هایت را در RYU.SAN بساز.</p><div class="hero-buttons"><button class="btn btn-primary" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})">کشف آرشیو　←</button><button class="btn btn-ghost" onclick="showInfo('به RYU.SAN خوش آمدی','این نسخه، ویترین و آرشیو معرفی انیمه‌هاست. بخش پخش قسمت‌ها پس از افزودن محتوای مجاز فعال می‌شود.')">درباره سایت</button></div></div><div class="hero-note">RYU.SAN — ANIME UNIVERSE</div></section>
+<section class="discovery-strip" aria-label="میانبرهای کشف انیمه"><a class="discovery-tile" href="#library"><span class="discovery-icon">⌕</span><span><b>کشف در آرشیو</b><small>جست‌وجو و فیلتر آثار</small></span></a><a class="discovery-tile" href="#schedule"><span class="discovery-icon">◷</span><span><b>برنامه پخش</b><small>قسمت‌های تازه و زمان‌بندی</small></span></a><a class="discovery-tile" href="#forYou"><span class="discovery-icon">✧</span><span><b>پیشنهادهای تو</b><small>آثاری برای کشف بعدی</small></span></a></section>
 <section class="section" id="library"><div class="section-head"><div class="section-title"><span class="bar"></span><div><h2>آرشیو انیمه</h2><p>داستان بعدی موردعلاقه‌ات را پیدا کن</p></div></div><a class="text-link" href="#genres">مرور ژانرها　←</a></div>
 <div class="filters" id="genres"><button class="chip active" data-genre="all">همه آثار</button><button class="chip" data-genre="اکشن">اکشن</button><button class="chip" data-genre="فانتزی">فانتزی</button><button class="chip" data-genre="ماجراجویی">ماجراجویی</button><button class="chip" data-genre="درام">درام</button><button class="chip" data-genre="کمدی">کمدی</button><button class="chip" data-genre="عاشقانه">عاشقانه</button><button class="chip" data-genre="علمی تخیلی">علمی‌تخیلی</button><button class="chip" data-genre="هیجان‌انگیز">هیجان‌انگیز</button></div>
 <div class="catalog-toolbar" id="catalogToolbar"><div class="catalog-modes"><button class="catalog-mode active" data-mode="all">همه انیمه‌ها</button><button class="catalog-mode" data-mode="top">محبوب‌ترین‌ها</button><button class="catalog-mode" data-mode="trending">ترندها</button><button class="catalog-mode" data-mode="airing">در حال پخش</button><button class="catalog-mode" data-mode="new">تازه‌ها</button></div><div class="catalog-status" id="catalogStatus">در حال آماده‌سازی آرشیو جهانی…</div><div class="catalog-tools-extra"><select id="sortCatalog" aria-label="مرتب‌سازی" onchange="renderCards()"><option value="default">مرتب‌سازی پیش‌فرض</option><option value="rating">بالاترین امتیاز</option><option value="title">نام انیمه</option><option value="year">سال انتشار</option></select><select id="typeCatalog" aria-label="نوع انیمه" onchange="renderCards()"><option value="all">همه نوع‌ها</option><option value="TV">سریالی</option><option value="Movie">فیلم</option><option value="OVA">OVA</option><option value="ONA">ONA</option><option value="Special">ویژه</option></select></div></div>
