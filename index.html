@@ -698,6 +698,62 @@ footer{background:linear-gradient(180deg,transparent,rgba(7,10,26,.76))!importan
  section{animation:none!important}
 }
 
+
+/* Animated theme gallery */
+.theme-gallery-trigger{font-size:19px;color:#e6c6ff;border-color:#8050a5;position:relative}
+.theme-gallery-trigger:after{content:"";position:absolute;inset:-3px;border:1px solid currentColor;border-radius:16px;opacity:.35;animation:themeRing 2.4s ease-out infinite}
+@keyframes themeRing{0%{transform:scale(.88);opacity:.5}100%{transform:scale(1.35);opacity:0}}
+.theme-gallery{display:none;position:fixed;inset:0;z-index:60;background:#05030bea;backdrop-filter:blur(16px);padding:20px;align-items:center;justify-content:center}
+.theme-gallery.open{display:flex}
+.theme-gallery-panel{width:min(920px,100%);max-height:min(90dvh,900px);overflow:auto;border:1px solid #76509a;border-radius:25px;padding:22px;background:linear-gradient(145deg,#1d162a,#0c0a13);box-shadow:0 30px 110px #000c}
+.theme-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.theme-gallery-head h2{margin:0;font-size:20px}.theme-gallery-head p{margin:5px 0 0;color:#b9a9ca;font-size:11px}
+.theme-gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.theme-choice{position:relative;overflow:hidden;text-align:right;min-width:0;border:1px solid #ffffff20;border-radius:16px;padding:0;background:#171321;color:#fff;transition:.22s}
+.theme-choice:hover{transform:translateY(-4px);border-color:#d7a6ff;box-shadow:0 12px 30px #0006}
+.theme-choice[aria-pressed="true"]{border:2px solid #fff;box-shadow:0 0 0 2px var(--theme-accent,#a65cff),0 0 25px var(--theme-accent,#a65cff66)}
+.theme-preview{height:92px;display:block;position:relative;overflow:hidden;background:var(--preview);isolation:isolate}
+.theme-preview:before,.theme-preview:after{content:"";position:absolute;border-radius:50%;filter:blur(1px)}
+.theme-preview:before{width:90px;height:90px;left:15%;top:-25px;background:radial-gradient(circle,#ffffffb8,transparent 68%);animation:previewFloat 5s ease-in-out infinite}
+.theme-preview:after{width:140px;height:30px;right:5%;bottom:8px;background:#ffffff25;filter:blur(12px);transform:rotate(-25deg)}
+@keyframes previewFloat{50%{transform:translate(12px,12px) scale(1.1)}}
+.theme-choice-info{display:block;padding:10px 11px 12px}
+.theme-choice-info b{display:block;font-size:12px}.theme-choice-info small{display:block;color:#b9aec8;font-size:9px;margin-top:3px}
+.theme-choice .theme-check{position:absolute;top:8px;right:8px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#080610bb;border:1px solid #ffffff66;font-size:12px}
+.theme-gallery-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid #ffffff18}
+.theme-motion-toggle{display:flex;align-items:center;gap:8px;color:#e6d9f4;font-size:11px}
+.theme-motion-toggle input{accent-color:#b66cff;width:17px;height:17px}
+.theme-gallery-close{border:1px solid #74508f;background:#2b1d3a;color:#fff;border-radius:11px;padding:9px 14px;font-size:11px}
+body.theme-motion-off *,body.theme-motion-off *:before,body.theme-motion-off *:after{animation:none!important;transition:none!important}
+body[data-theme="cyber"]{--theme-accent:#00eaff;--theme-glow:#5c2dff;--theme-bg:#050914}
+body[data-theme="sakura"]{--theme-accent:#ff8fca;--theme-glow:#a33d82;--theme-bg:#170b19}
+body[data-theme="ocean"]{--theme-accent:#38d9ff;--theme-glow:#155e9b;--theme-bg:#06131d}
+body[data-theme="emerald"]{--theme-accent:#50e6a3;--theme-glow:#176e55;--theme-bg:#071610}
+body[data-theme="fire"]{--theme-accent:#ff9b48;--theme-glow:#bd294d;--theme-bg:#190b0b}
+body[data-theme="ice"]{--theme-accent:#a8e8ff;--theme-glow:#497fc5;--theme-bg:#091321}
+body[data-theme="sunset"]{--theme-accent:#ffad75;--theme-glow:#a3428c;--theme-bg:#180c1a}
+body[data-theme="royal"]{--theme-accent:#e2c078;--theme-glow:#7551b8;--theme-bg:#100c1d}
+body[data-theme="matrix"]{--theme-accent:#a7ff67;--theme-glow:#267d42;--theme-bg:#050f09}
+body[data-theme="galaxy"]{--theme-accent:#c49bff;--theme-glow:#4d2b9c;--theme-bg:#090615}
+body[data-theme]:not([data-theme="default"]){background:var(--theme-bg);color:var(--text)}
+body[data-theme]:not([data-theme="default"]):before{background:radial-gradient(ellipse at 78% 0%,color-mix(in srgb,var(--theme-glow) 42%,transparent),transparent 38%),radial-gradient(ellipse at 8% 45%,color-mix(in srgb,var(--theme-accent) 15%,transparent),transparent 34%),linear-gradient(180deg,var(--theme-bg),#080710 90%);animation:themeAtmosphere 18s ease-in-out infinite alternate}
+@keyframes themeAtmosphere{0%{background-position:0 0,0 0,0 0}100%{background-position:18px -24px,-20px 30px,0 0}}
+body[data-theme]:not([data-theme="default"]) .header{border-bottom-color:color-mix(in srgb,var(--theme-accent) 25%,transparent);box-shadow:0 10px 35px color-mix(in srgb,var(--theme-glow) 20%,transparent)}
+body[data-theme]:not([data-theme="default"]) .brand-mark{background:linear-gradient(145deg,var(--theme-accent),var(--theme-glow));box-shadow:0 8px 34px color-mix(in srgb,var(--theme-accent) 35%,transparent)}
+body[data-theme]:not([data-theme="default"]) .brand-name span,body[data-theme]:not([data-theme="default"]) .nav a:hover,body[data-theme]:not([data-theme="default"]) .nav a.active,body[data-theme]:not([data-theme="default"]) .text-link{color:var(--theme-accent)}
+body[data-theme]:not([data-theme="default"]) .hero{background:radial-gradient(ellipse at 78% 48%,color-mix(in srgb,var(--theme-glow) 60%,transparent),transparent 49%),linear-gradient(115deg,var(--theme-bg),color-mix(in srgb,var(--theme-glow) 30%,#100b19) 100%);border-color:color-mix(in srgb,var(--theme-accent) 28%,transparent)}
+body[data-theme]:not([data-theme="default"]) .hero-orb{background:radial-gradient(circle at 36% 30%,#fff,var(--theme-accent) 15%,var(--theme-glow) 55%,var(--theme-bg) 80%);filter:drop-shadow(0 0 75px color-mix(in srgb,var(--theme-accent) 50%,transparent));animation:orbFloat 7s ease-in-out infinite,themePulse 5s ease-in-out infinite}
+@keyframes themePulse{50%{filter:drop-shadow(0 0 100px color-mix(in srgb,var(--theme-accent) 75%,transparent))}}
+body[data-theme]:not([data-theme="default"]) .hero h1 span{background:linear-gradient(90deg,#fff,var(--theme-accent) 65%,var(--theme-glow));-webkit-background-clip:text;background-clip:text;color:transparent}
+body[data-theme]:not([data-theme="default"]) .btn-primary{background:linear-gradient(115deg,var(--theme-accent),var(--theme-glow));color:#100a18;box-shadow:0 12px 32px color-mix(in srgb,var(--theme-accent) 30%,transparent)}
+body[data-theme]:not([data-theme="default"]) .chip.active,body[data-theme]:not([data-theme="default"]) .catalog-mode.active{background:linear-gradient(110deg,var(--theme-glow),var(--theme-accent));border-color:var(--theme-accent);color:#100a18}
+body[data-theme]:not([data-theme="default"]) .anime-card:hover,body[data-theme]:not([data-theme="default"]) .feature:hover{border-color:color-mix(in srgb,var(--theme-accent) 65%,transparent);box-shadow:0 18px 45px #0008,0 0 25px color-mix(in srgb,var(--theme-glow) 22%,transparent)}
+body[data-theme]:not([data-theme="default"]) .feature-icon{background:color-mix(in srgb,var(--theme-glow) 35%,transparent);color:var(--theme-accent)}
+body[data-theme]:not([data-theme="default"]) .icon-btn.theme-toggle,body[data-theme]:not([data-theme="default"]) .icon-btn.theme-gallery-trigger{color:var(--theme-accent);border-color:color-mix(in srgb,var(--theme-accent) 40%,transparent)}
+body[data-theme="cyber"] .hero:after,body[data-theme="galaxy"] .hero:after,body[data-theme="matrix"] .hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background:repeating-linear-gradient(0deg,transparent 0 5px,#ffffff12 6px 7px);animation:scanDrift 9s linear infinite}
+@keyframes scanDrift{to{background-position:0 80px}}
+@media(max-width:700px){.theme-gallery{padding:9px;align-items:flex-end}.theme-gallery-panel{padding:15px;border-radius:20px 20px 10px 10px;max-height:92dvh}.theme-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.theme-preview{height:72px}.theme-gallery-head h2{font-size:17px}}
+
 </style>
 </head>
 <body>
@@ -705,7 +761,7 @@ footer{background:linear-gradient(180deg,transparent,rgba(7,10,26,.76))!importan
 <header class="header">
 <a class="brand" href="#home"><span class="brand-mark">龍</span><span><span class="brand-name">RYU<span>.SAN</span></span><small>جهان انیمه، به زبان فارسی</small></span></a>
 <nav class="nav"><a class="active" href="#home">خانه</a><a href="#library">آرشیو انیمه</a><a href="#myList">لیست من</a><a href="#forYou">برای تو</a><a href="#schedule">تقویم</a><a href="#news">اخبار</a><a href="#characters">شخصیت‌ها</a><a href="#features">امکانات</a></nav>
-<div class="header-actions"><label class="searchbox"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="جستجوی انیمه..." aria-label="جستجوی انیمه"></label><button class="icon-btn theme-toggle" onclick="toggleTheme()" aria-label="تغییر پوسته">☼</button><button class="icon-btn" onclick="openAccount()" aria-label="حساب کاربری">♙</button><button class="icon-btn mobile-menu" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})" aria-label="رفتن به آرشیو">☰</button></div>
+<div class="header-actions"><label class="searchbox"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="جستجوی انیمه..." aria-label="جستجوی انیمه"></label><button class="icon-btn theme-toggle" onclick="toggleTheme()" aria-label="تغییر پوسته">☼</button><button class="icon-btn theme-gallery-trigger" onclick="openThemeGallery()" aria-label="گالری طرح‌های متحرک" title="طرح‌های متحرک">✧</button><button class="icon-btn" onclick="openAccount()" aria-label="حساب کاربری">♙</button><button class="icon-btn mobile-menu" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})" aria-label="رفتن به آرشیو">☰</button></div>
 </header>
 <main id="home" class="wrap">
 <section class="hero"><div class="hero-orb" aria-hidden="true"></div><div class="hero-copy"><span class="eyebrow"><i></i> پلتفرم کشف و پیگیری انیمه</span><h1>داستان بعدی‌ات،<span>از اینجا شروع می‌شود.</span></h1><p>جهان انیمه را کشف کن؛ آثار تازه پیدا کن، فهرست تماشای خودت را بساز، خبرها را دنبال کن و با جامعه طرفداران همراه شو.</p><div class="hero-buttons"><button class="btn btn-primary" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})">کشف آرشیو　←</button><button class="btn btn-ghost" onclick="showInfo('به RYU.SAN خوش آمدی','این نسخه، ویترین و آرشیو معرفی انیمه‌هاست. بخش پخش قسمت‌ها پس از افزودن محتوای مجاز فعال می‌شود.')">درباره سایت</button><button class="btn btn-ghost hero-surprise" onclick="discoverRandomAnime()">✧ غافلگیرم کن</button></div></div><div class="hero-note">RYU.SAN — جهان انیمه</div></section>
@@ -1348,4 +1404,63 @@ async function trackSiteEvent(name){const c=getDb();if(!c)return;const user=awai
 document.addEventListener('DOMContentLoaded',()=>{loadCommunity();syncCloudXP();trackSiteEvent('page_view')});
 </script>
 
+
+<div class="theme-gallery" id="themeGallery" role="dialog" aria-modal="true" aria-labelledby="themeGalleryTitle" onclick="if(event.target===this)closeThemeGallery()">
+ <section class="theme-gallery-panel">
+  <div class="theme-gallery-head"><div><h2 id="themeGalleryTitle">گالری طرح‌های متحرک</h2><p>ظاهر دنیای RYU.SAN را انتخاب کن؛ هر طرح رنگ، نور و حرکت مخصوص خودش را دارد.</p></div><button class="theme-gallery-close" onclick="closeThemeGallery()" aria-label="بستن">✕ بستن</button></div>
+  <div class="theme-gallery-grid" id="themeGalleryGrid"></div>
+  <div class="theme-gallery-footer"><label class="theme-motion-toggle"><input id="themeMotionToggle" type="checkbox" checked onchange="toggleThemeMotion(this.checked)"> حرکت‌ها و انیمیشن‌ها فعال باشند</label><button class="theme-gallery-close" onclick="resetAnimatedTheme()">بازگشت به طرح اصلی</button></div>
+ </section>
+</div>
+<script>
+
+const RYU_THEMES=[
+ {id:'default',name:'شب بنفش',desc:'طرح اصلی RYU.SAN',preview:'linear-gradient(120deg,#090711,#7133a5,#d17cff)'},
+ {id:'cyber',name:'سایبر نئون',desc:'آبی الکتریکی و بنفش',preview:'linear-gradient(120deg,#050914,#142c85,#00eaff)'},
+ {id:'sakura',name:'شکوفه ساکورا',desc:'صورتی لطیف و نورانی',preview:'linear-gradient(120deg,#170b19,#873a75,#ff9fce)'},
+ {id:'ocean',name:'اقیانوس عمیق',desc:'آبی دریا و موج نور',preview:'linear-gradient(120deg,#06131d,#155e9b,#38d9ff)'},
+ {id:'emerald',name:'جنگل زمردی',desc:'سبز درخشان و آرام',preview:'linear-gradient(120deg,#071610,#176e55,#50e6a3)'},
+ {id:'fire',name:'شعله سرخ',desc:'قرمز آتشین و نارنجی',preview:'linear-gradient(120deg,#190b0b,#bd294d,#ff9b48)'},
+ {id:'ice',name:'یخ بلورین',desc:'آبی یخی و سفید',preview:'linear-gradient(120deg,#091321,#497fc5,#c8f3ff)'},
+ {id:'sunset',name:'غروب انیمه‌ای',desc:'نارنجی و ارغوانی',preview:'linear-gradient(120deg,#180c1a,#a3428c,#ffad75)'},
+ {id:'royal',name:'سلطنتی',desc:'طلایی و بنفش',preview:'linear-gradient(120deg,#100c1d,#7551b8,#e2c078)'},
+ {id:'matrix',name:'ماتریکس',desc:'سبز دیجیتال و خطوط اسکن',preview:'linear-gradient(120deg,#050f09,#267d42,#a7ff67)'},
+ {id:'galaxy',name:'کهکشان',desc:'سحابی بنفش و ستاره‌ای',preview:'radial-gradient(circle at 70% 20%,#c49bff,#4d2b9c 35%,#090615 78%)'}
+];
+function renderThemeGallery(){
+ const host=document.getElementById('themeGalleryGrid');if(!host)return;host.innerHTML='';
+ const active=document.body.dataset.theme||'default';
+ RYU_THEMES.forEach(t=>{
+  const b=document.createElement('button');b.type='button';b.className='theme-choice';b.dataset.themeId=t.id;b.setAttribute('aria-pressed',String(active===t.id));b.style.setProperty('--preview',t.preview);b.style.setProperty('--theme-accent',t.id==='default'?'#d17cff':getThemeAccent(t.id));
+  const preview=document.createElement('span');preview.className='theme-preview';
+  const info=document.createElement('span');info.className='theme-choice-info';
+  const name=document.createElement('b');name.textContent=t.name;
+  const desc=document.createElement('small');desc.textContent=t.desc;
+  const check=document.createElement('span');check.className='theme-check';check.textContent=active===t.id?'✓':'';
+  info.append(name,desc);b.append(preview,info,check);b.onclick=()=>applyAnimatedTheme(t.id);host.append(b);
+ });
+}
+function getThemeAccent(id){return ({cyber:'#00eaff',sakura:'#ff8fca',ocean:'#38d9ff',emerald:'#50e6a3',fire:'#ff9b48',ice:'#a8e8ff',sunset:'#ffad75',royal:'#e2c078',matrix:'#a7ff67',galaxy:'#c49bff'})[id]||'#d17cff'}
+function applyAnimatedTheme(id){
+ const t=RYU_THEMES.find(x=>x.id===id);if(!t)return;
+ document.body.dataset.theme=id;
+ try{localStorage.setItem('ryusan_animated_theme',id)}catch(e){}
+ renderThemeGallery();
+}
+function openThemeGallery(){renderThemeGallery();const modal=document.getElementById('themeGallery');if(modal)modal.classList.add('open')}
+function closeThemeGallery(){document.getElementById('themeGallery')?.classList.remove('open')}
+function resetAnimatedTheme(){applyAnimatedTheme('default')}
+function toggleThemeMotion(enabled){
+ document.body.classList.toggle('theme-motion-off',!enabled);
+ try{localStorage.setItem('ryusan_theme_motion',enabled?'on':'off')}catch(e){}
+}
+(function initAnimatedTheme(){
+ try{
+  const saved=localStorage.getItem('ryusan_animated_theme');
+  if(saved&&RYU_THEMES.some(t=>t.id===saved))document.body.dataset.theme=saved;
+  if(localStorage.getItem('ryusan_theme_motion')==='off'){document.body.classList.add('theme-motion-off');const box=document.getElementById('themeMotionToggle');if(box)box.checked=false}
+ }catch(e){}
+})();
+
+</script>
 </body></html>
