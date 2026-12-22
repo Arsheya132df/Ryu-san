@@ -431,6 +431,28 @@ body.light-theme .modal-desc{color:#5f5544}
 body.light-theme .detail-visual:after{background:linear-gradient(0deg,#fffdf7f5,transparent 85%),linear-gradient(90deg,#fffdf766,transparent)}
 @media(max-width:560px){.poster{height:clamp(170px,54vw,230px)}.card-info{padding:10px}.card-info strong{font-size:11px}.card-submeta span{font-size:8px}.detail-visual{height:145px;margin:-18px -18px 14px}}
 
+
+/* Anime profile page refinement */
+.modal-box{width:min(900px,100%);max-height:92vh;padding:clamp(16px,3vw,30px)}
+#detailModal .modal-box{background:linear-gradient(145deg,#1b1526,#0e0b15)}
+#detailVisual{height:clamp(170px,27vw,290px);margin:-4px -4px 20px;border-radius:18px;overflow:hidden}
+#detailVisual img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.profile-section{margin-top:20px;padding:17px;border:1px solid #ffffff12;border-radius:17px;background:#ffffff05}
+.profile-section h4{margin:0 0 12px;color:#f2d8ff;font-size:14px}
+.profile-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px}
+.profile-fact{padding:11px;border-radius:12px;background:#ffffff08;min-width:0}
+.profile-fact small,.profile-character small,.profile-relation small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}
+.profile-fact b{font-size:12px;overflow-wrap:anywhere}
+.profile-tags,.profile-links{display:flex;flex-wrap:wrap;gap:8px}
+.profile-tags span{padding:7px 11px;border-radius:30px;background:#8e48bd22;border:1px solid #b77be333;color:#e5c9f8;font-size:11px}
+.profile-relations{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.profile-relation{padding:10px;border-radius:11px;background:#ffffff08}.profile-relation b{font-size:11px}
+.profile-characters{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px}
+.profile-character{overflow:hidden;border-radius:12px;background:#ffffff08;padding:8px;text-align:center;min-width:0}
+.profile-character img{width:100%;height:125px;object-fit:cover;border-radius:8px;background:#241a30}
+.profile-character b{display:block;font-size:11px;margin-top:7px;overflow-wrap:anywhere}
+.episode-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px;margin-top:8px;background:#ffffff08;border-radius:11px;font-size:12px}
+@media(max-width:560px){.modal{padding:8px}.modal-box{max-height:94vh;border-radius:17px;padding:14px}.profile-section{padding:12px}.profile-character img{height:105px}.episode-row{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -637,7 +659,63 @@ function toggleTheme(){document.body.classList.toggle('light-theme');try{localSt
 try{if(localStorage.getItem('ryusan_theme')==='light')document.body.classList.add('light-theme')}catch(e){}
 
 async function loadPublicAnime(){await fetchCatalog(1)}
-async function showDetails(a){recordLevelActivity('discover');if(typeof trackSiteEvent==='function')trackSiteEvent('anime_open');const visual=document.getElementById('detailVisual'),visualImg=document.getElementById('detailPoster');if(a.poster_url){visualImg.src=a.poster_url;visualImg.alt='پوستر '+(a.title||'انیمه');visual.hidden=false}else{visualImg.removeAttribute('src');visual.hidden=true}document.getElementById('detailTitle').textContent=a.title||'انیمه';document.getElementById('detailDesc').textContent=a.description||'توضیحی برای این اثر ثبت نشده است.';const tags=document.getElementById('detailTags');tags.innerHTML='';(a.genres||[]).forEach(g=>{const tag=document.createElement('span');tag.textContent=g;tags.append(tag)});document.getElementById('detailModal').classList.add('open');const host=document.getElementById('episodeList');host.innerHTML='';if(String(a.id).startsWith('mal-')){host.textContent='در حال دریافت جزئیات…';try{const resp=await fetch(CATALOG_API+'/anime/'+String(a.id).slice(4)+'/full?sfw-strict');if(!resp.ok)throw new Error('خطا در دریافت جزئیات');const payload=await resp.json();const d=payload.data||{};host.innerHTML='';const facts=document.createElement('p');facts.className='modal-desc';facts.textContent=['نوع: '+(d.type||a.type||'نامشخص'),'وضعیت: '+(d.status||a.status||'نامشخص'),'قسمت‌ها: '+(d.episodes??a.episodes??'نامشخص'),'سال: '+(d.year||a.year||'نامشخص'),'امتیاز: '+(d.score||a.rating||'ثبت نشده')].join('  •  ');host.append(facts);const synopsis=document.createElement('p');synopsis.className='modal-desc';synopsis.textContent=d.synopsis||a.description||'خلاصه‌ای ثبت نشده است.';host.append(synopsis);const note=document.createElement('p');note.className='modal-desc';note.textContent='این صفحه اطلاعات و معرفی اثر را نمایش می‌دهد؛ پخش قسمت‌ها فقط از راه منابع رسمی و دارای مجوز ارائه می‌شود.';host.append(note);await renderReviewPanel(a,host);if(d.url||a.external_url){const link=document.createElement('a');link.href=d.url||a.external_url;link.target='_blank';link.rel='noopener noreferrer';link.className='btn btn-ghost';link.textContent='مشاهده صفحه اطلاعات بیشتر ↗';host.append(link)}}catch(e){host.textContent='جزئیات آنلاین در دسترس نیست؛ بعداً دوباره امتحان کن.'}return}const fav=document.createElement('button');fav.className='btn btn-ghost';fav.textContent='☆ افزودن به علاقه‌مندی‌ها';fav.onclick=()=>toggleFavorite(a.id,fav);host.append(fav);if(String(a.id).startsWith('demo-')){const note=document.createElement('p');note.textContent='این اثر نمونه است. برای نمایش قسمت‌ها، آن را در پنل مدیریت ثبت و قسمت‌های مجازش را اضافه کن.';host.append(note);return}const client=getDb();const {data,error}=await client.from('anime_episodes').select('id,season_number,episode_number,title,video_url,video_sources,subtitle_tracks').eq('anime_id',a.id).eq('is_published',true).order('season_number').order('episode_number');if(error){host.append(document.createTextNode('دریافت قسمت‌ها ممکن نشد.'));return}if(!data.length){host.append(document.createTextNode('هنوز قسمتی برای این انیمه منتشر نشده است.'));return}data.forEach(ep=>{const row=document.createElement('div');row.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px;margin-top:8px;background:#21182d;border-radius:10px';const label=document.createElement('span');label.textContent='فصل '+ep.season_number+' • قسمت '+ep.episode_number+' — '+ep.title;row.append(label);if(ep.video_url){const play=document.createElement('button');play.className='btn btn-primary';play.textContent='پخش قسمت';play.onclick=()=>playEpisode(ep);row.append(play)}host.append(row)})}
+async function showDetails(a){
+ recordLevelActivity('discover');if(typeof trackSiteEvent==='function')trackSiteEvent('anime_open');
+ const visual=document.getElementById('detailVisual'),visualImg=document.getElementById('detailPoster');
+ if(a.poster_url){visualImg.src=a.poster_url;visualImg.alt='پوستر '+(a.title||'انیمه');visual.hidden=false}else{visualImg.removeAttribute('src');visual.hidden=true}
+ document.getElementById('detailTitle').textContent=a.title||'انیمه';
+ document.getElementById('detailDesc').textContent=a.description||'توضیحی برای این اثر ثبت نشده است.';
+ const tags=document.getElementById('detailTags');tags.innerHTML='';
+ (a.genres||[]).forEach(g=>{const tag=document.createElement('span');tag.textContent=g;tags.append(tag)});
+ document.getElementById('detailModal').classList.add('open');
+ const host=document.getElementById('episodeList');host.innerHTML='';
+ const section=(title,content)=>{const box=document.createElement('section');box.className='profile-section';const h=document.createElement('h4');h.textContent=title;box.append(h);if(content)box.append(content);host.append(box);return box};
+ const paragraph=(value,cls='modal-desc')=>{const p=document.createElement('p');p.className=cls;p.textContent=value;return p};
+ const linkButton=(url,label)=>{try{const u=new URL(url);if(u.protocol!=='https:')return null;const x=document.createElement('a');x.href=u.href;x.target='_blank';x.rel='noopener noreferrer';x.className='btn btn-ghost';x.textContent=label;return x}catch{return null}};
+ if(String(a.id).startsWith('mal-')){
+  host.append(paragraph('در حال آماده‌سازی پرونده کامل اثر…'));
+  try{
+   const id=String(a.id).slice(4),resp=await fetch(CATALOG_API+'/anime/'+encodeURIComponent(id)+'/full?sfw-strict');
+   if(!resp.ok)throw new Error('جزئیات دریافت نشد');
+   const payload=await resp.json(),d=payload.data||{};
+   host.innerHTML='';
+   const facts=[
+    ['نوع',d.type||a.type],['وضعیت',d.status||a.status],['قسمت‌ها',d.episodes??a.episodes],
+    ['سال',d.year||a.year],['فصل',d.season&&d.year?d.season+' '+d.year:d.season],
+    ['مدت هر قسمت',d.duration],['رده‌بندی',d.rating],['منبع',d.source],
+    ['امتیاز',d.score??a.rating],['رتبه',d.rank?('#'+d.rank):null],['محبوبیت',d.popularity?('#'+d.popularity):null]
+   ].filter(x=>x[1]!==null&&x[1]!==undefined&&x[1]!=='');
+   const factGrid=document.createElement('div');factGrid.className='profile-facts';
+   facts.forEach(([k,v])=>{const cell=document.createElement('div');cell.className='profile-fact';const small=document.createElement('small');small.textContent=k;const strong=document.createElement('b');strong.textContent=String(v);cell.append(small,strong);factGrid.append(cell)});
+   section('مشخصات اثر',factGrid);
+   const synopsis=d.synopsis||a.description||'خلاصه داستانی ثبت نشده است.';
+   section('خلاصه داستان',paragraph(synopsis));
+   const lists=[['ژانرها',d.genres],['موضوعات',d.themes],['گروه سنی',d.demographics],['استودیوها',d.studios],['تهیه‌کنندگان',d.producers],['مجوزدهندگان',d.licensors]];
+   lists.forEach(([title,items])=>{if(!Array.isArray(items)||!items.length)return;const wrap=document.createElement('div');wrap.className='profile-tags';items.forEach(item=>{const tag=document.createElement('span');tag.textContent=item.name||String(item);wrap.append(tag)});section(title,wrap)});
+   const buttons=document.createElement('div');buttons.className='profile-links';
+   const infoLink=linkButton(d.url||a.external_url,'صفحه اطلاعات و منبع ↗');if(infoLink)buttons.append(infoLink);
+   const trailer=d.trailer?.url||d.trailer?.embed_url;if(trailer){const t=linkButton(trailer,'تریلر رسمی/معرفی ↗');if(t)buttons.append(t)}
+   if(buttons.childElementCount)section('پیوندها',buttons);
+   const fav=document.createElement('button');fav.className='btn btn-ghost';fav.textContent='☆ افزودن به علاقه‌مندی‌ها';fav.onclick=()=>toggleFavorite(a.id,fav);section('لیست شخصی',fav);
+   await renderReviewPanel(a,host);
+   const relations=Array.isArray(d.relations)?d.relations:[];
+   if(relations.length){const relWrap=document.createElement('div');relWrap.className='profile-relations';relations.forEach(group=>{(group.entry||[]).forEach(entry=>{const item=document.createElement('div');item.className='profile-relation';const name=document.createElement('b');name.textContent=entry.name||'اثر مرتبط';const kind=document.createElement('small');kind.textContent=group.relation||'مرتبط';item.append(name,kind);relWrap.append(item)})});if(relWrap.childElementCount)section('آثار مرتبط',relWrap)}
+   try{
+    const cr=await fetch(CATALOG_API+'/anime/'+encodeURIComponent(id)+'/characters?sfw-strict');
+    if(cr.ok){const cp=await cr.json(),items=(cp.data||[]).slice(0,8);if(items.length){const grid=document.createElement('div');grid.className='profile-characters';items.forEach(entry=>{const c=entry.character||{},card=document.createElement('div');card.className='profile-character';const img=document.createElement('img');img.loading='lazy';img.alt='';img.referrerPolicy='no-referrer';img.src=c.images?.webp?.image_url||c.images?.jpg?.image_url||'';const name=document.createElement('b');name.textContent=c.name||'شخصیت';const role=document.createElement('small');role.textContent=entry.role||'شخصیت';card.append(img,name,role);grid.append(card)});section('شخصیت‌ها',grid)}}
+   }catch(e){console.info('Character list unavailable',e)}
+   section('درباره پخش',paragraph('این پرونده برای معرفی و شناخت اثر است. پخش قسمت‌ها فقط از طریق منابع رسمی و دارای مجوز ارائه می‌شود.'));
+  }catch(e){host.innerHTML='';section('اطلاعات اثر',paragraph('جزئیات آنلاین در دسترس نیست؛ اتصال را بررسی کن و بعداً دوباره تلاش کن.'));await renderReviewPanel(a,host)}
+  return;
+ }
+ const fav=document.createElement('button');fav.className='btn btn-ghost';fav.textContent='☆ افزودن به علاقه‌مندی‌ها';fav.onclick=()=>toggleFavorite(a.id,fav);host.append(fav);
+ if(String(a.id).startsWith('demo-')){host.append(paragraph('این اثر نمونه است. برای نمایش قسمت‌ها، آن را در پنل مدیریت ثبت و قسمت‌های مجازش را اضافه کن.'));return}
+ const client=getDb();const {data,error}=await client.from('anime_episodes').select('id,season_number,episode_number,title,video_url,video_sources,subtitle_tracks').eq('anime_id',a.id).eq('is_published',true).order('season_number').order('episode_number');
+ if(error){host.append(document.createTextNode('دریافت قسمت‌ها ممکن نشد.'));return}
+ if(!data.length){host.append(document.createTextNode('هنوز قسمتی برای این انیمه منتشر نشده است.'));return}
+ const seasons=new Map();data.forEach(ep=>{if(!seasons.has(ep.season_number))seasons.set(ep.season_number,[]);seasons.get(ep.season_number).push(ep)});
+ seasons.forEach((episodes,season)=>{const group=document.createElement('section');group.className='profile-section';const heading=document.createElement('h4');heading.textContent='فصل '+season;group.append(heading);episodes.forEach(ep=>{const row=document.createElement('div');row.className='episode-row';const label=document.createElement('span');label.textContent='قسمت '+ep.episode_number+' — '+ep.title;row.append(label);if(ep.video_url||(Array.isArray(ep.video_sources)&&ep.video_sources.length)){const play=document.createElement('button');play.className='btn btn-primary';play.textContent='پخش قسمت';play.onclick=()=>playEpisode(ep);row.append(play)}group.append(row)});host.append(group)});
+}
 async function playEpisode(ep){
  const sources=Array.isArray(ep.video_sources)?ep.video_sources.filter(x=>x&&typeof x.url==='string'&&/^https:\/\//i.test(x.url)):[];
  const base=ep.video_url&&/^https:\/\//i.test(ep.video_url)?{label:'پیش‌فرض',url:ep.video_url}:null;
