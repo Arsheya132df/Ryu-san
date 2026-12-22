@@ -806,7 +806,7 @@ body[data-theme="galaxy"]:before{background:radial-gradient(circle at 18% 28%,#f
 <section class="personal-section" id="forYou"><div class="personal-head"><div><h2>پیشنهادهایی برای کشف</h2><p>بر اساس ژانرهای انیمه‌هایی که ذخیره کرده‌ای.</p></div><button class="catalog-mode" onclick="renderPersonalSections()">به‌روزرسانی</button></div><div class="personal-grid" id="recommendGrid"><div class="personal-empty">در حال آماده‌سازی پیشنهادها…</div></div></section>
 <section class="personal-section" id="recentlyViewed"><div class="personal-head"><div><h2>تازه بازدیدشده‌ها</h2><p>آخرین آثاری که در این دستگاه بررسی کرده‌ای.</p></div><button class="catalog-mode" onclick="clearRecentAnime()">پاک‌کردن تاریخچه</button></div><div class="personal-grid" id="recentGrid"><div class="personal-empty">بعد از بازکردن جزئیات انیمه‌ها، این بخش پر می‌شود.</div></div></section>
 <section class="community-section" id="schedule"><div class="section-head"><div class="section-title"><span class="bar"></span><div><h2>تقویم پخش هفتگی</h2><p>زمان پخش بر اساس منطقه زمانی دستگاه</p></div></div><button class="catalog-mode" onclick="loadSchedule()">به‌روزرسانی</button></div><div class="personal-empty" id="scheduleStatus">در حال دریافت برنامه پخش…</div><div id="scheduleList"></div><div class="section-head" style="margin-top:26px"><div class="section-title"><span class="bar"></span><div><h2>قسمت‌های برنامه‌ریزی‌شده</h2><p>زمان‌هایی که مدیریت سایت ثبت کرده است</p></div></div></div><div id="customScheduleList"></div></section>
-<section class="community-section" id="news"><div class="section-head"><div class="section-title"><span class="bar"></span><div><h2>تازه‌ترین خبرهای دنیای انیمه</h2><p>خبرها، تصاویر و گزارش‌های اختصاصی منتشرشده توسط مدیریت RYU.SAN</p></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="catalog-mode" onclick="loadAnimeNews()">تازه‌سازی</button><button class="catalog-mode" id="newsMore" onclick="loadAnimeNews(newsPage+1,true)" hidden>خبرهای بیشتر</button></div></div><div class="community-grid" id="newsGrid"><div class="personal-empty">در حال دریافت خبرها…</div></div></section>
+<section class="community-section" id="news"><div class="section-head"><div class="section-title"><span class="bar"></span><div><h2>اخبار و پرونده‌های اختصاصی RYU.SAN</h2><p>مطلب‌های فارسی با تصویر اختصاصی؛ منتشرشده و نگهداری‌شده در آرشیو خود سایت</p></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="catalog-mode" onclick="loadAnimeNews()">تازه‌سازی</button><button class="catalog-mode" id="newsMore" onclick="loadAnimeNews(newsPage+1,true)" hidden>خبرهای بیشتر</button></div></div><div class="community-grid" id="newsGrid"><div class="personal-empty">در حال دریافت خبرها…</div></div></section>
 <section class="community-section" id="characters"><div class="section-head"><div class="section-title"><span class="bar"></span><div><h2>شخصیت‌های محبوب</h2><p>شخصیت‌ها و اطلاعات بیشتر درباره آن‌ها</p></div></div><button class="catalog-mode" onclick="loadTopCharacters()">تازه‌سازی</button></div><div class="community-grid" id="characterGrid"><div class="personal-empty">در حال دریافت شخصیت‌ها…</div></div></section>
 
 <section class="community-section" id="community"><div class="section-head"><div class="section-title"><span class="bar"></span><div><h2>انجمن RYU.SAN</h2><p>با طرفداران انیمه گفتگو کن و اعضای موردعلاقه‌ات را دنبال کن.</p></div></div><button class="catalog-mode" onclick="loadCommunity()">تازه‌سازی</button></div><div class="community-compose"><textarea id="communityPostText" maxlength="700" rows="3" placeholder="چه انیمه‌ای دیدی؟ نظرت را با جامعه به اشتراک بگذار…"></textarea><div class="community-compose-actions"><span id="communityStatus" class="levelup-muted">برای ارسال پست وارد حساب شو.</span><button class="primary" onclick="publishCommunityPost()">انتشار پست</button></div></div><div class="community-feed-tabs"><button class="catalog-mode active" id="feedAll" onclick="setCommunityFeed('all')">همه پست‌ها</button><button class="catalog-mode" id="feedFollowing" onclick="setCommunityFeed('following')">دنبال‌شوندگان</button></div><div id="communityFeed" class="community-feed"><div class="personal-empty">در حال بارگذاری انجمن…</div></div></section>
@@ -1056,34 +1056,10 @@ if(a.trailer_url){const trailer=document.createElement('a');trailer.href=a.trail
  const paragraph=(value,cls='modal-desc')=>{const p=document.createElement('p');p.className=cls;p.textContent=value;return p};
  const linkButton=(url,label)=>{try{const u=new URL(url);if(u.protocol!=='https:')return null;const x=document.createElement('a');x.href=u.href;x.target='_blank';x.rel='noopener noreferrer';x.className='btn btn-ghost';x.textContent=label;return x}catch{return null}};
  if(String(a.id).startsWith('mal-')){
-  host.append(paragraph('در حال آماده‌سازی پرونده کامل اثر…'));
-  try{
-   const id=String(a.id).slice(4),resp=await fetch(CATALOG_API+'/anime/'+encodeURIComponent(id)+'/full?sfw-strict');
-   if(!resp.ok)throw new Error('جزئیات دریافت نشد');
-   const payload=await resp.json(),d=payload.data||{};
-   host.innerHTML='';
-   const seasonNames={winter:'زمستان',spring:'بهار',summer:'تابستان',fall:'پاییز'};
-   const sourceNames={manga:'مانگا',light_novel:'لایت ناول',visual_novel:'رمان تصویری',original:'داستان原创',game:'بازی',novel:'رمان',other:'سایر'};
-   const translatedSynopsis=await translateToPersian(d.synopsis||a.description||'');
-   const translatedLists=await Promise.all([d.genres,d.themes,d.demographics,d.studios,d.producers,d.licensors].map(async list=>Array.isArray(list)?Promise.all(list.map(async item=>({...item,name:await translateToPersian(item.name||String(item))}))):list));
-   const facts=[
-    ['نوع',faAnimeType(d.type||a.type)],['وضعیت',faAnimeStatus(d.status||a.status)],['قسمت‌ها',d.episodes??a.episodes],
-    ['سال انتشار',d.year||a.year],['فصل پخش',d.season?(seasonNames[String(d.season).toLowerCase()]||await translateToPersian(d.season)):null],
-    ['مدت هر قسمت',d.duration?await translateToPersian(d.duration):null],['رده‌بندی سنی',d.rating?await translateToPersian(d.rating):null],['منبع اقتباس',d.source?(sourceNames[d.source]||await translateToPersian(d.source)):null],
-    ['امتیاز',d.score??a.rating],['رتبه',d.rank?('#'+d.rank):null],['محبوبیت',d.popularity?('#'+d.popularity):null]
-   ].filter(x=>x[1]!==null&&x[1]!==undefined&&x[1]!=='');
-   const factGrid=document.createElement('div');factGrid.className='profile-facts';
-   facts.forEach(([k,v])=>{const cell=document.createElement('div');cell.className='profile-fact';const small=document.createElement('small');small.textContent=k;const strong=document.createElement('b');strong.textContent=String(v);cell.append(small,strong);factGrid.append(cell)});
-   section('مشخصات اثر',factGrid);
-   const synopsis=translatedSynopsis||'خلاصه داستانی ثبت نشده است.';
-   section('خلاصه داستان',paragraph(synopsis));
-   const lists=[['ژانرها',translatedLists[0]],['موضوعات',translatedLists[1]],['گروه سنی',translatedLists[2]],['استودیوها',translatedLists[3]],['تهیه‌کنندگان',translatedLists[4]],['مجوزدهندگان',translatedLists[5]]];
-   lists.forEach(([title,items])=>{if(!Array.isArray(items)||!items.length)return;const wrap=document.createElement('div');wrap.className='profile-tags';items.forEach(item=>{const tag=document.createElement('span');tag.textContent=item.name||String(item);wrap.append(tag)});section(title,wrap)});
-   const buttons=document.createElement('div');buttons.className='profile-links';
-   const infoLink=linkButton(d.url||a.external_url,'صفحه اطلاعات و منبع ↗');if(infoLink)buttons.append(infoLink);
-   const trailer=d.trailer?.url||d.trailer?.embed_url;if(trailer){const t=linkButton(trailer,'تریلر رسمی/معرفی ↗');if(t)buttons.append(t)}
-   if(buttons.childElementCount)section('پیوندها',buttons);
-   const fav=document.createElement('button');fav.className='btn btn-ghost';fav.textContent='☆ افزودن به علاقه‌مندی‌ها';fav.onclick=()=>toggleFavorite(a.id,fav);section('لیست شخصی',fav);
+  host.append(paragraph('این عنوان از نسخه قدیمی فهرست ذخیره شده است و هنوز در آرشیو اختصاصی RYU.SAN ثبت نشده. برای نمایش مشخصات کامل، باید پرونده آن در پنل مدیریت ثبت شود.'));
+  await renderReviewPanel(a,host);return;
+ }
+  const fav=document.createElement('button');fav.className='btn btn-ghost';fav.textContent='☆ افزودن به علاقه‌مندی‌ها';fav.onclick=()=>toggleFavorite(a.id,fav);section('لیست شخصی',fav);
    await renderReviewPanel(a,host);
    const relations=Array.isArray(d.relations)?d.relations:[];
    if(relations.length){const relWrap=document.createElement('div');relWrap.className='profile-relations';relations.forEach(group=>{(group.entry||[]).forEach(entry=>{const item=document.createElement('div');item.className='profile-relation';const name=document.createElement('b');name.textContent=entry.name||'اثر مرتبط';const kind=document.createElement('small');kind.textContent=group.relation||'مرتبط';item.append(name,kind);relWrap.append(item)})});if(relWrap.childElementCount)section('آثار مرتبط',relWrap)}
@@ -1252,16 +1228,8 @@ async function loadAnimeNews(){
  if(error){host.textContent='دریافت خبرهای داخلی ناموفق بود: '+error.message;return}if(!data?.length){host.innerHTML='<div class="personal-empty">هنوز خبری منتشر نشده است. خبرها پس از ثبت در پنل مدیریت اینجا نمایش داده می‌شوند.</div>';return}
  data.forEach(item=>{const card=document.createElement('article');card.className='community-card';const img=document.createElement('img');img.src=item.image_url||generatedAnimePoster({id:item.id,title:item.title});img.loading='lazy';img.alt='تصویر اختصاصی خبر: '+item.title;card.append(img)const cat=document.createElement('small');cat.textContent=item.category||'اخبار';const title=document.createElement('b');title.textContent=item.title;const desc=document.createElement('p');desc.textContent=item.excerpt||item.body||'';const date=document.createElement('small');date.style.display='block';date.textContent=new Date(item.published_at).toLocaleDateString('fa-IR');const more=document.createElement('button');more.className='catalog-mode';more.textContent='ادامه خبر';more.onclick=()=>showInfo(item.title,item.body||item.excerpt||'');card.append(cat,title,desc,date,more);host.append(card)});
 }
-async function loadTopCharacters(){
- const host=document.getElementById('characterGrid');if(!host)return;host.innerHTML='<div class="personal-empty">در حال دریافت شخصیت‌ها…</div>';
- try{const res=await fetch(CATALOG_API+'/top/characters?limit=12&sfw-strict');if(!res.ok)throw new Error();const payload=await res.json();host.innerHTML='';
- for(const x of (payload.data||[])){const ch=x.character||x;const card=document.createElement('article');card.className='community-card';const img=ch.images?.webp?.image_url||ch.images?.jpg?.image_url;if(img){const im=document.createElement('img');im.src=img;im.loading='lazy';im.alt='';card.append(im)}const title=document.createElement('b');title.textContent=await translateToPersian(ch.name||'شخصیت');const desc=document.createElement('p');desc.textContent='میزان محبوبیت: '+(x.favorites??ch.favorites??'نامشخص');const btn=document.createElement('button');btn.className='catalog-mode';btn.textContent='اطلاعات شخصیت';btn.onclick=()=>showCharacter(ch.mal_id);card.append(title,desc,btn);host.append(card)}
- if(!host.children.length)host.textContent='شخصیتی برای نمایش دریافت نشد.';
- }catch(e){host.textContent='فهرست شخصیت‌ها موقتاً در دسترس نیست.'}
-}
-async function showCharacter(id){
- try{const res=await fetch(CATALOG_API+'/characters/'+id+'/full?sfw-strict');if(!res.ok)throw new Error();const payload=await res.json();const c=payload.data||{};showInfo(await translateToPersian(c.name||'شخصیت انیمه'),await translateToPersian(String(c.about||'زندگی‌نامه‌ای ثبت نشده است.').slice(0,1800)))}catch(e){showInfo('اطلاعات شخصیت','جزئیات این شخصیت فعلاً دریافت نشد.')}
-}
+async function loadTopCharacters(){const host=document.getElementById('characterGrid');if(host)host.innerHTML='<div class="personal-empty">آرشیو شخصیت‌ها در حال آماده‌سازی است؛ اطلاعات آن‌ها نیز از پایگاه داده اختصاصی RYU.SAN ارائه خواهد شد.</div>'}
+async function showCharacter(){showInfo('آرشیو شخصیت‌ها','پرونده شخصیت‌ها پس از ثبت اطلاعات اختصاصی در سایت فعال می‌شود.')}
 let adminUsersPage=1,adminUsersCache=[];
 async function loadAdminUsers(page=1){
  const host=document.getElementById('adminUsersList');if(!host)return;
