@@ -1,0 +1,20 @@
+{
+  "name": "RYU.SAN — دنیای انیمه",
+  "short_name": "RYU.SAN",
+  "description": "کشف انیمه، ساخت فهرست تماشا و دنبال‌کردن دنیای انیمه.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090711",
+  "theme_color": "#090711",
+  "icons": [
+    {
+      "src": "./assets/ryusan-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
