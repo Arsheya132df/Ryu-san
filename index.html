@@ -1495,4 +1495,26 @@ function toggleThemeMotion(enabled){
 })();
 
 </script>
+
+<style>
+/* Mobile performance optimization: reduce expensive paint/compositing work */
+@media(max-width:800px){
+ body,body:before,body:after{animation:none!important;transition:none!important;filter:none!important}
+ body:before,body:after{display:none!important;content:none!important}
+ section{animation:none!important;filter:none!important}
+ .hero-orb,.hero-orb:before,.hero-orb:after{animation:none!important;filter:none!important}
+ .theme-gallery-trigger:after,.theme-preview:before{animation:none!important}
+ .theme-preview:before,.theme-preview:after{filter:none!important}
+ .header,.bottom-nav,.modal,.theme-gallery,.theme-gallery-panel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .badge,.tag,.chip,.poster-label{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .anime-card,.community-card,.feature-card,.schedule-card{transition:transform .12s ease!important;will-change:auto!important}
+ .anime-card:hover,.community-card:hover,.feature-card:hover,.schedule-card:hover{transform:none!important}
+}
+@media(max-width:480px){
+ .hero-orb{opacity:.18!important}
+ .theme-gallery{background:#05030bf5!important}
+ .theme-gallery-panel{box-shadow:none!important}
+}
+</style>
+
 </body></html>
