@@ -14,6 +14,11 @@
 <meta property="og:description" content="انیمه‌های محبوب را کشف کن، لیست شخصی بساز و آثار تازه پیدا کن.">
 <meta property="og:url" content="https://arsheya132df.github.io/Ryu-san/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
+<meta name="application-name" content="RYU.SAN">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RYU.SAN">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"RYU.SAN","url":"https://arsheya132df.github.io/Ryu-san/","inLanguage":"fa","description":"آرشیو فارسی برای کشف و معرفی انیمه‌ها."}</script>
 <title>RYU.SAN — دنیای انیمه</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -453,16 +458,32 @@ body.light-theme .detail-visual:after{background:linear-gradient(0deg,#fffdf7f5,
 .profile-character b{display:block;font-size:11px;margin-top:7px;overflow-wrap:anywhere}
 .episode-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px;margin-top:8px;background:#ffffff08;border-radius:11px;font-size:12px}
 @media(max-width:560px){.modal{padding:8px}.modal-box{max-height:94vh;border-radius:17px;padding:14px}.profile-section{padding:12px}.profile-character img{height:105px}.episode-row{align-items:flex-start;flex-direction:column}}
+
+/* Final experience polish */
+.skip-link{position:fixed;top:8px;right:8px;z-index:1000;padding:10px 14px;border-radius:10px;background:var(--gold);color:#17110a;transform:translateY(-160%);transition:transform .2s}.skip-link:focus{transform:translateY(0)}
+:focus-visible{outline:2px solid var(--gold)!important;outline-offset:3px}
+.hero-surprise{border-color:#e9c77a66;color:#f5dfa8;background:#d7ad4214}
+.hero-surprise:hover{background:#d7ad4228;transform:translateY(-2px)}
+.personal-section{scroll-margin-top:100px}
+.personal-head{gap:14px}.personal-head p{line-height:1.9}
+.anime-card{min-width:0}.card-info strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+.poster{isolation:isolate}.poster:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#09071122,transparent 35%,#09071155)}
+.card-actions button{min-height:38px}
+.catalog-status{line-height:1.8}
+@media(max-width:800px){.hero-surprise{flex:1}.hero-buttons .btn{min-height:44px}.header{backdrop-filter:blur(14px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.light-theme .skip-link{background:#6b4810;color:white}.light-theme .profile-section{background:#fff;border-color:#e7dfd1}.light-theme .profile-section h4{color:#69420a}.light-theme .profile-fact,.light-theme .profile-relation,.light-theme .profile-character{background:#f4efe6}.light-theme .profile-tags span{background:#fff7e6;color:#67480d;border-color:#ead6a9}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#library">رفتن به آرشیو انیمه</a>
 <header class="header">
 <a class="brand" href="#home"><span class="brand-mark">龍</span><span><span class="brand-name">RYU<span>.SAN</span></span><small>ANIME • YOUR UNIVERSE</small></span></a>
 <nav class="nav"><a class="active" href="#home">خانه</a><a href="#library">آرشیو انیمه</a><a href="#myList">لیست من</a><a href="#forYou">برای تو</a><a href="#schedule">تقویم</a><a href="#news">اخبار</a><a href="#characters">شخصیت‌ها</a><a href="#features">امکانات</a></nav>
 <div class="header-actions"><label class="searchbox"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="جستجوی انیمه..." aria-label="جستجوی انیمه"></label><button class="icon-btn theme-toggle" onclick="toggleTheme()" aria-label="تغییر پوسته">☼</button><button class="icon-btn" onclick="openAccount()" aria-label="حساب کاربری">♙</button><button class="icon-btn mobile-menu" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})" aria-label="رفتن به آرشیو">☰</button></div>
 </header>
 <main id="home" class="wrap">
-<section class="hero"><div class="hero-orb" aria-hidden="true"></div><div class="hero-copy"><span class="eyebrow"><i></i> دنیای داستان‌های فراموش‌نشدنی</span><h1>فراتر از خیال،<span>وارد دنیای انیمه شو.</span></h1><p>آثار موردعلاقه‌ات را کشف کن، در آرشیو بگرد و مجموعه شخصی انیمه‌هایت را در RYU.SAN بساز.</p><div class="hero-buttons"><button class="btn btn-primary" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})">کشف آرشیو　←</button><button class="btn btn-ghost" onclick="showInfo('به RYU.SAN خوش آمدی','این نسخه، ویترین و آرشیو معرفی انیمه‌هاست. بخش پخش قسمت‌ها پس از افزودن محتوای مجاز فعال می‌شود.')">درباره سایت</button></div></div><div class="hero-note">RYU.SAN — ANIME UNIVERSE</div></section>
+<section class="hero"><div class="hero-orb" aria-hidden="true"></div><div class="hero-copy"><span class="eyebrow"><i></i> دنیای داستان‌های فراموش‌نشدنی</span><h1>فراتر از خیال،<span>وارد دنیای انیمه شو.</span></h1><p>آثار موردعلاقه‌ات را کشف کن، در آرشیو بگرد و مجموعه شخصی انیمه‌هایت را در RYU.SAN بساز.</p><div class="hero-buttons"><button class="btn btn-primary" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})">کشف آرشیو　←</button><button class="btn btn-ghost" onclick="showInfo('به RYU.SAN خوش آمدی','این نسخه، ویترین و آرشیو معرفی انیمه‌هاست. بخش پخش قسمت‌ها پس از افزودن محتوای مجاز فعال می‌شود.')">درباره سایت</button><button class="btn btn-ghost hero-surprise" onclick="discoverRandomAnime()">✧ غافلگیرم کن</button></div></div><div class="hero-note">RYU.SAN — ANIME UNIVERSE</div></section>
 <section class="discovery-strip" aria-label="میانبرهای کشف انیمه"><a class="discovery-tile" href="#library"><span class="discovery-icon">⌕</span><span><b>کشف در آرشیو</b><small>جست‌وجو و فیلتر آثار</small></span></a><a class="discovery-tile" href="#schedule"><span class="discovery-icon">◷</span><span><b>برنامه پخش</b><small>قسمت‌های تازه و زمان‌بندی</small></span></a><a class="discovery-tile" href="#forYou"><span class="discovery-icon">✧</span><span><b>پیشنهادهای تو</b><small>آثاری برای کشف بعدی</small></span></a></section>
 <section class="section" id="library"><div class="section-head"><div class="section-title"><span class="bar"></span><div><h2>آرشیو انیمه</h2><p>داستان بعدی موردعلاقه‌ات را پیدا کن</p></div></div><a class="text-link" href="#genres">مرور ژانرها　←</a></div>
 <div class="filters" id="genres"><button class="chip active" data-genre="all">همه آثار</button><button class="chip" data-genre="اکشن">اکشن</button><button class="chip" data-genre="فانتزی">فانتزی</button><button class="chip" data-genre="ماجراجویی">ماجراجویی</button><button class="chip" data-genre="درام">درام</button><button class="chip" data-genre="کمدی">کمدی</button><button class="chip" data-genre="عاشقانه">عاشقانه</button><button class="chip" data-genre="علمی تخیلی">علمی‌تخیلی</button><button class="chip" data-genre="هیجان‌انگیز">هیجان‌انگیز</button></div>
@@ -470,6 +491,7 @@ body.light-theme .detail-visual:after{background:linear-gradient(0deg,#fffdf7f5,
 <div class="grid" id="cards" aria-live="polite"></div><div class="empty" id="empty">نتیجه‌ای پیدا نشد. عبارت جستجو یا ژانر را تغییر بده.</div><div class="catalog-pagination" id="catalogPagination"><button id="catalogPrev" disabled>← صفحه قبل</button><span id="catalogPageLabel">صفحه ۱</span><button id="catalogNext">صفحه بعد →</button></div></section>
 <section class="personal-section" id="myList"><div class="personal-head"><div><h2>لیست شخصی من</h2><p>آثار ذخیره‌شده‌ات؛ با ورود به حساب، فهرست بین دستگاه‌ها همگام می‌شود.</p></div><button class="catalog-mode" onclick="clearWatchlist()">پاک‌کردن لیست</button></div><div class="personal-grid" id="watchlistGrid"><div class="personal-empty">هنوز انیمه‌ای ذخیره نکرده‌ای. از کارت‌های آرشیو روی «+ لیست من» بزن.</div></div></section>
 <section class="personal-section" id="forYou"><div class="personal-head"><div><h2>پیشنهادهایی برای کشف</h2><p>بر اساس ژانرهای انیمه‌هایی که ذخیره کرده‌ای.</p></div><button class="catalog-mode" onclick="renderPersonalSections()">به‌روزرسانی</button></div><div class="personal-grid" id="recommendGrid"><div class="personal-empty">در حال آماده‌سازی پیشنهادها…</div></div></section>
+<section class="personal-section" id="recentlyViewed"><div class="personal-head"><div><h2>تازه بازدیدشده‌ها</h2><p>آخرین آثاری که در این دستگاه بررسی کرده‌ای.</p></div><button class="catalog-mode" onclick="clearRecentAnime()">پاک‌کردن تاریخچه</button></div><div class="personal-grid" id="recentGrid"><div class="personal-empty">بعد از بازکردن جزئیات انیمه‌ها، این بخش پر می‌شود.</div></div></section>
 <section class="community-section" id="schedule"><div class="section-head"><div class="section-title"><span class="bar"></span><div><h2>تقویم پخش هفتگی</h2><p>زمان پخش بر اساس منطقه زمانی دستگاه</p></div></div><button class="catalog-mode" onclick="loadSchedule()">به‌روزرسانی</button></div><div class="personal-empty" id="scheduleStatus">در حال دریافت برنامه پخش…</div><div id="scheduleList"></div><div class="section-head" style="margin-top:26px"><div class="section-title"><span class="bar"></span><div><h2>قسمت‌های برنامه‌ریزی‌شده</h2><p>زمان‌هایی که مدیریت سایت ثبت کرده است</p></div></div></div><div id="customScheduleList"></div></section>
 <section class="community-section" id="news"><div class="section-head"><div class="section-title"><span class="bar"></span><div><h2>اخبار دنیای انیمه</h2><p>خبرها و مقاله‌های تازه از کاتالوگ عمومی</p></div></div><button class="catalog-mode" onclick="loadAnimeNews()">تازه‌سازی</button></div><div class="community-grid" id="newsGrid"><div class="personal-empty">در حال دریافت خبرها…</div></div></section>
 <section class="community-section" id="characters"><div class="section-head"><div class="section-title"><span class="bar"></span><div><h2>شخصیت‌های محبوب</h2><p>شخصیت‌ها و اطلاعات بیشتر درباره آن‌ها</p></div></div><button class="catalog-mode" onclick="loadTopCharacters()">تازه‌سازی</button></div><div class="community-grid" id="characterGrid"><div class="personal-empty">در حال دریافت شخصیت‌ها…</div></div></section>
@@ -583,7 +605,8 @@ function renderCatalogPagination(){
 function setCatalogMode(mode){
  catalogMode=mode;
  if(mode!=='all'&&mode!=='search')document.getElementById('search').value='';document.querySelectorAll('.catalog-mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
- fetchCatalog(1);loadSchedule();loadAnimeNews();loadTopCharacters();
+ renderRecentAnime();
+fetchCatalog(1);loadSchedule();loadAnimeNews();loadTopCharacters();
 }
 document.querySelectorAll('.catalog-mode').forEach(b=>b.addEventListener('click',()=>setCatalogMode(b.dataset.mode)));
 document.getElementById('catalogPrev')?.addEventListener('click',()=>{if(catalogPage>1)fetchCatalog(catalogPage-1)});
@@ -629,22 +652,55 @@ function renderCards(){
 }
 function setAnime(data){animeData=data;renderCards();renderPersonalSections()}
 
+function discoverRandomAnime(){
+ if(!animeData.length){showInfo('آرشیو هنوز آماده نیست','چند لحظه بعد دوباره امتحان کن تا فهرست انیمه‌ها بارگذاری شود.');return}
+ const candidates=animeData.filter(a=>!isInWatchlist(a.id));const pool=candidates.length?candidates:animeData;
+ const chosen=pool[Math.floor(Math.random()*pool.length)];showDetails(chosen);
+}
+function getRecentAnime(){try{return JSON.parse(localStorage.getItem('ryusan_recent_anime_v1')||'[]')}catch{return[]}}
+function saveRecentAnime(list){try{localStorage.setItem('ryusan_recent_anime_v1',JSON.stringify(list.slice(0,12)))}catch(e){}}
+function recordRecentAnime(a){
+ if(!a||!a.id)return;const list=getRecentAnime().filter(x=>String(x.id)!==String(a.id));
+ list.unshift({id:a.id,title:a.title||'انیمه',genres:a.genres||[],poster_url:a.poster_url||'',rating:a.rating||'',type:a.type||'',year:a.year||'',episodes:a.episodes||'',description:a.description||'',external_url:a.external_url||''});
+ saveRecentAnime(list);renderRecentAnime();
+}
+function renderRecentAnime(){
+ const host=document.getElementById('recentGrid');if(!host)return;const list=getRecentAnime();host.innerHTML='';
+ if(!list.length){host.innerHTML='<div class="personal-empty">هنوز اثری باز نکرده‌ای.</div>';return}
+ list.forEach(a=>host.append(makePersonalCard(a,false)));
+}
+function clearRecentAnime(){saveRecentAnime([]);renderRecentAnime()}
+
+
 function getWatchlist(){try{return JSON.parse(localStorage.getItem('ryusan_watchlist')||'[]')}catch(e){return[]}}
 function saveWatchlist(list){try{localStorage.setItem('ryusan_watchlist',JSON.stringify(list))}catch(e){showInfo('ذخیره‌سازی در دسترس نیست','مرورگر اجازه ذخیره‌سازی محلی نداده است.')}}
 function isInWatchlist(id){return getWatchlist().some(x=>String(x.id)===String(id))}
 function toggleWatchlist(a){const list=getWatchlist();const idx=list.findIndex(x=>String(x.id)===String(a.id));if(idx>=0)list.splice(idx,1);else{recordLevelActivity('watchlist');list.unshift({id:a.id,title:a.title,genres:a.genres||[],poster_url:a.poster_url||'',rating:a.rating||'',type:a.type||'',year:a.year||'',description:a.description||'',external_url:a.external_url||''})}saveWatchlist(list);renderPersonalSections();syncWatchlistToCloud()}
 function clearWatchlist(){if(!getWatchlist().length)return; if(confirm('لیست شخصی پاک شود؟')){saveWatchlist([]);renderPersonalSections();renderCards();syncWatchlistToCloud()}}
+
 function renderPersonalSections(){
  const list=getWatchlist(),watch=document.getElementById('watchlistGrid'),rec=document.getElementById('recommendGrid');
  if(!watch||!rec)return;watch.innerHTML='';
  if(!list.length){watch.innerHTML='<div class="personal-empty">لیستت هنوز خالی است. از آرشیو انیمه‌ها چند اثر ذخیره کن.</div>'}
  else list.forEach(a=>watch.append(makePersonalCard(a,true)));
- const genreCount={};list.forEach(a=>(a.genres||[]).forEach(g=>genreCount[g]=(genreCount[g]||0)+1));
- const preferred=Object.keys(genreCount).sort((a,b)=>genreCount[b]-genreCount[a]).slice(0,4);
- let picks=animeData.filter(a=>!isInWatchlist(a.id)&&(!preferred.length||(a.genres||[]).some(g=>preferred.includes(g))));
- if(!picks.length)picks=animeData.filter(a=>!isInWatchlist(a.id));
- picks=picks.slice().sort((a,b)=>(Number(b.rating)||0)-(Number(a.rating)||0)).slice(0,5);
- rec.innerHTML='';if(!picks.length)rec.innerHTML='<div class="personal-empty">برای دیدن پیشنهادها، آرشیو را بارگذاری کن.</div>';else picks.forEach(a=>rec.append(makePersonalCard(a,false)));
+ const weights={};list.forEach(a=>(a.genres||[]).forEach(g=>weights[g]=(weights[g]||0)+1));
+ const preferred=Object.entries(weights).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const seen=new Set(list.map(a=>String(a.id)));
+ let picks=animeData.filter(a=>!seen.has(String(a.id))).map(a=>{
+  const overlap=(a.genres||[]).reduce((sum,g)=>sum+(weights[g]||0),0);
+  const rating=Math.min(10,Number(a.rating)||0);
+  const year=Math.max(0,Number(a.year)||0);
+  const freshness=year?Math.max(0,Math.min(1,(year-2010)/16)):0;
+  return {...a,_recommendScore:overlap*3+rating*.7+freshness};
+ }).sort((a,b)=>b._recommendScore-a._recommendScore);
+ if(!picks.length)picks=animeData.filter(a=>!seen.has(String(a.id))).sort((a,b)=>(Number(b.rating)||0)-(Number(a.rating)||0));
+ rec.innerHTML='';
+ if(!picks.length){rec.innerHTML='<div class="personal-empty">برای دیدن پیشنهادها، آرشیو را بارگذاری کن.</div>'}
+ else{
+  picks.slice(0,6).forEach(a=>rec.append(makePersonalCard(a,false)));
+  const note=document.createElement('p');note.className='levelup-muted';note.textContent=preferred.length?'پیشنهادها با توجه به ژانرهای پرتکرار در لیست تو مرتب شده‌اند.':'فعلاً آثار خوش‌امتیاز آرشیو پیشنهاد می‌شوند؛ با ذخیره چند عنوان، پیشنهادها شخصی‌تر می‌شوند.';
+  rec.append(note);
+ }
 }
 function makePersonalCard(a,remove){
  const card=document.createElement('article');card.className='anime-card';
@@ -660,7 +716,7 @@ try{if(localStorage.getItem('ryusan_theme')==='light')document.body.classList.ad
 
 async function loadPublicAnime(){await fetchCatalog(1)}
 async function showDetails(a){
- recordLevelActivity('discover');if(typeof trackSiteEvent==='function')trackSiteEvent('anime_open');
+ recordLevelActivity('discover');if(typeof trackSiteEvent==='function')trackSiteEvent('anime_open');recordRecentAnime(a);
  const visual=document.getElementById('detailVisual'),visualImg=document.getElementById('detailPoster');
  if(a.poster_url){visualImg.src=a.poster_url;visualImg.alt='پوستر '+(a.title||'انیمه');visual.hidden=false}else{visualImg.removeAttribute('src');visual.hidden=true}
  document.getElementById('detailTitle').textContent=a.title||'انیمه';
