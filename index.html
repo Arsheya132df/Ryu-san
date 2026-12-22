@@ -819,6 +819,7 @@ body[data-theme="galaxy"]:before{background:radial-gradient(circle at 18% 28%,#f
 <nav class="bottom-nav"><a href="#home"><span><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg></span>خانه</a><a href="#library"><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span>آرشیو</a><a href="#genres"><span><svg viewBox="0 0 24 24"><path d="m12 3 9 9-9 9-9-9Z"/></svg></span>ژانرها</a><a href="#schedule"><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></span>تقویم</a><a href="#community"><span><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20"/><circle cx="9" cy="7" r="4"/><path d="M20 20v-1.5a4 4 0 0 0-3-3.87M16 3.2a4 4 0 0 1 0 7.6"/></svg></span>انجمن</a><a href="#features"><span><svg viewBox="0 0 24 24"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2Z"/></svg></span>امکانات</a></nav>
 <button class="admin-trigger" onclick="openAdmin()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.8h-3l-.3-1.8a8 8 0 0 1-1.8-1l-1.7.7-1.5-2.6 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.5-2.6 1.7.7a8 8 0 0 1 1.8-1l.3-1.8h3l.3 1.8a8 8 0 0 1 1.8 1l1.7-.7 1.5 2.6-1.4 1.1a7 7 0 0 1 0 2Z"/></svg> پنل مدیریت</button>
 <div class="modal" id="detailModal" onclick="if(event.target===this)closeModal()"><section class="modal-box"><div class="detail-visual" id="detailVisual" hidden><img id="detailPoster" alt=""><span class="detail-visual-label">پرونده انیمه در RYU.SAN</span></div><div class="modal-top"><h3 id="detailTitle"></h3><button class="close" onclick="closeModal()">بستن ×</button></div><p class="modal-desc" id="detailDesc"></p><div class="modal-tags" id="detailTags"></div><div id="episodeList" class="modal-desc">در حال دریافت قسمت‌ها...</div></section></div>
+<div class="modal player-modal" id="playerModal" onclick="if(event.target===this)closePlayer()"><section class="modal-box player-modal-box"><div class="modal-top"><div><h3 id="playerTitle">پخش انیمه</h3><p id="playerSubtitle" class="player-subtitle">RYU.SAN Player</p></div><button class="close" onclick="closePlayer()">بستن ×</button></div><div id="playerHost" class="player-host"></div></section></div>
 <div class="admin-overlay" id="adminOverlay" onclick="if(event.target===this)closeAdmin()"><section class="admin-panel"><div class="admin-head"><h2>RYU.SAN | مدیریت محتوا</h2><button class="close" onclick="closeAdmin()">بستن ×</button></div><p class="admin-status" id="adminStatus">برای ورود، از حساب مدیر تأییدشده در Supabase استفاده کن.</p>
 <div id="adminLogin"><label>ایمیل مدیر</label><input id="adminEmail" type="email" autocomplete="username" placeholder="ایمیل حساب مدیر"><label>رمز عبور</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز حساب مدیر"><div class="admin-actions"><button onclick="adminLogin()">ورود مدیر</button></div></div>
 <div id="adminWorkspace" hidden><p class="admin-status">فقط محتوایی را منتشر کن که مالک آن هستی یا مجوز انتشارش را داری. کلید محرمانه service_role نباید در مرورگر قرار بگیرد.</p><input id="animeId" type="hidden"><div class="admin-grid"><div><label>نام انیمه</label><input id="animeTitle" placeholder="نام انیمه"></div><div><label>ژانرها (با ویرگول جدا کن)</label><input id="animeGenres" placeholder="اکشن, فانتزی"></div></div><label>آدرس پوستر</label><input id="animePoster" type="url" placeholder="https://..."><label>توضیحات</label><textarea id="animeDescription" placeholder="خلاصه داستان..."></textarea><div class="admin-actions"><button onclick="saveAnime()">ذخیره انیمه</button><button class="secondary" onclick="resetForm()">پاک‌کردن فرم</button><button class="secondary" onclick="adminLogout()">خروج مدیر</button></div><h3 style="font-size:14px;margin:22px 0 8px">افزودن قسمت برای انیمه</h3><div class="admin-grid"><div><label>شناسه انیمه</label><input id="episodeAnimeId" placeholder="شناسه انیمه از فهرست"></div><div><label>فصل</label><input id="episodeSeason" type="number" min="1" value="1"></div><div><label>شماره قسمت</label><input id="episodeNumber" type="number" min="1" value="1"></div><div><label>عنوان قسمت</label><input id="episodeTitle" placeholder="قسمت اول"></div></div><label>لینک ویدئوی اصلی مجاز (HTTPS)</label><input id="episodeUrl" type="url" placeholder="https://..."><label>کیفیت‌های جایگزین (JSON آرایه‌ای: label و url)</label><textarea id="episodeSources" rows="2" placeholder='[{"label":"720p","url":"https://..."}]'></textarea><label>زیرنویس‌ها (JSON آرایه‌ای: label، language، url، default)</label><textarea id="episodeSubtitles" rows="2" placeholder='[{"label":"فارسی","language":"fa","url":"https://...","default":true}]'></textarea><label><input id="episodePublished" type="checkbox" style="width:auto"> انتشار عمومی قسمت</label><input id="episodeId" type="hidden"><div class="admin-actions"><button onclick="saveEpisode()">ذخیره قسمت</button><button class="secondary" onclick="resetEpisodeForm()">پاک‌کردن فرم قسمت</button><button class="secondary" onclick="loadAdminEpisodes()">بارگذاری قسمت‌ها</button></div><h3 style="font-size:14px;margin:18px 0 8px">مدیریت قسمت‌های ثبت‌شده</h3><div class="admin-list" id="adminEpisodesList"></div><div class="admin-tool-grid">
@@ -1099,39 +1100,49 @@ async function showDetails(a){
  if(error){host.append(document.createTextNode('دریافت قسمت‌ها ممکن نشد.'));return}
  if(!data.length){host.append(document.createTextNode('هنوز قسمتی برای این انیمه منتشر نشده است.'));return}
  const seasons=new Map();data.forEach(ep=>{if(!seasons.has(ep.season_number))seasons.set(ep.season_number,[]);seasons.get(ep.season_number).push(ep)});
- seasons.forEach((episodes,season)=>{const group=document.createElement('section');group.className='profile-section';const heading=document.createElement('h4');heading.textContent='فصل '+season;group.append(heading);episodes.forEach(ep=>{const row=document.createElement('div');row.className='episode-row';const label=document.createElement('span');label.textContent='قسمت '+ep.episode_number+' — '+ep.title;row.append(label);if(ep.video_url||(Array.isArray(ep.video_sources)&&ep.video_sources.length)){const play=document.createElement('button');play.className='btn btn-primary';play.textContent='پخش قسمت';play.onclick=()=>playEpisode(ep);row.append(play)}group.append(row)});host.append(group)});
-}
-async function playEpisode(ep){
+ seasons.forEach((episodes,season)=>{const group=document.createElement('section');group.className='profile-section';const heading=document.createElement('h4');heading.textContent='فصل '+season;group.append(heading);episodes.forEach(ep=>{const row=document.createElement('div');row.className='episasync function playEpisode(ep){
  const sources=Array.isArray(ep.video_sources)?ep.video_sources.filter(x=>x&&typeof x.url==='string'&&/^https:\/\//i.test(x.url)):[];
  const base=ep.video_url&&/^https:\/\//i.test(ep.video_url)?{label:'پیش‌فرض',url:ep.video_url}:null;
  if(!sources.length&&!base){showInfo('لینک ویدئو موجود نیست','برای این قسمت هنوز منبع ویدئویی HTTPS ثبت نشده است.');return}
  const options=sources.length?sources:(base?[base]:[]);
- const box=document.createElement('div');box.style.cssText='margin-top:16px;background:#05040a;border-radius:14px;overflow:hidden;padding:10px';
- const tools=document.createElement('div');tools.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px';
- const quality=document.createElement('select');quality.style.cssText='background:#21182d;color:white;border:1px solid #55406a;padding:8px;border-radius:8px';
- options.forEach((s,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=s.label||('کیفیت '+(i+1));quality.append(o)});
- if(options.length>1){const label=document.createElement('span');label.textContent='کیفیت';label.style.color='#ddd';tools.append(label,quality)}
- const video=document.createElement('video');video.controls=true;video.playsInline=true;video.preload='metadata';video.style.cssText='width:100%;max-height:60vh;display:block;background:#000';
- const host=document.getElementById('episodeList');host.querySelectorAll('video').forEach(v=>{v.pause();v.parentElement.remove()});
- let savedPosition=0,lastSaved=0;
- const {data:auth}=await getDb().auth.getUser();const user=auth.user;
- async function saveProgress(){
-  if(!user||!Number.isFinite(video.duration)||!Number.isFinite(video.currentTime))return;
-  const position_seconds=Math.max(0,Math.floor(video.currentTime)),duration_seconds=Math.max(0,Math.floor(video.duration));
-  if(Math.abs(position_seconds-lastSaved)<12&&position_seconds<duration_seconds-3)return;lastSaved=position_seconds;
-  const {error}=await getDb().from('watch_history').upsert({user_id:user.id,episode_id:ep.id,watched_at:new Date().toISOString(),position_seconds,duration_seconds},{onConflict:'user_id,episode_id'});
-  if(error)console.warn('Progress sync failed',error);
- }
- function setSource(index,seek){
-  const source=options[index];if(!source)return;const at=seek??video.currentTime??0;video.src=source.url;video.load();
-  video.addEventListener('loadedmetadata',function restore(){video.removeEventListener('loadedmetadata',restore);if(at>0&&at<video.duration-3)video.currentTime=at;},{once:true});
- }
- quality.addEventListener('change',()=>setSource(Number(quality.value),video.currentTime));
+ const modal=document.getElementById('playerModal'),host=document.getElementById('playerHost');
+ document.getElementById('playerTitle').textContent=ep.title||('قسمت '+ep.episode_number);
+ document.getElementById('playerSubtitle').textContent='فصل '+ep.season_number+' • قسمت '+ep.episode_number+' • RYU.SAN';
+ host.innerHTML='';
+ const controls=document.createElement('div');controls.className='player-toolbar';
+ const quality=document.createElement('select');quality.className='player-select';quality.setAttribute('aria-label','کیفیت پخش');
+ options.forEach((source,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=source.label||('کیفیت '+(i+1));quality.append(option)});
+ const speed=document.createElement('select');speed.className='player-select';speed.setAttribute('aria-label','سرعت پخش');
+ [['0.75','۰٫۷۵×'],['1','۱×'],['1.25','۱٫۲۵×'],['1.5','۱٫۵×'],['2','۲×']].forEach(([v,label])=>{const option=document.createElement('option');option.value=v;option.textContent=label;if(v==='1')option.selected=true;speed.append(option)});
+ if(options.length>1)controls.append(quality);
+ const speedLabel=document.createElement('label');speedLabel.className='player-control-label';speedLabel.textContent='سرعت';controls.append(speedLabel,speed);
+ const video=document.createElement('video');video.className='ryu-video';video.controls=true;video.playsInline=true;video.preload='metadata';video.setAttribute('aria-label','پخش ویدئو');
  const tracks=Array.isArray(ep.subtitle_tracks)?ep.subtitle_tracks:[];
  tracks.forEach(t=>{if(!t||typeof t.url!=='string'||!/^https:\/\//i.test(t.url))return;const track=document.createElement('track');track.kind='subtitles';track.src=t.url;track.srclang=t.language||'fa';track.label=t.label||'زیرنویس';if(t.default)track.default=true;video.append(track)});
- box.append(tools,video);host.append(box);
+ const footer=document.createElement('div');footer.className='player-footer';
+ const fullscreen=document.createElement('button');fullscreen.className='player-action';fullscreen.textContent='تمام‌صفحه';fullscreen.onclick=()=>{if(video.requestFullscreen)video.requestFullscreen().catch(()=>{});else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen()};
+ const pip=document.createElement('button');pip.className='player-action';pip.textContent='پنجره شناور';pip.onclick=()=>{if(document.pictureInPictureEnabled&&video.requestPictureInPicture)video.requestPictureInPicture().catch(()=>showInfo('در دسترس نیست','مرورگر این قابلیت را پشتیبانی نمی‌کند.'));else showInfo('در دسترس نیست','مرورگر این قابلیت را پشتیبانی نمی‌کند.')};
+ footer.append(fullscreen,pip);host.append(controls,video,footer);
+ let savedPosition=0,lastSaved=0,saving=false;
+ const {data:auth}=await getDb().auth.getUser();const user=auth.user;
+ async function saveProgress(){
+  if(!user||saving||!Number.isFinite(video.duration)||!Number.isFinite(video.currentTime))return;
+  const position_seconds=Math.max(0,Math.floor(video.currentTime)),duration_seconds=Math.max(0,Math.floor(video.duration));
+  if(Math.abs(position_seconds-lastSaved)<12&&position_seconds<duration_seconds-3)return;
+  lastSaved=position_seconds;saving=true;
+  const {error}=await getDb().from('watch_history').upsert({user_id:user.id,episode_id:ep.id,watched_at:new Date().toISOString(),position_seconds,duration_seconds},{onConflict:'user_id,episode_id'});
+  saving=false;if(error)console.warn('Progress sync failed',error);
+ }
+ function setSource(index,seek){const source=options[index];if(!source)return;const at=seek??video.currentTime??0;video.src=source.url;video.load();video.addEventListener('loadedmetadata',function restore(){video.removeEventListener('loadedmetadata',restore);if(at>0&&at<video.duration-3)video.currentTime=at;},{once:true})}
+ quality.addEventListener('change',()=>setSource(Number(quality.value),video.currentTime));
+ speed.addEventListener('change',()=>{video.playbackRate=Number(speed.value)||1});
  if(user){const {data:history}=await getDb().from('watch_history').select('position_seconds,duration_seconds').eq('user_id',user.id).eq('episode_id',ep.id).maybeSingle();savedPosition=history?.position_seconds||0}
- video.addEventListener('loadedmetadata',()=>{if(savedPosition>10&&savedPosition<video.duration-5){video.currentTime=savedPosition;const hint=document.createElement('small');hint.style.cssText='display:block;color:#c9b8dc;margin-top:7px';hint.textContent='ادامه از زمان ذخیره‌شده';box.append(hint)}});
+ video.addEventListener('loadedmetadata',()=>{if(savedPosition>10&&savedPosition<video.duration-5){video.currentTime=savedPosition;const hint=document.createElement('small');hint.className='player-resume';hint.textContent='ادامه از زمان ذخیره‌شده';host.append(hint)}});
+ video.addEventListener('timeupdate',()=>{if(video.currentTime-lastSaved>=15)saveProgress()});video.addEventListener('pause',saveProgress);video.addEventListener('ended',saveProgress);
+ modal.classList.add('open');document.body.classList.add('player-open');setSource(0,0);video.play().catch(()=>{});
+}
+function closePlayer(){const modal=document.getElementById('playerModal'),host=document.getElementById('playerHost'),video=host?.querySelector('video');if(video){video.pause();video.removeAttribute('src');video.load()}if(modal)modal.classList.remove('open');document.body.classList.remove('player-open')}
+;const hint=document.createElement('small');hint.style.cssText='display:block;color:#c9b8dc;margin-top:7px';hint.textContent='ادامه از زمان ذخیره‌شده';box.append(hint)}});
  video.addEventListener('timeupdate',()=>{if(video.currentTime-lastSaved>=15)saveProgress()});
  video.addEventListener('pause',saveProgress);video.addEventListener('ended',saveProgress);
  setSource(0,0);video.play().catch(()=>{});
@@ -1526,5 +1537,8 @@ function toggleThemeMotion(enabled){
 .bottom-nav svg{width:19px;height:19px}
 .admin-trigger{display:inline-flex;align-items:center;gap:9px}
 .admin-trigger svg{width:18px;height:18px}
+</style>
+<style id="ryu-player-design">
+.player-modal{z-index:80;background:rgba(3,5,13,.94);padding:16px}.player-modal-box{width:min(980px,100%);max-height:94vh;overflow:auto;background:linear-gradient(145deg,#111a2b,#090e1b);border:1px solid #53617b;border-radius:22px;box-shadow:0 24px 90px #000b}.player-modal-box .modal-top{align-items:center;margin-bottom:16px}.player-subtitle{margin:5px 0 0;color:#9eabc2;font-size:12px}.player-host{background:#05070c;border:1px solid #28364d;border-radius:16px;padding:12px;overflow:hidden}.player-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.player-select,.player-action{background:#172338;color:#eaf1ff;border:1px solid #425675;border-radius:10px;padding:9px 12px;font:inherit;font-size:12px}.player-control-label{color:#aab8cf;font-size:12px}.ryu-video{display:block;width:100%;max-height:min(68vh,680px);aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:10px}.player-footer{display:flex;gap:9px;justify-content:flex-end;margin-top:12px}.player-action{cursor:pointer}.player-resume{display:block;color:#9fe7ff;margin-top:9px}@media(max-width:600px){.player-modal{padding:7px}.player-modal-box{padding:12px;border-radius:16px}.player-host{padding:8px}.ryu-video{max-height:55vh}.player-footer{justify-content:stretch}.player-action{flex:1}}
 </style>
 </body></html>
