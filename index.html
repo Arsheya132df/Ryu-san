@@ -493,7 +493,7 @@ body.light-theme .detail-visual:after{background:linear-gradient(0deg,#fffdf7f5,
 <section class="personal-section" id="forYou"><div class="personal-head"><div><h2>پیشنهادهایی برای کشف</h2><p>بر اساس ژانرهای انیمه‌هایی که ذخیره کرده‌ای.</p></div><button class="catalog-mode" onclick="renderPersonalSections()">به‌روزرسانی</button></div><div class="personal-grid" id="recommendGrid"><div class="personal-empty">در حال آماده‌سازی پیشنهادها…</div></div></section>
 <section class="personal-section" id="recentlyViewed"><div class="personal-head"><div><h2>تازه بازدیدشده‌ها</h2><p>آخرین آثاری که در این دستگاه بررسی کرده‌ای.</p></div><button class="catalog-mode" onclick="clearRecentAnime()">پاک‌کردن تاریخچه</button></div><div class="personal-grid" id="recentGrid"><div class="personal-empty">بعد از بازکردن جزئیات انیمه‌ها، این بخش پر می‌شود.</div></div></section>
 <section class="community-section" id="schedule"><div class="section-head"><div class="section-title"><span class="bar"></span><div><h2>تقویم پخش هفتگی</h2><p>زمان پخش بر اساس منطقه زمانی دستگاه</p></div></div><button class="catalog-mode" onclick="loadSchedule()">به‌روزرسانی</button></div><div class="personal-empty" id="scheduleStatus">در حال دریافت برنامه پخش…</div><div id="scheduleList"></div><div class="section-head" style="margin-top:26px"><div class="section-title"><span class="bar"></span><div><h2>قسمت‌های برنامه‌ریزی‌شده</h2><p>زمان‌هایی که مدیریت سایت ثبت کرده است</p></div></div></div><div id="customScheduleList"></div></section>
-<section class="community-section" id="news"><div class="section-head"><div class="section-title"><span class="bar"></span><div><h2>تازه‌ترین خبرهای دنیای انیمه</h2><p>گردآوری خبرهای تازه از چند مجموعه محبوب؛ عنوان و خلاصه به فارسی</p></div></div><button class="catalog-mode" onclick="loadAnimeNews()">تازه‌سازی</button></div><div class="community-grid" id="newsGrid"><div class="personal-empty">در حال دریافت خبرها…</div></div></section>
+<section class="community-section" id="news"><div class="section-head"><div class="section-title"><span class="bar"></span><div><h2>تازه‌ترین خبرهای دنیای انیمه</h2><p>گردآوری خبرهای تازه از چند مجموعه محبوب؛ عنوان و خلاصه به فارسی</p></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="catalog-mode" onclick="loadAnimeNews()">تازه‌سازی</button><button class="catalog-mode" id="newsMore" onclick="loadAnimeNews(newsPage+1,true)" hidden>خبرهای بیشتر</button></div></div><div class="community-grid" id="newsGrid"><div class="personal-empty">در حال دریافت خبرها…</div></div></section>
 <section class="community-section" id="characters"><div class="section-head"><div class="section-title"><span class="bar"></span><div><h2>شخصیت‌های محبوب</h2><p>شخصیت‌ها و اطلاعات بیشتر درباره آن‌ها</p></div></div><button class="catalog-mode" onclick="loadTopCharacters()">تازه‌سازی</button></div><div class="community-grid" id="characterGrid"><div class="personal-empty">در حال دریافت شخصیت‌ها…</div></div></section>
 
 <section class="community-section" id="community"><div class="section-head"><div class="section-title"><span class="bar"></span><div><h2>انجمن RYU.SAN</h2><p>با طرفداران انیمه گفتگو کن و اعضای موردعلاقه‌ات را دنبال کن.</p></div></div><button class="catalog-mode" onclick="loadCommunity()">تازه‌سازی</button></div><div class="community-compose"><textarea id="communityPostText" maxlength="700" rows="3" placeholder="چه انیمه‌ای دیدی؟ نظرت را با جامعه به اشتراک بگذار…"></textarea><div class="community-compose-actions"><span id="communityStatus" class="levelup-muted">برای ارسال پست وارد حساب شو.</span><button class="primary" onclick="publishCommunityPost()">انتشار پست</button></div></div><div class="community-feed-tabs"><button class="catalog-mode active" id="feedAll" onclick="setCommunityFeed('all')">همه پست‌ها</button><button class="catalog-mode" id="feedFollowing" onclick="setCommunityFeed('following')">دنبال‌شوندگان</button></div><div id="communityFeed" class="community-feed"><div class="personal-empty">در حال بارگذاری انجمن…</div></div></section>
@@ -902,44 +902,46 @@ async function translateNewsToPersian(value){
   return translated||source;
  }catch{return source}
 }
-async function loadAnimeNews(){
+let newsPage=1;
+async function loadAnimeNews(page=1,append=false){
  const host=document.getElementById('newsGrid');if(!host)return;
- host.innerHTML='<div class="personal-empty">در حال گردآوری و ترجمه خبرهای تازه…</div>';
+ const more=document.getElementById('newsMore');
+ if(!append){newsPage=1;host.innerHTML='<div class="personal-empty">در حال دریافت و ترجمه تازه‌ترین خبرهای انیمه…</div>'}
+ if(more){more.disabled=true;more.textContent='در حال دریافت…'}
  try{
-  const topResponse=await fetch(CATALOG_API+'/top/anime?limit=4&sfw-strict');
-  if(!topResponse.ok)throw new Error('news source unavailable');
-  const topPayload=await topResponse.json(),series=(topPayload.data||[]).slice(0,4),collected=[];
-  for(const anime of series){
-   try{
-    const response=await fetch(CATALOG_API+'/anime/'+encodeURIComponent(anime.mal_id)+'/news');
-    if(!response.ok)continue;
-    const payload=await response.json();
-    (payload.data||[]).slice(0,5).forEach(item=>collected.push({...item,sourceAnime:anime.title||anime.title_english||'انیمه'}));
-   }catch{}
-   await new Promise(resolve=>setTimeout(resolve,350));
+  const response=await fetch(CATALOG_API+'/news?sfw-strict&limit=30&order_by=published_at&sort=desc&page='+page);
+  if(!response.ok)throw new Error('news source unavailable');
+  const payload=await response.json(),items=payload.data||[];
+  if(!append)host.innerHTML='';
+  if(!items.length&&!append){host.textContent='در حال حاضر خبری برای نمایش وجود ندارد.'}
+  for(let i=0;i<items.length;i+=4){
+   const batch=items.slice(i,i+4);
+   const translatedBatch=await Promise.all(batch.map(async item=>{
+    const title=item.title||'خبر تازه انیمه',excerpt=item.excerpt||'';
+    const translated=await translateNewsToPersian(title+(excerpt?'\n'+excerpt:''));
+    const parts=translated.split('\n');
+    return {...item,faTitle:parts[0]||title,faExcerpt:parts.slice(1).join(' ').trim()||excerpt};
+   }));
+   translatedBatch.forEach(item=>{
+    const card=document.createElement('article');card.className='community-card';
+    const image=item.images?.jpg?.image_url;
+    if(image){const img=document.createElement('img');img.src=image;img.loading='lazy';img.alt='تصویر خبر';card.append(img)}
+    const title=document.createElement('b');title.textContent=item.faTitle;
+    const desc=document.createElement('p');desc.textContent=item.faExcerpt||'برای آگاهی از جزئیات بیشتر، منبع اصلی خبر را باز کن.';
+    const author=document.createElement('small');author.textContent=item.author_username?'نویسنده: '+item.author_username:'خبر انیمه';
+    const date=document.createElement('small');date.style.display='block';
+    const parsed=item.date?new Date(item.date):null;
+    date.textContent=parsed&&!Number.isNaN(parsed.getTime())?'تاریخ انتشار: '+parsed.toLocaleDateString('fa-IR'):'تاریخ انتشار نامشخص';
+    const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='مشاهده خبر در منبع اصلی ↗';
+    card.append(title,desc,author,date,link);host.append(card);
+   });
   }
-  const unique=[...new Map(collected.filter(x=>x.url).map(x=>[x.url,x])).values()]
-   .sort((a,b)=>new Date(b.date||0)-new Date(a.date||0)).slice(0,20);
-  host.innerHTML='';
-  if(!unique.length){host.textContent='در حال حاضر خبر تازه‌ای از منابع در دسترس دریافت نشد.';return}
-  for(const item of unique){
-   const card=document.createElement('article');card.className='community-card';
-   const image=item.images?.jpg?.image_url||item.images?.webp?.image_url;
-   if(image){const img=document.createElement('img');img.src=image;img.loading='lazy';img.alt='تصویر خبر';card.append(img)}
-   const originalTitle=item.title||'خبر تازه انیمه';
-   const originalExcerpt=item.excerpt||item.intro||'';
-   const translated=await translateNewsToPersian(originalTitle+(originalExcerpt?'\n'+originalExcerpt:''));
-   const pieces=translated.split('\n');
-   const title=document.createElement('b');title.textContent=pieces[0]||originalTitle;
-   const desc=document.createElement('p');desc.textContent=pieces.slice(1).join(' ').trim()||originalExcerpt||'برای خواندن جزئیات خبر، منبع اصلی را باز کن.';
-   const source=document.createElement('small');source.textContent='مجموعه: '+item.sourceAnime;
-   const date=document.createElement('small');date.style.display='block';
-   const parsed=item.date?new Date(item.date):null;
-   date.textContent=parsed&&!Number.isNaN(parsed.getTime())?'تاریخ انتشار: '+parsed.toLocaleDateString('fa-IR'):'تاریخ انتشار نامشخص';
-   const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='مشاهده خبر در منبع اصلی ↗';
-   card.append(title,desc,source,date,link);host.append(card);
-  }
- }catch(error){host.textContent='دریافت خبرها ممکن نشد. لطفاً کمی بعد دوباره تلاش کن.'}
+  newsPage=page;
+  if(more){more.hidden=!(payload.pagination?.has_next_page);more.disabled=false;more.textContent='خبرهای بیشتر';}
+ }catch(error){
+  if(!append)host.textContent='دریافت خبرها ممکن نشد. لطفاً اتصال اینترنت را بررسی کن و دوباره تلاش کن.';
+  if(more){more.disabled=false;more.textContent='تلاش دوباره'}
+ }
 }
 async function loadTopCharacters(){
  const host=document.getElementById('characterGrid');if(!host)return;host.innerHTML='<div class="personal-empty">در حال دریافت شخصیت‌ها…</div>';
