@@ -526,7 +526,7 @@ function levelDay(){return new Date().toISOString().slice(0,10)}
 function renderLevelUp(){
  const st=readLevelState(),level=Math.floor(st.xp/100)+1,inside=st.xp%100;
  const n=document.getElementById('levelNumber'),x=document.getElementById('xpNumber'),fill=document.getElementById('xpFill'),cap=document.getElementById('xpCaption'),list=document.getElementById('missionList'),badges=document.getElementById('levelBadges');
- if(!n||!list)return;n.textContent='سطح '+level;x.textContent=st.xp.toLocaleString('fa-IR')+' XP';fill.style.width=inside+'%';cap.textContent=inside.toLocaleString('fa-IR')+' از ۱۰۰ امتیاز تا سطح بعدی';
+ if(!n||!list)return;n.textContent='سطح '+level;x.textContent=st.xp.toLocaleString('fa-IR')+' امتیاز';fill.style.width=inside+'%';cap.textContent=inside.toLocaleString('fa-IR')+' از ۱۰۰ امتیاز تا سطح بعدی';
  const missions=[['discover','یک انیمه تازه در آرشیو کشف کن',10],['favorite','یک انیمه را به علاقه‌مندی‌ها اضافه کن',15],['watchlist','یک عنوان به فهرست تماشا اضافه کن',15]];
  list.innerHTML='';missions.forEach(([id,label,points])=>{const done=st.claimed[levelDay()+':'+id],activity=(()=>{try{return !!JSON.parse(localStorage.getItem('ryusan_level_activity_v1')||'{}')[levelDay()+':'+id]}catch{return false}})();const row=document.createElement('div');row.className='mission';const txt=document.createElement('span');txt.textContent=label+' (+'+points+' XP)';const btn=document.createElement('button');btn.textContent=done?'انجام شد':(activity?'دریافت XP':'اول فعالیت را انجام بده');btn.disabled=!!done||!activity;btn.onclick=()=>{const fresh=readLevelState();const key=levelDay()+':'+id;if(fresh.claimed[key])return;fresh.claimed[key]=true;fresh.xp+=points;if(fresh.xp>=100&&!fresh.badges.includes('first-level'))fresh.badges.push('first-level');saveLevelState(fresh)};row.append(txt,btn);list.append(row)});
  badges.innerHTML='';const earned=st.badges||[];if(earned.includes('first-level')){const b=document.createElement('span');b.className='level-badge';b.textContent='🏅 اولین ارتقا';badges.append(b)}if(level>=5){const b=document.createElement('span');b.className='level-badge';b.textContent='✨ انیمه‌باز حرفه‌ای';badges.append(b)}if(!badges.children.length){const b=document.createElement('span');b.className='level-badge';b.textContent='🔒 نشان‌ها در مسیرت باز می‌شوند';badges.append(b)}
@@ -574,7 +574,7 @@ function normalizeCatalogItem(x){
 }
 async function fetchCatalog(page=1){
  const req=++catalogRequest;catalogLoading=true;
- const status=document.getElementById('catalogStatus');if(status)status.textContent='در حال دریافت اطلاعات آرشیو جهانی…';
+ const status=document.getElementById('catalogStatus');if(status)status.textContent='در حال دریافت اطلاعات آرشیو…';
  const q=document.getElementById('search').value.trim();
  try{
   const response=await fetch(catalogUrl(page),{headers:{'Accept':'application/json'}});
@@ -584,10 +584,10 @@ async function fetchCatalog(page=1){
   if(!rows.length&&q)throw new Error('برای این جستجو نتیجه‌ای پیدا نشد.');
   catalogPage=page;catalogHasNext=!!payload.pagination?.has_next_page;
   setAnime(rows);renderCatalogPagination();
-  if(status)status.textContent=rows.length+' انیمه در این صفحه • اطلاعات و پوسترها از کاتالوگ جهانی';
+  if(status)status.textContent=rows.length+' عنوان در این صفحه • اطلاعات و پوسترها از آرشیو جهانی';
  }catch(err){
   if(req!==catalogRequest)return;
-  if(status)status.textContent='دریافت آرشیو آنلاین فعلاً ممکن نشد؛ اتصال را بررسی کن. '+err.message;
+  if(status)status.textContent='دریافت آرشیو آنلاین فعلاً ممکن نشد؛ اتصال اینترنت را بررسی کن و دوباره تلاش کن.';
   if(!animeData.length)await loadDatabaseFallback();
  }finally{if(req===catalogRequest){catalogLoading=false;renderCatalogPagination()}}
 }
@@ -614,6 +614,10 @@ document.getElementById('catalogNext')?.addEventListener('click',()=>{if(catalog
 
 function getDb(){if(!window.supabase)return null;if(!db)db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);return db}
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function faAnimeType(type){
+ const names={TV:'مجموعه تلویزیونی',Movie:'فیلم سینمایی',OVA:'قسمت ویژه',ONA:'پخش اینترنتی',Special:'ویژه',Music:'موزیک‌ویدئو',Unknown:'نامشخص',anime:'انیمه'};
+ return names[type]||type||'انیمه';
+}
 function renderCards(){
  const q=document.getElementById('search').value.trim().toLocaleLowerCase();
  const type=document.getElementById('typeCatalog')?.value||'all';
@@ -878,7 +882,7 @@ async function reportReview(reviewId){
 async function loadSchedule(){
  const host=document.getElementById('scheduleList'),status=document.getElementById('scheduleStatus');if(!host||!status)return;status.textContent='در حال دریافت برنامه پخش هفتگی…';host.innerHTML='';
  try{const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';const res=await fetch(CATALOG_API+'/schedules?time_zone='+encodeURIComponent(zone)+'&sfw-strict&limit=100');if(!res.ok)throw new Error();const payload=await res.json(),rows=payload.data||[];status.textContent=rows.length+' عنوان در برنامه هفتگی • منطقه زمانی: '+zone;
- rows.forEach(a=>{const row=document.createElement('div');row.className='schedule-row';const date=document.createElement('div');date.className='schedule-date';date.textContent=a.broadcast?.day||'زمان نامشخص';const info=document.createElement('div');const title=document.createElement('b');title.textContent=a.title_english||a.title||'بدون عنوان';const small=document.createElement('small');small.textContent=(a.broadcast?.time||'ساعت اعلام نشده')+' • '+(a.type||'انیمه');info.append(title,small);row.append(date,info);host.append(row)});if(!rows.length)host.textContent='فعلاً برنامه‌ای از سرویس دریافت نشد.';
+ rows.forEach(a=>{const row=document.createElement('div');row.className='schedule-row';const date=document.createElement('div');date.className='schedule-date';date.textContent=a.broadcast?.day||'زمان نامشخص';const info=document.createElement('div');const title=document.createElement('b');title.textContent=a.title||a.title_english||'بدون عنوان';const small=document.createElement('small');small.textContent=(a.broadcast?.time||'ساعت اعلام نشده')+' • '+faAnimeType(a.type||'anime');info.append(title,small);row.append(date,info);host.append(row)});if(!rows.length)host.textContent='فعلاً برنامه‌ای از سرویس دریافت نشد.';
  }catch(e){status.textContent='برنامه هفتگی موقتاً در دسترس نیست.'}
  const c=getDb(),custom=document.getElementById('customScheduleList');if(custom){const {data,error}=await c.from('anime_release_schedule').select('*').gte('release_at',new Date().toISOString()).order('release_at').limit(50);custom.innerHTML='';if(error||!data?.length)custom.innerHTML='<div class="personal-empty">هنوز قسمت برنامه‌ریزی‌شده‌ای ثبت نشده است.</div>';else data.forEach(x=>{const row=document.createElement('div');row.className='schedule-row';const d=document.createElement('div');d.className='schedule-date';d.textContent=new Date(x.release_at).toLocaleString('fa-IR',{dateStyle:'short',timeStyle:'short'});const info=document.createElement('div');const title=document.createElement('b');title.textContent=x.anime_title+' • قسمت '+x.episode_number;info.append(title);row.append(d,info);custom.append(row)})}
 }
