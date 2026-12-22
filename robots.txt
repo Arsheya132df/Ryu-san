@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arsheya132df.github.io/Ryu-san/sitemap.xml
