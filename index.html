@@ -247,6 +247,88 @@ button,a{touch-action:manipulation}
  .hero-orb{animation:none!important}
 }
 
+
+/* Layout repair: prevent clipping and keep every control inside the viewport */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{min-width:0}
+main.wrap,.wrap{width:100%;max-width:1500px;margin-inline:auto;min-width:0}
+main.wrap{padding-inline:clamp(12px,3vw,34px)}
+main>*{min-width:0;max-width:100%}
+img,video,iframe,canvas,svg{max-width:100%}
+.grid,.personal-grid,.community-grid{min-width:0}
+.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.4vw,20px)}
+.personal-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.community-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.grid>* ,.personal-grid>* ,.community-grid>*{min-width:0;max-width:100%}
+.card-info,.card-info strong,.community-post,.admin-item,.schedule-row{min-width:0;overflow-wrap:anywhere}
+.catalog-toolbar,.catalog-modes,.catalog-tools-extra,.filters,.section-head,.personal-head,.admin-actions{min-width:0;max-width:100%;flex-wrap:wrap}
+.catalog-tools-extra select{min-width:0;max-width:100%}
+button,input,select,textarea{max-width:100%}
+.modal-box,.admin-panel{box-sizing:border-box;min-width:0;max-width:100%}
+@media(max-width:1250px) and (min-width:801px){
+ .header{height:auto;min-height:72px;padding:12px 20px;gap:14px;flex-wrap:wrap}
+ .nav{display:none}
+ .header-actions{flex:1;min-width:0}
+ .searchbox{width:auto;flex:1;min-width:100px}
+ .bottom-nav{position:fixed;z-index:35;right:0;left:0;bottom:0;min-height:64px;padding:6px 10px;display:flex;align-items:center;justify-content:space-around;gap:3px;background:#0e0b16f5;border-top:1px solid #ffffff18;backdrop-filter:blur(18px)}
+ .bottom-nav a{flex:1;min-width:0;font-size:10px;text-align:center;line-height:1.35}
+ .bottom-nav a span{display:block;font-size:19px;margin-bottom:2px}
+ body{padding-bottom:76px}
+ .admin-trigger{bottom:82px}
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:800px){
+ main.wrap{padding-inline:14px}
+ .header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;gap:8px 7px;height:auto;min-height:0;padding:10px 12px}
+ .brand{grid-column:1;grid-row:1;min-width:0}
+ .header-actions{display:contents}
+ .searchbox{grid-column:1/-1;grid-row:2;width:100%;min-width:0}
+ .theme-toggle{grid-column:2;grid-row:1}
+ .header-actions>.icon-btn:not(.theme-toggle):not(.mobile-menu){grid-column:3;grid-row:1}
+ .mobile-menu{display:none!important}
+ .nav{display:none!important}
+ .hero{width:100%;min-height:330px;margin-top:14px}
+ .hero-copy{max-width:100%;padding:28px 18px}
+ .hero h1{font-size:clamp(28px,7vw,40px);overflow-wrap:anywhere}
+ .hero p{max-width:100%;overflow-wrap:anywhere}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .poster{height:clamp(150px,28vw,210px)}
+ .community-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .section-head,.personal-head{align-items:flex-start;gap:10px}
+ .section-head>* ,.personal-head>*{min-width:0}
+ .catalog-toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ .catalog-modes{display:flex;overflow-x:auto;max-width:100%;padding-bottom:5px}
+ .catalog-tools-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .catalog-tools-extra select{width:100%}
+ .bottom-nav{z-index:35}
+}
+@media(max-width:560px){
+ main.wrap{padding-inline:12px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .poster{height:clamp(150px,54vw,220px)}
+ .community-grid,.personal-grid{grid-template-columns:minmax(0,1fr)}
+ .feature-strip{grid-template-columns:minmax(0,1fr)}
+ .catalog-tools-extra{grid-template-columns:minmax(0,1fr)}
+ .catalog-pagination{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+ .catalog-pagination button{max-width:46%}
+ .schedule-row{align-items:flex-start;flex-wrap:wrap}
+ .admin-tool-grid,.admin-grid{grid-template-columns:minmax(0,1fr)}
+ .community-compose-actions{align-items:stretch}
+ .community-compose-actions button{max-width:100%}
+ .community-reply-form{flex-direction:row;flex-wrap:wrap}
+ .community-reply-form input{min-width:0;flex:1 1 140px}
+ .bottom-nav{min-height:62px;padding:5px 5px calc(5px + env(safe-area-inset-bottom))}
+ .bottom-nav a{min-width:0;font-size:9px;white-space:nowrap}
+ .bottom-nav a span{font-size:17px}
+}
+@media(max-width:360px){
+ .brand-name{font-size:14px}
+ .brand small{letter-spacing:.5px}
+ .icon-btn{width:33px;height:33px}
+ .bottom-nav a{font-size:8px}
+ .hero-copy{padding-inline:14px}
+}
+
 </style>
 </head>
 <body>
