@@ -823,7 +823,7 @@ body[data-theme="galaxy"]:before{background:radial-gradient(circle at 18% 28%,#f
 <div class="admin-overlay" id="adminOverlay" onclick="if(event.target===this)closeAdmin()"><section class="admin-panel"><div class="admin-head"><h2>RYU.SAN | مدیریت محتوا</h2><button class="close" onclick="closeAdmin()">بستن ×</button></div><p class="admin-status" id="adminStatus">برای ورود، از حساب مدیر تأییدشده در Supabase استفاده کن.</p>
 <div id="adminLogin"><label>ایمیل مدیر</label><input id="adminEmail" type="email" autocomplete="username" placeholder="ایمیل حساب مدیر"><label>رمز عبور</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز حساب مدیر"><div class="admin-actions"><button onclick="adminLogin()">ورود مدیر</button></div></div>
 <div id="adminWorkspace" hidden><p class="admin-status">فقط محتوایی را منتشر کن که مالک آن هستی یا مجوز انتشارش را داری. کلید محرمانه service_role نباید در مرورگر قرار بگیرد.</p><input id="animeId" type="hidden"><div class="admin-grid"><div><label>نام انیمه</label><input id="animeTitle" placeholder="نام انیمه"></div><div><label>ژانرها (با ویرگول جدا کن)</label><input id="animeGenres" placeholder="اکشن, فانتزی"></div></div><label>آدرس پوستر</label><input id="animePoster" type="url" placeholder="https://..."><label>توضیحات</label><textarea id="animeDescription" placeholder="خلاصه داستان..."></textarea><div class="admin-actions"><button onclick="saveAnime()">ذخیره انیمه</button><button class="secondary" onclick="resetForm()">پاک‌کردن فرم</button><button class="secondary" onclick="adminLogout()">خروج مدیر</button></div><h3 style="font-size:14px;margin:22px 0 8px">افزودن قسمت برای انیمه</h3><div class="admin-grid"><div><label>شناسه انیمه</label><input id="episodeAnimeId" placeholder="شناسه انیمه از فهرست"></div><div><label>فصل</label><input id="episodeSeason" type="number" min="1" value="1"></div><div><label>شماره قسمت</label><input id="episodeNumber" type="number" min="1" value="1"></div><div><label>عنوان قسمت</label><input id="episodeTitle" placeholder="قسمت اول"></div></div><label>لینک ویدئوی اصلی مجاز (HTTPS)</label><input id="episodeUrl" type="url" placeholder="https://..."><label>کیفیت‌های جایگزین (JSON آرایه‌ای: label و url)</label><textarea id="episodeSources" rows="2" placeholder='[{"label":"720p","url":"https://..."}]'></textarea><label>زیرنویس‌ها (JSON آرایه‌ای: label، language، url، default)</label><textarea id="episodeSubtitles" rows="2" placeholder='[{"label":"فارسی","language":"fa","url":"https://...","default":true}]'></textarea><label><input id="episodePublished" type="checkbox" style="width:auto"> انتشار عمومی قسمت</label><input id="episodeId" type="hidden"><div class="admin-actions"><button onclick="saveEpisode()">ذخیره قسمت</button><button class="secondary" onclick="resetEpisodeForm()">پاک‌کردن فرم قسمت</button><button class="secondary" onclick="loadAdminEpisodes()">بارگذاری قسمت‌ها</button></div><h3 style="font-size:14px;margin:18px 0 8px">مدیریت قسمت‌های ثبت‌شده</h3><div class="admin-list" id="adminEpisodesList"></div><div class="admin-tool-grid">
-<div class="admin-tool"><h4>مدیریت کاربران</h4><button onclick="loadAdminUsers()">بارگذاری کاربران</button><div id="adminUsersList"></div></div>
+<div class="admin-tool"><h4>مدیریت کاربران</h4><div class="admin-actions"><input id="adminUsersSearch" type="search" placeholder="جست‌وجوی ایمیل یا شناسه کاربر" oninput="filterAdminUsers()" style="flex:1;min-width:170px"><button onclick="loadAdminUsers(1)">بارگذاری مجدد</button></div><div id="adminUsersList"></div><div class="admin-actions"><button class="secondary" id="adminUsersPrev" onclick="loadAdminUsers(adminUsersPage-1)" disabled>صفحه قبل</button><span id="adminUsersPageLabel" class="modal-desc">صفحه ۱</span><button class="secondary" id="adminUsersNext" onclick="loadAdminUsers(adminUsersPage+1)" disabled>صفحه بعد</button></div></div>
 <div class="admin-tool"><h4>گزارش نظرات</h4><button onclick="loadReviewReports()">بررسی گزارش‌ها</button><div id="adminReportsList"></div></div>
 <div class="admin-tool"><h4>ثبت قسمت در تقویم</h4><input id="scheduleAnimeId" placeholder="شناسه MAL انیمه"><input id="scheduleAnimeTitle" placeholder="عنوان انیمه"><input id="scheduleEpisode" type="number" min="1" placeholder="شماره قسمت"><input id="scheduleReleaseAt" type="datetime-local"><input id="scheduleSource" type="url" placeholder="لینک منبع رسمی (اختیاری)"><input id="scheduleId" type="hidden"><button onclick="saveScheduledEpisode()">ثبت / ویرایش زمان انتشار</button><button class="secondary" onclick="resetScheduleForm()">پاک‌کردن فرم</button><button class="secondary" onclick="loadAdminSchedule()">بارگذاری برنامه</button><div class="admin-list" id="adminScheduleList"></div></div>
 <div class="admin-tool"><h4>آمار کلی</h4><button onclick="loadAdminStats()">به‌روزرسانی آمار</button><div id="adminStats"></div></div><div class="admin-tool"><h4>مدیریت انجمن و گزارش‌ها</h4><p class="modal-desc">گزارش‌های کاربران را بررسی کن؛ می‌توانی پست نامناسب را پنهان یا گزارش را رد کنی.</p><button onclick="loadCommunityReports()">بارگذاری گزارش‌ها</button><div id="communityReportsAdmin" class="admin-list"></div><hr style="border-color:#382a48;margin:14px 0"><h4>مدیریت مستقیم پست‌ها و پاسخ‌ها</h4><button onclick="loadCommunityContent()">بارگذاری محتوای انجمن</button><div id="communityContentAdmin" class="admin-list"></div></div></div><h3 style="font-size:14px;margin:22px 0 8px">آثار ثبت‌شده</h3><div class="admin-actions"><input id="adminAnimeSearch" placeholder="جست‌وجو در آثار ثبت‌شده..." oninput="filterAdminAnime()" style="flex:1;min-width:180px"><button class="secondary" onclick="loadAdmin()">به‌روزرسانی</button></div><div class="admin-list" id="adminList"></div></div>
@@ -1293,14 +1293,38 @@ async function loadTopCharacters(){
 async function showCharacter(id){
  try{const res=await fetch(CATALOG_API+'/characters/'+id+'/full?sfw-strict');if(!res.ok)throw new Error();const payload=await res.json();const c=payload.data||{};showInfo(await translateToPersian(c.name||'شخصیت انیمه'),await translateToPersian(String(c.about||'زندگی‌نامه‌ای ثبت نشده است.').slice(0,1800)))}catch(e){showInfo('اطلاعات شخصیت','جزئیات این شخصیت فعلاً دریافت نشد.')}
 }
-async function loadAdminUsers(){
- const c=getDb(),host=document.getElementById('adminUsersList');host.textContent='در حال دریافت…';const {data,error}=await c.functions.invoke('admin-users',{body:{action:'list',page:1}});
+let adminUsersPage=1,adminUsersCache=[];
+async function loadAdminUsers(page=1){
+ const host=document.getElementById('adminUsersList');if(!host)return;
+ adminUsersPage=Math.max(1,Number(page)||1);host.textContent='در حال دریافت کاربران…';
+ const {data,error}=await getDb().functions.invoke('admin-users',{body:{action:'list',page:adminUsersPage}});
  if(error||data?.error){host.textContent='خطا در دریافت کاربران: '+(data?.error||error?.message||'نامشخص');return}
- host.innerHTML='';(data.users||[]).forEach(u=>{const row=document.createElement('div');row.className='admin-data-row';const label=document.createElement('span');label.textContent=(u.email||u.id)+' • '+new Date(u.created_at).toLocaleDateString('fa-IR');const btn=document.createElement('button');const banned=u.banned_until&&new Date(u.banned_until)>new Date();btn.textContent=banned?'رفع محدودیت':'محدودکردن';btn.onclick=()=>changeUserBan(u.id,banned?'unban':'ban');row.append(label,btn);host.append(row)});if(!data.users?.length)host.textContent='کاربری پیدا نشد.';
+ adminUsersCache=Array.isArray(data.users)?data.users:[];
+ filterAdminUsers();
+ const label=document.getElementById('adminUsersPageLabel');if(label)label.textContent='صفحه '+adminUsersPage.toLocaleString('fa-IR');
+ const prev=document.getElementById('adminUsersPrev'),next=document.getElementById('adminUsersNext');
+ if(prev)prev.disabled=adminUsersPage<=1;
+ if(next)next.disabled=adminUsersCache.length<50;
+}
+function filterAdminUsers(){
+ const host=document.getElementById('adminUsersList');if(!host)return;
+ const q=(document.getElementById('adminUsersSearch')?.value||'').trim().toLowerCase();
+ const rows=adminUsersCache.filter(u=>(u.email||'').toLowerCase().includes(q)||(u.id||'').toLowerCase().includes(q));
+ host.innerHTML='';
+ rows.forEach(u=>{
+  const row=document.createElement('div');row.className='admin-data-row';
+  const label=document.createElement('span');
+  const banned=u.banned_until&&new Date(u.banned_until)>new Date();
+  label.textContent=(u.email||u.id)+' • '+new Date(u.created_at).toLocaleDateString('fa-IR')+' • '+(banned?'محدود':'فعال');
+  const btn=document.createElement('button');btn.textContent=banned?'رفع محدودیت':'محدودکردن';
+  btn.onclick=()=>changeUserBan(u.id,banned?'unban':'ban');
+  row.append(label,btn);host.append(row);
+ });
+ if(!rows.length)host.textContent=q?'نتیجه‌ای در این صفحه پیدا نشد.':'کاربری در این صفحه پیدا نشد.';
 }
 async function changeUserBan(userId,action){
  if(!confirm(action==='ban'?'این حساب به مدت ۳۰ روز محدود شود؟':'محدودیت این حساب برداشته شود؟'))return;const {data,error}=await getDb().functions.invoke('admin-users',{body:{action,user_id:userId}});
- if(error||data?.error){showInfo('عملیات انجام نشد',data?.error||error?.message);return}loadAdminUsers();
+ if(error||data?.error){showInfo('عملیات انجام نشد',data?.error||error?.message);return}loadAdminUsers(adminUsersPage);
 }
 async function loadReviewReports(){
  const c=getDb(),host=document.getElementById('adminReportsList');host.textContent='در حال دریافت گزارش‌ها…';const {data,error}=await c.from('anime_review_reports').select('id,review_id,reason,status,created_at').eq('status','open').order('created_at',{ascending:false}).limit(50);
