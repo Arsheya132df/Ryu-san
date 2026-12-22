@@ -932,6 +932,12 @@ function faAnimeType(type){
  const names={TV:'مجموعه تلویزیونی',Movie:'فیلم سینمایی',OVA:'قسمت ویژه',ONA:'پخش اینترنتی',Special:'ویژه',Music:'موزیک‌ویدئو',Unknown:'نامشخص',anime:'انیمه'};
  return names[type]||type||'انیمه';
 }
+function generatedAnimePoster(a){
+ const title=escapeHtml(a?.title||'RYU.SAN');const palettes=[['#512c87','#10142e','#77d8ff'],['#9c3e69','#24132e','#ffc1a8'],['#176c79','#102a3c','#9ef0df'],['#8a5a24','#281a26','#ffd78c'],['#3756a2','#121b3b','#b7caff']];
+ let hash=0;for(const ch of String(a?.id||a?.title||''))hash=(hash*31+ch.charCodeAt(0))>>>0;const p=palettes[hash%palettes.length];
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p[0]+'"/><stop offset="1" stop-color="'+p[1]+'"/></linearGradient><radialGradient id="r"><stop stop-color="'+p[2]+'" stop-opacity=".85"/><stop offset="1" stop-color="'+p[2]+'" stop-opacity="0"/></radialGradient></defs><rect width="600" height="900" fill="url(#g)"/><circle cx="440" cy="210" r="250" fill="url(#r)"/><circle cx="100" cy="700" r="240" fill="url(#r)"/><path d="M-30 590 Q180 330 360 560 T680 450" fill="none" stroke="'+p[2]+'" stroke-opacity=".5" stroke-width="4"/><path d="M-30 650 Q180 390 360 620 T680 510" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="2"/><g fill="none" stroke="#fff" stroke-opacity=".28"><circle cx="300" cy="400" r="180"/><circle cx="300" cy="400" r="145"/><path d="M300 120V680M40 400H560"/></g><text x="44" y="770" fill="#fff" font-size="36" font-family="Tahoma,Arial" font-weight="700">'+title+'</text><text x="46" y="820" fill="'+p[2]+'" font-size="17" font-family="Arial" letter-spacing="5">RYU.SAN ORIGINAL ART</text><text x="46" y="70" fill="#fff" fill-opacity=".8" font-size="18" font-family="Arial" letter-spacing="7">ANIME ARCHIVE</text></svg>';
+ return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+}
 function renderCards(){
  const q=document.getElementById('search').value.trim().toLocaleLowerCase();
  const type=document.getElementById('typeCatalog')?.value||'all';
@@ -948,7 +954,7 @@ function renderCards(){
   const card=document.createElement('article');card.className='anime-card';
   const poster=document.createElement('div');poster.className='poster';poster.style.setProperty('--c1',a.c1||'#54206e');poster.style.setProperty('--c2',a.c2||'#10091b');poster.style.setProperty('--glow',a.glow||'#9b59c9');
   if(a.poster_url){poster.style.backgroundImage='linear-gradient(0deg,#090711eF,transparent 75%),url("'+String(a.poster_url).replace(/["\\]/g,'')+'")';poster.style.backgroundSize='cover';poster.style.backgroundPosition='center'}
-  else{const symbol=document.createElement('span');symbol.className='poster-symbol';symbol.textContent=a.symbol||'✦';poster.append(symbol)}
+  else{poster.style.backgroundImage='url("'+generatedAnimePoster(a)+'")';poster.style.backgroundSize='cover';poster.style.backgroundPosition='center'}
   const label=document.createElement('span');label.className='poster-label';label.textContent='انتخاب RYU';poster.append(label);
   if(a.type){const typeBadge=document.createElement('span');typeBadge.className='poster-type';typeBadge.textContent=a.type;typeBadge.style.cssText='position:absolute;z-index:2;top:12px;left:11px;padding:4px 8px;border:1px solid #d8aa4e66;border-radius:20px;background:#100d08d9;color:#f5dfaa;font-size:9px';poster.append(typeBadge)}
   const index=document.createElement('span');index.className='poster-index';index.textContent=String(i+1).padStart(2,'0');poster.append(index);
@@ -1022,7 +1028,7 @@ function renderPersonalSections(){
 }
 function makePersonalCard(a,remove){
  const card=document.createElement('article');card.className='anime-card';
- const poster=document.createElement('div');poster.className='poster';if(a.poster_url){poster.style.backgroundImage='linear-gradient(0deg,#090711eF,transparent 75%),url("'+String(a.poster_url).replace(/["\\]/g,'')+'")';poster.style.backgroundSize='cover';poster.style.backgroundPosition='center'}else{const s=document.createElement('span');s.className='poster-symbol';s.textContent='✦';poster.append(s)}
+ const poster=document.createElement('div');poster.className='poster';if(a.poster_url){poster.style.backgroundImage='linear-gradient(0deg,#090711eF,transparent 75%),url("'+String(a.poster_url).replace(/["\\]/g,'')+'")';poster.style.backgroundSize='cover';poster.style.backgroundPosition='center'}else{poster.style.backgroundImage='url("'+generatedAnimePoster(a)+'")';poster.style.backgroundSize='cover';poster.style.backgroundPosition='center'}
  const info=document.createElement('div');info.className='card-info';const title=document.createElement('strong');title.textContent=a.title||'انیمه';const meta=document.createElement('div');meta.className='card-meta';const g=document.createElement('span');g.textContent=(a.genres||[]).slice(0,2).join(' • ')||'انیمه';const r=document.createElement('span');r.className='rating';r.textContent=a.rating?'★ '+a.rating:'RYU.SAN';meta.append(g,r);
  const actions=document.createElement('div');actions.className='card-actions';const open=document.createElement('button');open.textContent='مشاهده';open.onclick=()=>showDetails(a);actions.append(open);
  if(remove){const del=document.createElement('button');del.textContent='حذف';del.onclick=()=>{toggleWatchlist(a);renderCards()};actions.append(del)}
@@ -1036,7 +1042,7 @@ async function loadPublicAnime(){await fetchCatalog(1)}
 async function showDetails(a){
  recordLevelActivity('discover');if(typeof trackSiteEvent==='function')trackSiteEvent('anime_open');recordRecentAnime(a);
  const visual=document.getElementById('detailVisual'),visualImg=document.getElementById('detailPoster');
- if(a.poster_url){visualImg.src=a.poster_url;visualImg.alt='پوستر '+(a.title||'انیمه');visual.hidden=false}else{visualImg.removeAttribute('src');visual.hidden=true}
+ visualImg.src=a.poster_url||generatedAnimePoster(a);visualImg.alt='طرح اختصاصی RYU.SAN برای '+(a.title||'انیمه');visual.hidden=false
  document.getElementById('detailTitle').textContent=a.title||'انیمه';
  document.getElementById('detailDesc').textContent=a.description||'توضیحی برای این اثر ثبت نشده است.';
  const tags=document.getElementById('detailTags');tags.innerHTML='';
